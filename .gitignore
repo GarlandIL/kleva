@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.turbo/
+.vite/
+coverage/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+apps/student/android/
+apps/student/dev-dist/
+supabase/.branches/
+supabase/.temp/

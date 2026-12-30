@@ -1,0 +1,222 @@
+{
+  "subject": "MTH",
+  "name": "Mathematics",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "MTH.NUM",
+      "subject": "MTH",
+      "name": "Number & Numeration",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "MTH.NUM.BASES_FRACTIONS",
+          "topic_id": "MTH.NUM",
+          "name": "Number Bases, Fractions & Percentages",
+          "objectives": [
+            "Convert between number bases and perform arithmetic operations",
+            "Solve word problems on fractions, ratios, proportions, and percentages"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": []
+        },
+        {
+          "id": "MTH.NUM.INDICES",
+          "topic_id": "MTH.NUM",
+          "name": "Laws of Indices & Surds",
+          "objectives": [
+            "Apply laws of indices to simplify expressions and solve exponential equations",
+            "Simplify and rationalise surds"
+          ],
+          "jamb_weight": 0.07,
+          "prereqs": ["MTH.NUM.BASES_FRACTIONS"]
+        },
+        {
+          "id": "MTH.NUM.LOGARITHMS",
+          "topic_id": "MTH.NUM",
+          "name": "Logarithms",
+          "objectives": [
+            "Use laws of logarithms to evaluate expressions and solve equations"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["MTH.NUM.INDICES"]
+        },
+        {
+          "id": "MTH.NUM.SETS",
+          "topic_id": "MTH.NUM",
+          "name": "Sets & Venn Diagrams",
+          "objectives": [
+            "Represent two- and three-set problems on Venn diagrams and find cardinalities"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "MTH.ALG",
+      "subject": "MTH",
+      "name": "Algebra",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "MTH.ALG.LINEAR_EQ",
+          "topic_id": "MTH.ALG",
+          "name": "Linear Equations, Variation & Change of Subject",
+          "objectives": [
+            "Solve linear and simultaneous equations",
+            "Express direct, inverse, joint, and partial variation and change formula subject"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["MTH.NUM.BASES_FRACTIONS"]
+        },
+        {
+          "id": "MTH.ALG.QUADRATICS",
+          "topic_id": "MTH.ALG",
+          "name": "Quadratic Equations & Polynomials",
+          "objectives": [
+            "Solve quadratics by factorisation, formula, and sum/product of roots",
+            "Apply factor and remainder theorems to polynomials"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["MTH.ALG.LINEAR_EQ"]
+        },
+        {
+          "id": "MTH.ALG.INEQUALITIES",
+          "topic_id": "MTH.ALG",
+          "name": "Inequalities",
+          "objectives": [
+            "Solve linear and quadratic inequalities and represent solutions on number lines or graphs"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["MTH.ALG.QUADRATICS"]
+        },
+        {
+          "id": "MTH.ALG.PROGRESSIONS",
+          "topic_id": "MTH.ALG",
+          "name": "Sequences & Series (AP & GP)",
+          "objectives": [
+            "Find nth term and sum of arithmetic and geometric progressions including sum to infinity"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["MTH.ALG.LINEAR_EQ"]
+        },
+        {
+          "id": "MTH.ALG.MATRICES",
+          "topic_id": "MTH.ALG",
+          "name": "Matrices & Determinants",
+          "objectives": [
+            "Add, multiply, and compute determinants and inverses of 2x2 and 3x3 matrices"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["MTH.ALG.LINEAR_EQ"]
+        }
+      ]
+    },
+    {
+      "id": "MTH.GEOM",
+      "subject": "MTH",
+      "name": "Geometry & Trigonometry",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "MTH.GEOM.ANGLES_CIRCLES",
+          "topic_id": "MTH.GEOM",
+          "name": "Euclidean & Circle Geometry",
+          "objectives": [
+            "Apply properties of polygons, parallel lines, and circle theorems"
+          ],
+          "jamb_weight": 0.07,
+          "prereqs": ["MTH.ALG.LINEAR_EQ"]
+        },
+        {
+          "id": "MTH.GEOM.MENSURATION",
+          "topic_id": "MTH.GEOM",
+          "name": "Mensuration (2D & 3D Shapes)",
+          "objectives": [
+            "Calculate perimeter, area, surface area, and volume of plane and solid shapes"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["MTH.GEOM.ANGLES_CIRCLES"]
+        },
+        {
+          "id": "MTH.GEOM.COORDINATE",
+          "topic_id": "MTH.GEOM",
+          "name": "Coordinate Geometry & Loci",
+          "objectives": [
+            "Find gradient, distance, midpoint, and equations of straight lines"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["MTH.ALG.LINEAR_EQ"]
+        },
+        {
+          "id": "MTH.GEOM.TRIGONOMETRY",
+          "topic_id": "MTH.GEOM",
+          "name": "Trigonometry & Bearings",
+          "objectives": [
+            "Use trigonometric ratios, sine/cosine rules, angles of elevation/depression, and bearings"
+          ],
+          "jamb_weight": 0.07,
+          "prereqs": ["MTH.GEOM.ANGLES_CIRCLES"]
+        }
+      ]
+    },
+    {
+      "id": "MTH.CALC",
+      "subject": "MTH",
+      "name": "Calculus",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "MTH.CALC.DIFFERENTIATION",
+          "topic_id": "MTH.CALC",
+          "name": "Differentiation & Applications",
+          "objectives": [
+            "Differentiate polynomials and simple trig functions; find gradients, tangents, maxima and minima"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["MTH.ALG.QUADRATICS", "MTH.GEOM.COORDINATE"]
+        },
+        {
+          "id": "MTH.CALC.INTEGRATION",
+          "topic_id": "MTH.CALC",
+          "name": "Integration & Area Under Curve",
+          "objectives": [
+            "Integrate polynomials and evaluate definite integrals for area under curves"
+          ],
+          "jamb_weight": 0.04,
+          "prereqs": ["MTH.CALC.DIFFERENTIATION"]
+        }
+      ]
+    },
+    {
+      "id": "MTH.STAT",
+      "subject": "MTH",
+      "name": "Statistics & Probability",
+      "order": 5,
+      "subtopics": [
+        {
+          "id": "MTH.STAT.MEASURES",
+          "topic_id": "MTH.STAT",
+          "name": "Data Representation, Central Tendency & Dispersion",
+          "objectives": [
+            "Compute mean, median, mode, range, variance, and standard deviation from ungrouped and grouped data"
+          ],
+          "jamb_weight": 0.04,
+          "prereqs": ["MTH.NUM.BASES_FRACTIONS"]
+        },
+        {
+          "id": "MTH.STAT.PROBABILITY",
+          "topic_id": "MTH.STAT",
+          "name": "Permutations, Combinations & Probability",
+          "objectives": [
+            "Solve counting problems and compute probabilities of mutually exclusive and independent events"
+          ],
+          "jamb_weight": 0.04,
+          "prereqs": ["MTH.NUM.BASES_FRACTIONS"]
+        }
+      ]
+    }
+  ]
+}

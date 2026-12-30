@@ -1,0 +1,169 @@
+{
+  "subject": "ENG",
+  "name": "Use of English",
+  "exam_question_count": 60,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ENG.COMP",
+      "subject": "ENG",
+      "name": "Comprehension & Summary",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "ENG.COMP.MAIN_IDEA",
+          "topic_id": "ENG.COMP",
+          "name": "Main Idea, Purpose & Tone",
+          "objectives": [
+            "Identify the central theme, writer's purpose, and tone of a passage",
+            "Distinguish supporting details from main arguments"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": []
+        },
+        {
+          "id": "ENG.COMP.INFERENCE",
+          "topic_id": "ENG.COMP",
+          "name": "Inference & Implied Meaning",
+          "objectives": [
+            "Deduce implied meanings, attitudes, and logical conclusions from text"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["ENG.COMP.MAIN_IDEA"]
+        },
+        {
+          "id": "ENG.COMP.CLOZE_REGISTER",
+          "topic_id": "ENG.COMP",
+          "name": "Cloze Passage & Register",
+          "objectives": [
+            "Select contextually appropriate words in specialized registers (health, law, ICT, agriculture, commerce)"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "ENG.LEXIS",
+      "subject": "ENG",
+      "name": "Lexis & Vocabulary",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "ENG.LEXIS.SYNONYMS",
+          "topic_id": "ENG.LEXIS",
+          "name": "Synonyms (Nearest in Meaning)",
+          "objectives": [
+            "Identify words or phrases nearest in meaning within sentence context"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "ENG.LEXIS.ANTONYMS",
+          "topic_id": "ENG.LEXIS",
+          "name": "Antonyms (Opposite in Meaning)",
+          "objectives": [
+            "Identify words or phrases most nearly opposite in meaning within sentence context"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+          "topic_id": "ENG.LEXIS",
+          "name": "Idioms & Sentence Interpretation",
+          "objectives": [
+            "Interpret idiomatic expressions, proverbs, and figurative sentences accurately"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["ENG.LEXIS.SYNONYMS"]
+        }
+      ]
+    },
+    {
+      "id": "ENG.STRUCT",
+      "subject": "ENG",
+      "name": "Grammar & Sentence Structure",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "ENG.STRUCT.CONCORD",
+          "topic_id": "ENG.STRUCT",
+          "name": "Subject-Verb Concord & Agreement",
+          "objectives": [
+            "Apply agreement rules with collective nouns, compound subjects, and intervening phrases"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": []
+        },
+        {
+          "id": "ENG.STRUCT.TENSES_MODALS",
+          "topic_id": "ENG.STRUCT",
+          "name": "Tenses, Conditionals & Modals",
+          "objectives": [
+            "Use appropriate verb tenses, aspect, conditional clauses, and modal auxiliaries"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["ENG.STRUCT.CONCORD"]
+        },
+        {
+          "id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+          "topic_id": "ENG.STRUCT",
+          "name": "Prepositions, Question Tags & Clauses",
+          "objectives": [
+            "Select accurate prepositional collocations, question tags, and clause connectors"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["ENG.STRUCT.CONCORD"]
+        }
+      ]
+    },
+    {
+      "id": "ENG.ORAL",
+      "subject": "ENG",
+      "name": "Oral Forms",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "ENG.ORAL.VOWELS_CONSONANTS",
+          "topic_id": "ENG.ORAL",
+          "name": "Vowel & Consonant Sounds",
+          "objectives": [
+            "Recognize matching vowel, diphthong, and consonant sounds across spellings"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": []
+        },
+        {
+          "id": "ENG.ORAL.STRESS_EMPHATIC",
+          "topic_id": "ENG.ORAL",
+          "name": "Word Stress, Rhyme & Emphatic Stress",
+          "objectives": [
+            "Identify primary syllable stress, rhyme pairs, and emphatic stress contrast"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["ENG.ORAL.VOWELS_CONSONANTS"]
+        }
+      ]
+    },
+    {
+      "id": "ENG.NOVEL",
+      "subject": "ENG",
+      "name": "Prescribed Literary Text",
+      "order": 5,
+      "subtopics": [
+        {
+          "id": "ENG.NOVEL.PLOT_CHARACTERS",
+          "topic_id": "ENG.NOVEL",
+          "name": "Plot, Characters & Themes",
+          "objectives": [
+            "Recall key events, character roles, relationships, and central themes in the prescribed UTME text"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}
