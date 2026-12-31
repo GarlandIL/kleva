@@ -1,5 +1,5 @@
-// Dynamic Interactive Mini-Class Generator Edge Function (Supabase / Deno)
-// Generates a 4-stage interactive JAMB UTME concept lesson validated on the client against InteractiveLessonSchema.
+// Deep Multi-Chapter Interactive Lesson Generator Edge Function (Supabase / Deno)
+// Generates structured LessonDocumentSchema chapters (concrete-first Nigerian-English pedagogy) validated by the client.
 
 interface GenerateLessonPayload {
   subject: string;
@@ -7,7 +7,6 @@ interface GenerateLessonPayload {
   subtopicId: string;
   subtopicName: string;
   topicName: string;
-  weaknessReason?: string;
 }
 
 const CORS_HEADERS = {
@@ -31,10 +30,13 @@ Deno.serve(async (req: Request) => {
     }
 
     const prompt = [
-      `Create an interactive 4-stage JAMB UTME mini-class for ${body.subjectName} (${body.topicName} - ${body.subtopicName}).`,
-      "Write clear, direct Nigerian English. NEVER use em dashes. Use LaTeX $...$ for maths/chemical formulas.",
-      "Return strict JSON matching:",
-      "{ subtopic_id, subject, title, intuition, core_rule, guided_example: { prompt, steps: [{ title, explanation, check_prompt?, check_answer? }] }, checkpoint: { question, options: { A, B, C, D }, answer, hint }, speed_trick, common_traps: string[] }",
+      `Design a deep, beginner-friendly JAMB UTME lesson for ${body.subjectName} (${body.topicName}: ${body.subtopicName}).`,
+      "Pedagogical rules:",
+      "- Teach as if sitting beside a confused SS3 student: build concrete examples BEFORE formulas, never dump multiple formulas in one line.",
+      "- Clear direct Nigerian English. NEVER use em dashes. Use LaTeX $...$ for maths/science symbols.",
+      "- Include 3 or 4 progressive chapters, at least 1 concrete_example and 1 interactive step_builder with targeted wrong-option feedback.",
+      "Return strict JSON matching LessonDocumentSchema:",
+      "{ subtopic_id, subject, title, subtitle, chapters: [{ id, heading, body, concrete_example?: { expression, breakdown }, step_builder?: { problem, blanks: [{ id, prompt, options, answer, feedback_by_option, correct_feedback }] } }], rules_recap: [{ label, formula_or_rule }], ready_check: [{ question, options: { A, B, C, D }, answer, hint, explanation }], speed_trick, ai_prompt_suggestions: string[] }",
       JSON.stringify(body),
     ].join("\n\n");
 

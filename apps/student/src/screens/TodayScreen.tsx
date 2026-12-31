@@ -217,13 +217,23 @@ export function TodayScreen() {
           )}
 
           {mission.allItems.length > 0 && (
-            <Link
-              to="/practice?mode=mission"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#043B2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
-            >
-              <span>Start Today&apos;s Mission ({mission.allItems.length} items)</span>
-              <ArrowRight className="h-4 w-4 text-amber-300" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-col gap-2.5 sm:flex-row">
+              <Link
+                to="/practice?mode=mission"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#043B2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              >
+                <span>Start Today&apos;s Mission ({mission.allItems.length} items)</span>
+                <ArrowRight className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              </Link>
+              {mission.focusSubtopics[0] && (
+                <Link
+                  to={`/learn/${encodeURIComponent(mission.focusSubtopics[0])}`}
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#DDD9CE] bg-white px-5 text-sm font-semibold text-[#064E3B] transition-colors hover:border-[#064E3B]"
+                >
+                  Open lesson: {focusTopicNames[0] ?? "Main focus"}
+                </Link>
+              )}
+            </div>
           )}
         </section>
 

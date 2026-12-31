@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_SUBJECT_CODES, ContentPackSchema, InteractiveLessonSchema } from "@kleva/content-schema";
+import { ALL_SUBJECT_CODES, ContentPackSchema, LessonDocumentSchema } from "@kleva/content-schema";
 import { predictUtmeScore, type SubjectCode, type SubtopicMeta } from "@kleva/engine";
 import {
   IBASS_COURSES,
@@ -7,7 +7,7 @@ import {
   PACKS_BY_SUBJECT,
   getSpeedTricksForSubject,
 } from "../src/data/catalog.js";
-import { getLocalInteractiveLesson } from "../src/lib/lessons.js";
+import { askKlevaTutor, getLessonDocument } from "../src/lib/lessons.js";
 import { useKlevaStore } from "../src/store/useKlevaStore.js";
 
 describe("student catalog, all 25 packs & engine integration", () => {
@@ -60,13 +60,33 @@ describe("student catalog, all 25 packs & engine integration", () => {
     expect(pred.total_mid).toBe(240);
   });
 
-  it("provides valid interactive lessons for authored and synthesized subtopics", () => {
-    const authored = getLocalInteractiveLesson("MTH.NUM.INDICES", "MTH");
-    expect(InteractiveLessonSchema.safeParse(authored).success).toBe(true);
+  it("provides valid multi-chapter LessonDocument for authored and synthesized subtopics", async () => {
+    const authored = getLessonDocument("MTH.NUM.INDICES", "MTH");
+    expect(LessonDocumentSchema.safeParse(authored).success).toBe(true);
+    expect(authored.chapters.length).toBeGreaterThanOrEqual(2);
+    expect(authored.ready_check.length).toBeGreaterThanOrEqual(2);
 
     const yorSub = PACKS_BY_SUBJECT.YOR.subtopics[0]!.id;
-    const synthesized = getLocalInteractiveLesson(yorSub, "YOR");
-    expect(InteractiveLessonSchema.safeParse(synthesized).success).toBe(true);
-    expect(synthesized.guided_example.steps.length).toBeGreaterThanOrEqual(2);
+    const synthesized = getLessonDocument(yorSub, "YOR");
+    expect(LessonDocumentSchema.safeParse(synthesized).success).toBe(true);
+    expect(synthesized.chapters.length).toBeGreaterThanOrEqual(2);
+
+    const tutorReply = await askKlevaTutor({
+      lesson: authored,
+      question: "Why does a^0 equal 1 instead of 0?",
+      activeChapterHeading: authored.chapters[0]?.heading,
+      history: [],
+    });
+    expect(tutorReply.source).toBe("local_fallback");
+    expect(tutorReply.reply).toContain("2^0 = 1");
+
+    const directReply = await askKlevaTutor({
+      lesson: authored,
+      question: "Why is a^0 equal to 1?",
+      activeChapterHeading: authored.chapters[0]?.heading,
+      history: [],
+    });
+    expect(directReply.source).toBe("local_fallback");
+    expect(directReply.reply).toContain("divid");
   });
 });

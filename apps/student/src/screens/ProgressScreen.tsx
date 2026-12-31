@@ -305,13 +305,21 @@ export function ProgressScreen() {
                     </p>
                   </div>
 
-                  <Link
-                    to={`/practice?subtopic=${encodeURIComponent(topic.subtopic_id)}`}
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#064E3B] px-4 text-xs font-semibold text-white hover:bg-[#043B2D]"
-                  >
-                    <span>Practise this</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to={`/learn/${encodeURIComponent(topic.subtopic_id)}`}
+                      className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-4 text-xs font-semibold text-[#064E3B] hover:border-[#064E3B]"
+                    >
+                      Learn concept
+                    </Link>
+                    <Link
+                      to={`/practice?subtopic=${encodeURIComponent(topic.subtopic_id)}`}
+                      className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#064E3B] px-4 text-xs font-semibold text-white hover:bg-[#043B2D]"
+                    >
+                      <span>Practise this</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}
@@ -440,8 +448,14 @@ export function ProgressScreen() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <MasteryBadge band={item.band} />
+                        <Link
+                          to={`/learn/${encodeURIComponent(item.subtopic_id)}`}
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#DDD9CE] px-3 text-xs font-semibold text-[#111827] hover:border-[#064E3B] hover:text-[#064E3B]"
+                        >
+                          Learn
+                        </Link>
                         <Link
                           to={`/practice?subtopic=${encodeURIComponent(item.subtopic_id)}`}
                           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 text-xs font-semibold text-[#064E3B] hover:bg-[#ECEAE3]"

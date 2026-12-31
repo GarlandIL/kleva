@@ -16,6 +16,11 @@ const DiagnosticScreen = lazy(() =>
 const PracticeScreen = lazy(() =>
   import("./screens/PracticeScreen").then((m) => ({ default: m.PracticeScreen })),
 );
+const LearningWorkspaceScreen = lazy(() =>
+  import("./screens/LearningWorkspaceScreen").then((m) => ({
+    default: m.LearningWorkspaceScreen,
+  })),
+);
 const MockScreen = lazy(() =>
   import("./screens/MockScreen").then((m) => ({ default: m.MockScreen })),
 );
@@ -48,6 +53,7 @@ function RootRouter() {
         <Route path="/today" element={<TodayScreen />} />
         <Route path="/diagnostic" element={<DiagnosticScreen />} />
         <Route path="/practice" element={<PracticeScreen />} />
+        <Route path="/learn/:subtopicId" element={<LearningWorkspaceScreen />} />
         <Route path="/mock" element={<MockScreen />} />
         <Route path="/progress" element={<ProgressScreen />} />
         <Route path="*" element={<NotFoundScreen />} />

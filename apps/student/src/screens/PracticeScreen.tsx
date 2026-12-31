@@ -13,10 +13,9 @@ import {
   XCircle,
   Zap,
 } from "lucide-react";
-import type { InteractiveLesson, Item, OptionKey } from "@kleva/content-schema";
+import type { Item, OptionKey } from "@kleva/content-schema";
 import { selectShuffledPoolItems } from "@kleva/engine";
 import { AppShell } from "../components/AppShell";
-import { InteractiveLessonDeck } from "../components/InteractiveLessonDeck";
 import { MasteryBadge } from "../components/MasteryBadge";
 import { MathText } from "../components/MathText";
 import {
@@ -24,10 +23,6 @@ import {
   getConceptPrimerForSubtopic,
   getSpeedTricksForSubject,
 } from "../data/catalog";
-import {
-  generateDynamicAiLesson,
-  getLocalInteractiveLesson,
-} from "../lib/lessons";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
@@ -37,7 +32,6 @@ export function PracticeScreen() {
   const mode = searchParams.get("mode");
   const subtopicFilter = searchParams.get("subtopic");
   const sessionParam = searchParams.get("session");
-  const learnParam = searchParams.get("learn") === "1";
   const inSession = Boolean(mode === "mission" || subtopicFilter || sessionParam === "free");
 
   const { selectedSubjects, getWeaknesses } = useKlevaStore();
@@ -82,14 +76,13 @@ export function PracticeScreen() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold text-[#111827]">
-              Priority Topics to Teach &amp; Practise
+              Priority Topics to Learn &amp; Practise
             </h2>
             <div className="grid min-w-0 gap-2.5 sm:grid-cols-2">
               {weaknesses.map((w) => (
-                <Link
+                <div
                   key={w.subtopic_id}
-                  to={`/practice?subtopic=${encodeURIComponent(w.subtopic_id)}`}
-                  className="flex min-h-16 min-w-0 items-center justify-between gap-3 rounded-xl border border-[#DDD9CE] bg-white p-4 transition-colors hover:border-[#064E3B]"
+                  className="flex min-h-16 min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDD9CE] bg-white p-4"
                 >
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="truncate text-sm font-bold text-[#111827]">{w.name}</p>
@@ -98,8 +91,22 @@ export function PracticeScreen() {
                       <MasteryBadge band={w.band} />
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#064E3B]" aria-hidden="true" />
-                </Link>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Link
+                      to={`/learn/${encodeURIComponent(w.subtopic_id)}`}
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-3 text-xs font-semibold text-[#064E3B] hover:border-[#064E3B]"
+                    >
+                      Learn
+                    </Link>
+                    <Link
+                      to={`/practice?subtopic=${encodeURIComponent(w.subtopic_id)}`}
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg bg-[#064E3B] px-3 text-xs font-semibold text-white hover:bg-[#043B2D]"
+                    >
+                      <span>Drill</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
@@ -158,13 +165,12 @@ export function PracticeScreen() {
     );
   }
 
-  const sessionKey = `${mode ?? ""}-${subtopicFilter ?? ""}-${sessionParam ?? ""}-${learnParam ? "1" : "0"}`;
+  const sessionKey = `${mode ?? ""}-${subtopicFilter ?? ""}-${sessionParam ?? ""}`;
   return (
     <PracticeSessionView
       key={sessionKey}
       mode={mode}
       subtopicFilter={subtopicFilter}
-      forceLearn={learnParam}
     />
   );
 }
@@ -172,11 +178,9 @@ export function PracticeScreen() {
 function PracticeSessionView({
   mode,
   subtopicFilter,
-  forceLearn,
 }: {
   mode: string | null;
   subtopicFilter: string | null;
-  forceLearn: boolean;
 }) {
   const navigate = useNavigate();
 
@@ -184,7 +188,6 @@ function PracticeSessionView({
     packs,
     responses,
     getTodayMission,
-    getWeaknesses,
     getAllItems,
     getPassageById,
     recordResponse,
@@ -236,16 +239,6 @@ function PracticeSessionView({
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<OptionKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [showLessonClass, setShowLessonClass] = useState(() => {
-    if (forceLearn) return true;
-    if (!subtopicFilter) return false;
-    const first = sessionQueue[0]?.item;
-    if (!first) return false;
-    const band = getWeaknesses().find((w) => w.subtopic_id === first.subtopic_id)?.band;
-    return !band || band === "weak" || band === "not_started";
-  });
-  const [aiLessonOverride, setAiLessonOverride] = useState<InteractiveLesson | null>(null);
-  const [refreshingAiLesson, setRefreshingAiLesson] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const [showReport, setShowReport] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
@@ -259,33 +252,12 @@ function PracticeSessionView({
   const currentItem = currentEntry?.item;
 
   useEffect(() => {
-    if (!currentItem || submitted || showLessonClass) return;
+    if (!currentItem || submitted) return;
     const id = window.setInterval(() => {
       setItemSeconds((s) => s + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [currentItem, submitted, showLessonClass]);
-
-  const activeLesson = useMemo(() => {
-    if (!currentItem) return null;
-    if (aiLessonOverride && aiLessonOverride.subtopic_id === currentItem.subtopic_id) {
-      return aiLessonOverride;
-    }
-    return getLocalInteractiveLesson(currentItem.subtopic_id, currentItem.subject);
-  }, [currentItem, aiLessonOverride]);
-
-  async function handleRefreshAiLesson() {
-    if (!currentItem) return;
-    setRefreshingAiLesson(true);
-    const fresh = await generateDynamicAiLesson({
-      subject: currentItem.subject,
-      subtopicId: currentItem.subtopic_id,
-    });
-    if (fresh) {
-      setAiLessonOverride(fresh);
-    }
-    setRefreshingAiLesson(false);
-  }
+  }, [currentItem, submitted]);
 
   const summaryCard = useMemo(() => {
     if (!currentItem) return null;
@@ -404,38 +376,6 @@ function PracticeSessionView({
 
   const isCorrect = submitted && chosen === currentItem.answer;
 
-  if (showLessonClass && activeLesson) {
-    return (
-      <AppShell hideNav>
-        <div className="mx-auto max-w-3xl space-y-5">
-          <div className="flex items-center justify-between gap-3 border-b border-[#DDD9CE] pb-4">
-            <Link
-              to="/practice"
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#4B5563] hover:text-[#111827]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Back to Study</span>
-            </Link>
-            <span className="text-xs font-semibold text-[#4B5563]">
-              {SUBJECT_NAME_MAP[currentItem.subject]} Mini-Class
-            </span>
-          </div>
-
-          <InteractiveLessonDeck
-            lesson={activeLesson}
-            onStartPractice={() => {
-              setShowLessonClass(false);
-              setItemSeconds(0);
-              startRef.current = Date.now();
-            }}
-            onRefreshAi={handleRefreshAiLesson}
-            refreshingAi={refreshingAiLesson}
-          />
-        </div>
-      </AppShell>
-    );
-  }
-
   return (
     <AppShell hideNav>
       <div className="mx-auto max-w-3xl space-y-5">
@@ -456,14 +396,13 @@ function PracticeSessionView({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowLessonClass(true)}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-[#DDD9CE] bg-white px-3 text-xs font-semibold text-[#064E3B] hover:bg-[#EDF5F2]"
+            <Link
+              to={`/learn/${encodeURIComponent(currentItem.subtopic_id)}`}
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#DDD9CE] bg-white px-3 text-xs font-semibold text-[#064E3B] hover:bg-[#EDF5F2]"
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Class</span>
-            </button>
+              <span>Open lesson</span>
+            </Link>
             <span
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums ${
                 itemSeconds > 40

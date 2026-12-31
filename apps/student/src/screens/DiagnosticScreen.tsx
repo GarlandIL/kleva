@@ -34,9 +34,11 @@ export function DiagnosticScreen() {
   const {
     selectedSubjects,
     packs,
+    responses,
     diagnosedSubjects,
     recordResponse,
     markSubjectDiagnosed,
+    getWeaknesses,
   } = useKlevaStore();
 
   const [activeSubject, setActiveSubject] = useState<SubjectCode | null>(null);
@@ -373,16 +375,42 @@ export function DiagnosticScreen() {
         </div>
 
         {diagnosedSubjects.length > 0 && (
-          <div className="flex items-center justify-between rounded-xl border border-[#DDD9CE] bg-white px-5 py-4">
-            <p className="text-sm font-medium text-[#111827]">
-              Weakness Report ready for {diagnosedSubjects.length} subject(s).
-            </p>
-            <Link
-              to="/progress"
-              className="text-sm font-semibold text-[#064E3B] underline-offset-4 hover:underline"
-            >
-              View report
-            </Link>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD9CE] bg-white px-5 py-4">
+              <p className="text-sm font-medium text-[#111827]">
+                Weakness Report ready for {diagnosedSubjects.length} subject(s).
+              </p>
+              <Link
+                to="/progress"
+                className="text-sm font-semibold text-[#064E3B] underline-offset-4 hover:underline"
+              >
+                View report
+              </Link>
+            </div>
+
+            {(() => {
+              const idkIds = new Set(responses.filter((r) => r.idk).map((r) => r.subtopic_id));
+              const toLearn = getWeaknesses().filter((w) => idkIds.has(w.subtopic_id));
+              if (toLearn.length === 0) return null;
+              return (
+                <div className="space-y-2.5 rounded-xl border border-[#DDD9CE] bg-white p-5">
+                  <p className="text-xs font-bold text-[#111827]">
+                    Topics you marked to learn first
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {toLearn.slice(0, 6).map((w) => (
+                      <Link
+                        key={w.subtopic_id}
+                        to={`/learn/${encodeURIComponent(w.subtopic_id)}`}
+                        className="inline-flex min-h-11 items-center rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-3 text-xs font-semibold text-[#064E3B] hover:border-[#064E3B]"
+                      >
+                        {w.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         )}
       </div>

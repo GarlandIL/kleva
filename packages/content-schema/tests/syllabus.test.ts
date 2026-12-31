@@ -6,7 +6,7 @@ import {
   ALL_SUBJECT_CODES,
   CourseCatalogSchema,
   InstitutionCatalogSchema,
-  InteractiveLessonCatalogSchema,
+  LessonCatalogSchema,
   SubjectSyllabusSchema,
 } from "../src/index.js";
 
@@ -74,12 +74,12 @@ describe("syllabus, IBASS course, institution, and lesson JSON files", () => {
     }
   });
 
-  it("validates content/lessons/core.json against InteractiveLessonCatalogSchema", () => {
+  it("validates content/lessons/core.json against LessonCatalogSchema", () => {
     const raw = JSON.parse(readFileSync(coreLessonsFile, "utf8"));
-    const parsed = InteractiveLessonCatalogSchema.safeParse(raw);
+    const parsed = LessonCatalogSchema.safeParse(raw);
     expect(parsed.success, parsed.success ? "" : parsed.error.message).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.lessons.length).toBeGreaterThanOrEqual(8);
+      expect(parsed.data.lessons.length).toBeGreaterThanOrEqual(10);
     }
   });
 });

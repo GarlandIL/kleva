@@ -1,309 +1,939 @@
 {
-  "version": 1,
+  "version": 2,
   "lessons": [
     {
       "subtopic_id": "MTH.NUM.INDICES",
       "subject": "MTH",
-      "title": "Laws of Indices & Exponential Equations",
-      "intuition": "An exponent tells you how many times a base multiplies itself. Nearly every JAMB indices question collapses quickly once you rewrite composite numbers like $8, 9, 27, 32,$ or $125$ in prime bases ($2, 3, 5$).",
-      "core_rule": "$a^m \\times a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$, $a^{-n} = \\frac{1}{a^n}$, and $a^{p/q} = (\\sqrt[q]{a})^p$.",
-      "guided_example": {
-        "prompt": "Solve for $x$: $2^{2x-1} = 8^{x-2}$.",
-        "steps": [
-          {
-            "title": "Match both sides to the same prime base",
-            "explanation": "Rewrite $8$ as $2^3$, giving $2^{2x-1} = (2^3)^{x-2}$.",
-            "check_prompt": "What is $(2^3)^{x-2}$ when you multiply exponents?",
-            "check_answer": "$2^{3x-6}$"
-          },
-          {
-            "title": "Equate the exponents cleanly",
-            "explanation": "Since bases match ($2$), set $2x - 1 = 3x - 6$.",
-            "check_prompt": "What value of $x$ balances $2x - 1 = 3x - 6$?",
-            "check_answer": "$x = 5$"
+      "title": "Laws of Indices",
+      "subtitle": "Build every power rule from repeated multiplication first, so zero, negative, and fractional exponents stop feeling like guesswork.",
+      "chapters": [
+        {
+          "id": "counting-factors",
+          "heading": "1. An exponent simply counts how many times a number multiplies itself",
+          "body": "Forget letters like m and n for a moment. Look at $2^3$. The small raised 3 does not mean $2 \\times 3 = 6$; it means multiply three copies of $2$: $2 \\times 2 \\times 2 = 8$. Once you picture towers of multiplication, multiplying or dividing matching bases is just counting how many copies stand together.",
+          "concrete_example": {
+            "expression": "$2^3 \\times 2^4 = (2 \\times 2 \\times 2) \\times (2 \\times 2 \\times 2 \\times 2) = 2^7$",
+            "breakdown": "Three copies of 2 beside four copies of 2 gives seven copies of 2 in total ($3 + 4 = 7$). And when dividing $2^5 \\div 2^2$, two copies on top cancel two underneath, leaving $2^{5-2} = 2^3$."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "Evaluate $27^{-2/3}$ without a calculator.",
-        "options": {
-          "A": "$-9$",
-          "B": "$\\frac{1}{9}$",
-          "C": "$9$",
-          "D": "$-\\frac{1}{9}$"
         },
-        "answer": "B",
-        "hint": "A negative exponent means reciprocal (flip the fraction), NOT a negative number!"
-      },
-      "speed_trick": "Never raise to the top power before taking the root. Take the cube root of $27$ first ($3$), square it ($9$), then flip for the minus sign ($1/9$).",
-      "common_traps": [
-        "Thinking $27^{-2/3}$ produces a negative answer (minus exponent only means $1 / a^n$).",
-        "Forgetting to multiply BOTH terms when expanding $(2^3)^{x-2}$."
+        {
+          "id": "zero-and-negative",
+          "heading": "2. Why $2^0 = 1$ and why negative powers create fractions (never minus numbers)",
+          "body": "Most JAMB traps come from guessing what $a^0$ or $2^{-3}$ means. Instead of guessing, walk down a ladder one step at a time. Each time the exponent drops by $1$, you simply divide the previous value by the base. Use the interactive Power Ladder below to watch $2^3$ walk down past $2^0$ into negative exponents.",
+          "lab_widget": {
+            "type": "power_ladder",
+            "caption": "Step the exponent down past 0 to see why negative powers flip into fractions rather than turning negative.",
+            "focus": "zero_and_negative"
+          }
+        },
+        {
+          "id": "fractional-roots",
+          "heading": "3. Fractional exponents: always take the root first, then the power",
+          "body": "Think of a fraction exponent $p/q$ like a tree: the top number ($p$) is the power high in the branches, and the bottom number ($q$) is the ROOT sitting underground. In $27^{2/3}$, the root is $3$ (cube root) and the power is $2$. Always take the root first because shrinking $27$ down to $3$ makes squaring effortless without a calculator.",
+          "concrete_example": {
+            "expression": "$27^{-2/3} = \\frac{1}{(\\sqrt[3]{27})^2} = \\frac{1}{3^2} = \\frac{1}{9}$",
+            "breakdown": "Step 1: Minus sign means reciprocal ($1 / \\dots$). Step 2: Bottom $3$ means cube root of $27$, which is $3$. Step 3: Top $2$ squares $3$ to $9$. Result: $\\frac{1}{9}$."
+          }
+        },
+        {
+          "id": "equation-builder",
+          "heading": "4. Solving JAMB exponential equations by matching prime bases",
+          "body": "When JAMB writes $8^{x-2}$ beside $2^{2x-1}$, the two sides look different only because $8$ is wearing a disguise. Rewrite $8, 9, 16, 25, 27, 32,$ or $125$ in prime bases ($2, 3, 5$). Fill in each missing step below to solve an exam equation yourself.",
+          "step_builder": {
+            "problem": "Solve for $x$: $2^{2x-1} = 8^{x-2}$",
+            "blanks": [
+              {
+                "id": "b1",
+                "prompt": "First rewrite $8$ as a power of $2$: $8^{x-2} = (2^{[ ? ]})^{x-2}$",
+                "options": ["2", "3", "4", "-3"],
+                "answer": "3",
+                "feedback_by_option": {
+                  "2": "$2^2$ is $4$, not $8$. Count $2 \\times 2 \\times 2 = 8$.",
+                  "4": "$2^4$ is $16$, one step too far.",
+                  "-3": "Positive $8$ is $2^3$; $2^{-3}$ is $\\frac{1}{8}$."
+                },
+                "correct_feedback": "Right. $2 \\times 2 \\times 2 = 8$, so $8 = 2^3$."
+              },
+              {
+                "id": "b2",
+                "prompt": "Now multiply the outer exponent across BOTH terms: $(2^3)^{x-2} = 2^{[ ? ]}$",
+                "options": ["3x - 2", "3x - 6", "x + 1", "3x + 6"],
+                "answer": "3x - 6",
+                "feedback_by_option": {
+                  "3x - 2": "Common JAMB trap: you multiplied $3$ by $x$, but forgot to multiply $3$ by $-2$.",
+                  "x + 1": "Power of a power multiplies exponents ($3(x-2)$), not adds.",
+                  "3x + 6": "Check the sign: $+3 \\times (-2) = -6$."
+                },
+                "correct_feedback": "Clean distribution: $3(x - 2) = 3x - 6$."
+              },
+              {
+                "id": "b3",
+                "prompt": "Bases match ($2$), so equate exponents: $2x - 1 = 3x - 6$. What is $x$?",
+                "options": ["5", "-5", "7", "1"],
+                "answer": "5",
+                "feedback_by_option": {
+                  "-5": "Watch signs when moving terms: $-1 + 6 = +5$, and $3x - 2x = x$.",
+                  "7": "Move $-6$ across as $+6$: $6 - 1 = 5$, not $7$.",
+                  "1": "Double-check substituting $x = 1$: $2^1 \\neq 8^{-1}$."
+                },
+                "correct_feedback": "Exact! Subtracting $2x$ and adding $6$ gives $x = 5$."
+              }
+            ]
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "Multiplying matching bases", "formula_or_rule": "$a^m \\times a^n = a^{m+n}$" },
+        { "label": "Dividing matching bases", "formula_or_rule": "$a^m \\div a^n = a^{m-n}$" },
+        { "label": "Power raised to a power", "formula_or_rule": "$(a^m)^n = a^{mn}$" },
+        { "label": "Zero & negative powers", "formula_or_rule": "$a^0 = 1$ and $a^{-n} = \\frac{1}{a^n}$ ($a \\neq 0$)" },
+        { "label": "Root-first fractional power", "formula_or_rule": "$a^{p/q} = (\\sqrt[q]{a})^p$" }
+      ],
+      "ready_check": [
+        {
+          "question": "Without a calculator, what is the value of $16^{-3/4}$?",
+          "options": {
+            "A": "$-8$",
+            "B": "$\\frac{1}{8}$",
+            "C": "$8$",
+            "D": "$-\\frac{1}{8}$"
+          },
+          "answer": "B",
+          "hint": "Remember the Power Ladder: the negative sign puts everything over $1$. Then take the $4$th root of $16$ before cubing.",
+          "explanation": "$\\sqrt[4]{16} = 2$ (since $2^4 = 16$). Cube $2$ to get $8$, then flip for the negative exponent: $\\frac{1}{8}$."
+        },
+        {
+          "question": "Simplify $\\frac{9^{1/2} \\times 27^{2/3}}{3^2}$.",
+          "options": {
+            "A": "$1$",
+            "B": "$3$",
+            "C": "$9$",
+            "D": "$27$"
+          },
+          "answer": "B",
+          "hint": "Take roots directly: $9^{1/2} = \\sqrt{9} = 3$, and $27^{2/3} = (\\sqrt[3]{27})^2 = 9$.",
+          "explanation": "$3 \\times 9 = 27$, and dividing by $3^2 = 9$ leaves $\\frac{27}{9} = 3$."
+        }
+      ],
+      "speed_trick": "On fractional negative powers like $27^{-2/3}$, scan options and immediately cross out any negative number; a negative exponent on a positive base ONLY flips the fraction.",
+      "ai_prompt_suggestions": [
+        "Explain again why $2^0 = 1$ and not $0$",
+        "Walk me through $81^{-3/4}$ slowly",
+        "Give me one more prime-base equation to solve"
+      ]
+    },
+    {
+      "subtopic_id": "MTH.ALG.QUADRATIC",
+      "subject": "MTH",
+      "title": "Quadratic Equations & Sum/Product of Roots",
+      "subtitle": "Solve quadratics fast by factoring or completing the square, and read root sums directly without solving for $x$.",
+      "chapters": [
+        {
+          "id": "why-zero-product",
+          "heading": "1. Why factoring to zero solves equations",
+          "body": "If two numbers multiply to give $12$, they could be $3 \\times 4$, $2 \\times 6$, or $1 \\times 12$, so you cannot pin down either number. If two expressions multiply to give $0$, at least one of them MUST be zero. That is why you always rearrange $ax^2 + bx + c = 0$ before factoring.",
+          "concrete_example": {
+            "expression": "$x^2 - 5x + 6 = 0 \\implies (x - 2)(x - 3) = 0$",
+            "breakdown": "Look for two numbers that multiply to $+6$ and add to $-5$: $-2$ and $-3$. Setting each bracket to $0$ gives $x = 2$ or $x = 3$."
+          }
+        },
+        {
+          "id": "roots-shortcut",
+          "heading": "2. Sum and product of roots without ever solving the equation",
+          "body": "JAMB loves asking for $\\alpha + \\beta$, $\\alpha\\beta$, or $\\alpha^2 + \\beta^2$ where $\\alpha$ and $\\beta$ are roots of $ax^2 + bx + c = 0$. Finding the roots separately wastes minutes and invites messy square roots. Instead, read the coefficients $a, b, c$ directly.",
+          "step_builder": {
+            "problem": "If $\\alpha$ and $\\beta$ are roots of $2x^2 - 6x + 5 = 0$, find $\\alpha + \\beta$ and $\\alpha\\beta$.",
+            "blanks": [
+              {
+                "id": "q1",
+                "prompt": "Using $\\alpha + \\beta = -b/a$ with $a = 2$ and $b = -6$, compute $\\alpha + \\beta$:",
+                "options": ["3", "-3", "5/2", "-6"],
+                "answer": "3",
+                "feedback_by_option": {
+                  "-3": "Watch the double minus sign: $-(-6)/2 = +6/2 = 3$.",
+                  "5/2": "$c/a$ is the product $\\alpha\\beta$, not the sum.",
+                  "-6": "Remember to negate $b$ AND divide by $a = 2$."
+                },
+                "correct_feedback": "Spot on: $-(-6)/2 = 3$."
+              },
+              {
+                "id": "q2",
+                "prompt": "Using $\\alpha\\beta = c/a$, compute $\\alpha\\beta$:",
+                "options": ["5/2", "5", "-5/2", "3"],
+                "answer": "5/2",
+                "feedback_by_option": {
+                  "5": "Always divide by leading coefficient $a = 2$.",
+                  "-5/2": "Product uses $+c/a$, no minus sign."
+                },
+                "correct_feedback": "Clean: $\\alpha\\beta = 5/2$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "discriminant-nature",
+          "heading": "3. Predicting whether roots are real, equal, or non-real ($b^2 - 4ac$)",
+          "body": "Inside the quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, the value under the square root sign decides everything. Equal roots occur precisely when $b^2 - 4ac = 0$, because adding and subtracting $0$ gives the exact same value twice.",
+          "concrete_example": {
+            "expression": "$x^2 - kx + 9 = 0$ has equal roots when $(-k)^2 - 4(1)(9) = 0$",
+            "breakdown": "$k^2 = 36 \\implies k = \\pm 6$. JAMB frequently includes only $+6$ or asks for both $\\pm 6$."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "Sum & product of roots", "formula_or_rule": "$\\alpha + \\beta = -b/a$ and $\\alpha\\beta = c/a$" },
+        { "label": "Square sum identity", "formula_or_rule": "$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$" },
+        { "label": "Equal roots condition", "formula_or_rule": "$b^2 - 4ac = 0$" }
+      ],
+      "ready_check": [
+        {
+          "question": "If the roots of $x^2 - 5x + 3 = 0$ are $\\alpha$ and $\\beta$, find $\\alpha^2 + \\beta^2$.",
+          "options": {
+            "A": "$19$",
+            "B": "$25$",
+            "C": "$31$",
+            "D": "$13$"
+          },
+          "answer": "A",
+          "hint": "Find $\\alpha + \\beta = 5$ and $\\alpha\\beta = 3$, then plug into $(\\alpha + \\beta)^2 - 2\\alpha\\beta$.",
+          "explanation": "$5^2 - 2(3) = 25 - 6 = 19$."
+        }
+      ],
+      "speed_trick": "Memorize $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$; it saves 60+ seconds of solving messy surd roots.",
+      "ai_prompt_suggestions": [
+        "Why is the sum of roots $-b/a$ instead of $+b/a$?",
+        "Show me how to form a quadratic from two given roots",
+        "Practise one discriminant $k$-value question"
       ]
     },
     {
       "subtopic_id": "ENG.STRUCT.CONCORD",
       "subject": "ENG",
       "title": "Concord & Subject-Verb Agreement",
-      "intuition": "JAMB hides the real subject of a sentence by inserting distracting prepositional phrases like 'along with', 'in addition to', or 'of the students' right before the verb.",
-      "core_rule": "Phrases joined by 'as well as', 'together with', or 'accompanied by' follow the FIRST subject; 'neither...nor' and 'either...or' follow the CLOSER subject.",
-      "guided_example": {
-        "prompt": "Choose the right verb: The principal, together with all the prefects, ___ at the gate.",
-        "steps": [
-          {
-            "title": "Cross out the parenthetical phrase",
-            "explanation": "Treat ', together with all the prefects,' as an aside. Only 'The principal' controls the verb.",
-            "check_prompt": "Is 'The principal' singular or plural?",
-            "check_answer": "Singular (takes 'is' or 'was', never 'are' or 'were')"
-          },
-          {
-            "title": "Check proximity rule contrast",
-            "explanation": "If it read 'Neither the principal nor the prefects ___', then 'the prefects' sits closest to the blank, so plural 'are' wins."
+      "subtitle": "Strip away interrupting phrases so you immediately match the real grammatical subject to its verb.",
+      "chapters": [
+        {
+          "id": "parenthetical-xray",
+          "heading": "1. Cross out distracting phrases joined by 'together with' or 'as well as'",
+          "body": "JAMB tests concord by slipping long plural nouns between the true subject and the verb. Words like 'together with', 'along with', 'accompanied by', and 'in addition to' are side notes inside commas; they NEVER turn a singular subject into a plural subject.",
+          "lab_widget": {
+            "type": "sentence_xray",
+            "caption": "Click the distracting phrase inside the sentence to cross it out and expose the true grammatical subject."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "Neither the coach nor his players ___ ready for the rain.",
-        "options": {
-          "A": "was",
-          "B": "is",
-          "C": "were",
-          "D": "has been"
         },
-        "answer": "C",
-        "hint": "With 'neither ... nor', match the verb to the noun directly before the gap ('players')."
-      },
-      "speed_trick": "Mentally bracket out anything between two commas ('..., together with ...,') before reading the verb; the right answer pops out in 3 seconds.",
-      "common_traps": [
-        "Agreement with 'each of the boys' (subject is 'each' -> always singular).",
-        "Treating 'news', 'mathematics', or 'measles' as plural."
+        {
+          "id": "proximity-rule",
+          "heading": "2. 'Neither...nor' and 'Either...or' follow the closer noun",
+          "body": "Unlike 'together with', pairs like 'either...or' and 'neither...nor' ask you to look right beside the verb gap. Whichever subject sits closer to the verb decides singular vs plural.",
+          "concrete_example": {
+            "expression": "Neither the principal nor the prefects WERE late.",
+            "breakdown": "'The prefects' (plural) sits directly beside the blank, so plural 'were' is required. Flip their order ('Neither the prefects nor the principal WAS late') and singular 'was' wins."
+          }
+        },
+        {
+          "id": "tricky-singulars",
+          "heading": "3. Words that sound plural in everyday speech but take singular verbs",
+          "body": "Pay special attention to distributive pronouns and collective units tested heavily by JAMB: 'each', 'everyone', 'nobody', 'either of', 'one of the students', 'more than one', and subject names ending in '-s' like Mathematics, news, or measles.",
+          "step_builder": {
+            "problem": "Select the correct verb for these two frequent UTME traps:",
+            "blanks": [
+              {
+                "id": "c1",
+                "prompt": "One of the players ___ injured during training.",
+                "options": ["was", "were", "are", "have been"],
+                "answer": "was",
+                "feedback_by_option": {
+                  "were": "'players' is inside 'of the players'; the actual subject is 'One' (singular).",
+                  "are": "Requires plural subject; 'One' is singular.",
+                  "have been": "'One' takes 'has been', never 'have been'."
+                },
+                "correct_feedback": "Correct. Subject = 'One' -> 'was'."
+              },
+              {
+                "id": "c2",
+                "prompt": "A basket of ripe mangoes ___ placed on the table.",
+                "options": ["are", "were", "is", "have"],
+                "answer": "is",
+                "feedback_by_option": {
+                  "are": "You are counting ONE basket, not loose mangoes.",
+                  "were": "Plural verb clashes with singular 'A basket'."
+                },
+                "correct_feedback": "Right! 'A basket' is singular."
+              }
+            ]
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "Parenthetical phrases", "formula_or_rule": "'with', 'as well as', 'along with' follow the FIRST subject." },
+        { "label": "Correlative pairs", "formula_or_rule": "'either...or', 'neither...nor' match the CLOSER subject." },
+        { "label": "Indefinite pronouns", "formula_or_rule": "'Each', 'everyone', 'one of + plural noun' always take a singular verb." }
+      ],
+      "ready_check": [
+        {
+          "question": "The governor, accompanied by three commissioners, ___ inspecting the road today.",
+          "options": {
+            "A": "are",
+            "B": "is",
+            "C": "were",
+            "D": "have been"
+          },
+          "answer": "B",
+          "hint": "Mentally erase ', accompanied by three commissioners,'. Who is inspecting?",
+          "explanation": "'The governor' is singular, so present singular 'is' fits."
+        }
+      ],
+      "speed_trick": "Cover everything inside commas before the verb with your thumb; whichever singular or plural noun remains standing controls the answer.",
+      "ai_prompt_suggestions": [
+        "Explain 'one of the boys who...' vs 'the only one of the boys who...'",
+        "Why does 'More than one person' take a singular verb?",
+        "Test me on 2 tricky concord sentences"
       ]
     },
     {
       "subtopic_id": "ENG.ORAL.STRESS",
       "subject": "ENG",
-      "title": "Emphatic & Syllabic Word Stress",
-      "intuition": "JAMB tests word stress in two predictable ways: suffix rules (like '-tion' and '-ic') and two-syllable noun-versus-verb pairs ('IM-port' vs 'im-PORT').",
-      "core_rule": "Words ending in '-tion', '-sion', '-ic', and '-ian' place primary stress on the syllable directly BEFORE that ending; two-syllable nouns stress syllable 1, verbs stress syllable 2.",
-      "guided_example": {
-        "prompt": "Find the stressed syllable in 'ed-u-CA-tion' vs 'pro-DUCE' (verb).",
-        "steps": [
-          {
-            "title": "Spot the suffix anchor",
-            "explanation": "Count back 1 syllable from '-tion': ed-u-CA-tion has '-CA-' right before '-tion'.",
-            "check_prompt": "Where does stress land in 'de-mo-CRA-tic'?",
-            "check_answer": "On '-CRA-' (1 syllable before '-tic')"
-          },
-          {
-            "title": "Check noun vs verb pairs",
-            "explanation": "'PRE-sent' is a noun; 'pre-SENT' is a verb. Look at surrounding words ('a PRE-sent' vs 'to pre-SENT')."
+      "title": "Word Stress & Emphatic Stress",
+      "subtitle": "Predict primary syllable stress cleanly using reliable suffix rules instead of guessing from casual speech.",
+      "chapters": [
+        {
+          "id": "suffix-rules",
+          "heading": "1. Suffixes act like stress magnets",
+          "body": "Everyday spoken pronunciation across Nigeria often levels out syllable stress, which traps students in Oral English. In JAMB, stress follows strict suffix offsets counting backward from the end of the word.",
+          "lab_widget": {
+            "type": "stress_stepper",
+            "caption": "Inspect words ending in -tion, -ic, -ian, -ate, and -logy to see how counting backward locks the stressed syllable."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "Which option shows the correct stress pattern for 'pho-to-GRAPH-ic'?",
-        "options": {
-          "A": "PHO-to-graph-ic",
-          "B": "pho-TO-graph-ic",
-          "C": "pho-to-GRAPH-ic",
-          "D": "pho-to-graph-IC"
         },
-        "answer": "C",
-        "hint": "Find the '-ic' ending and step one syllable left."
-      },
-      "speed_trick": "'-tion / -ic / -ian' -> 1 back; '-ate / -phy / -logy / -ise' -> 2 back from the end. Memorizing those two offsets solves 80% of JAMB stress questions.",
-      "common_traps": [
-        "Judging stress by how fast a word is spoken casually in Nigerian English rather than suffix rules.",
-        "Missing emphatic stress questions (choose the statement that contradicts the CAPITALIZED word)."
+        {
+          "id": "noun-verb-pairs",
+          "heading": "2. Two-syllable noun vs verb stress shifts",
+          "body": "When the same spelling acts as both a noun and a verb (export, conduct, present, insult, rebel), English pushes stress onto the FIRST syllable for the noun and onto the SECOND syllable for the verb.",
+          "concrete_example": {
+            "expression": "EX-port (noun) vs ex-PORT (verb)",
+            "breakdown": "Look at context cues: 'a major EX-port' needs noun stress; 'to ex-PORT cocoa' needs verb stress."
+          }
+        },
+        {
+          "id": "emphatic-contrast",
+          "heading": "3. Emphatic stress: pick the question whose focus word contradicts the CAPITALIZED word",
+          "body": "In emphatic stress items, JAMB capitalizes ONE word in a sentence (e.g., 'Chidi bought a RED car yesterday') and asks which question that sentence answers. The correct question MUST replace the capitalized word with a direct alternative.",
+          "step_builder": {
+            "problem": "Sentence: 'Amina travelled to KANO by train.' Which word must the right question challenge?",
+            "blanks": [
+              {
+                "id": "s1",
+                "prompt": "Pick the question that directly forces stress onto KANO:",
+                "options": [
+                  "Did Amina travel to Kaduna by train?",
+                  "Did Musa travel to Kano by train?",
+                  "Did Amina travel to Kano by air?"
+                ],
+                "answer": "Did Amina travel to Kaduna by train?",
+                "feedback_by_option": {
+                  "Did Musa travel to Kano by train?": "That replaces 'Amina', which would capitalize AMINA instead of KANO.",
+                  "Did Amina travel to Kano by air?": "That challenges 'train', which would capitalize TRAIN."
+                },
+                "correct_feedback": "Exact match: replacing Kano with Kaduna places stress squarely on KANO."
+              }
+            ]
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "-tion / -sion / -ic / -ian", "formula_or_rule": "Stress lands 1 syllable BEFORE the ending (ed-u-CA-tion)." },
+        { "label": "-ate / -phy / -logy / -ise", "formula_or_rule": "Stress lands 2 syllables BEFORE the final syllable (bi-OL-o-gy)." },
+        { "label": "Emphatic stress rule", "formula_or_rule": "Pick the option that disagrees ONLY with the capitalized word." }
+      ],
+      "ready_check": [
+        {
+          "question": "Which option shows correct primary stress for 'dem-o-crat-ic'?",
+          "options": {
+            "A": "DEM-o-crat-ic",
+            "B": "dem-O-crat-ic",
+            "C": "dem-o-CRAT-ic",
+            "D": "dem-o-crat-IC"
+          },
+          "answer": "C",
+          "hint": "Find the '-ic' ending and move one syllable left.",
+          "explanation": "Words ending in '-ic' place primary stress on the penultimate syllable: dem-o-CRAT-ic."
+        }
+      ],
+      "speed_trick": "On emphatic stress questions, eliminate any option that still contains the CAPITALIZED word; the right question never echoes it.",
+      "ai_prompt_suggestions": [
+        "Explain -ate vs -tion stress rules with 3 JAMB examples",
+        "Give me 3 noun vs verb two-syllable pairs",
+        "Why is bi-OL-o-gy stressed on OL?"
       ]
     },
     {
       "subtopic_id": "ENG.NOVEL.LEKKI",
       "subject": "ENG",
-      "title": "The Lekki Headmaster (Prescribed UTME Novel)",
-      "intuition": "JAMB tests character motives, key conflicts around Stardom Schools, and specific events in Kabir Alabi Garba's 'The Lekki Headmaster' (Mr Bepo Adewale's integrity dilemma and relocation pressures).",
-      "core_rule": "Keep the central characters clear: Principal Bepo Adewale (moral anchor torn between loyalty to Nigeria/Stardom and family pressure in London), Mrs Ibidun Adewale (in the UK), and Alhaja (Stardom Schools proprietor).",
-      "guided_example": {
-        "prompt": "Why does Mr Bepo struggle to leave Stardom Schools even after securing a UK relocation route?",
-        "steps": [
-          {
-            "title": "Identify the moral and personal tension",
-            "explanation": "Bepo spent over two decades building academic discipline at Stardom Schools despite tempting offers and family pressure.",
-            "check_prompt": "Who founded and owns Stardom Schools?",
-            "check_answer": "Alhaja (the proprietress)"
-          },
-          {
-            "title": "Connect key themes",
-            "explanation": "Watch for themes of brain drain ('japa'), integrity under pressure, and quiet institutional stewardship."
+      "title": "The Lekki Headmaster (Prescribed Novel)",
+      "subtitle": "Master the characters, conflicts at Stardom Schools, and central themes tested in 2025-2027 Use of English.",
+      "chapters": [
+        {
+          "id": "setting-premise",
+          "heading": "1. Who Mr Bepo Adewale is and why Stardom Schools matters",
+          "body": "Written by Kabir Alabi Garba, 'The Lekki Headmaster' follows Mr Bepo Adewale, the dedicated principal of Stardom Schools in Lekki, Lagos. Having served for over two decades, Bepo sits at a crossroads: his wife Ibidun and children are already settled in the United Kingdom pressing him to join them, while his conscience ties him to his students and school standards in Nigeria.",
+          "concrete_example": {
+            "expression": "Stardom Schools (Lekki) vs London Relocation",
+            "breakdown": "Watch how JAMB pairs internal school crises (disputes, staff politics, student discipline, excursion incidents) against Bepo's emotional farewell dilemma."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "What broad social theme runs centrally through 'The Lekki Headmaster'?",
-        "options": {
-          "A": "Colonial military rule in 1966",
-          "B": "Educational leadership amid emigration ('japa') pressures",
-          "C": "Rural oil spillage protests",
-          "D": "Pre-colonial trade routes"
         },
-        "answer": "B",
-        "hint": "Think about the pull between Mr Bepo's family abroad and his school mission in Lekki."
-      },
-      "speed_trick": "Before reading long novel questions, scan character names in the stem first; JAMB rarely changes character roles between sittings.",
-      "common_traps": [
-        "Mixing up characters from older retired JAMB novels ('The Life Changer') with 'The Lekki Headmaster'."
-      ]
-    },
-    {
-      "subtopic_id": "CHM.STOICH.MOLES",
-      "subject": "CHM",
-      "title": "Stoichiometry, Mole Concept & Chemical Equations",
-      "intuition": "Every Chemistry calculation follows one master bridge: convert given mass, gas volume, or molarity into MOLES first, apply the balanced equation ratio, then convert back to the target unit.",
-      "core_rule": "$n = \\frac{\\text{mass}}{M_r}$, $n = C \\times V(\\text{dm}^3)$, $n_{\\text{gas at STP}} = \\frac{V}{22.4\\text{ dm}^3}$, and $C_a V_a / C_b V_b = n_a / n_b$.",
-      "guided_example": {
-        "prompt": "How many moles of $H_2SO_4$ neutralize $25\\text{ cm}^3$ of $0.2\\text{ M}$ $NaOH$?",
-        "steps": [
-          {
-            "title": "Write the balanced acid-base ratio",
-            "explanation": "$H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O$. Acid-to-base ratio is $1 : 2$.",
-            "check_prompt": "Convert $25\\text{ cm}^3$ to $\\text{dm}^3$ (divide by 1000).",
-            "check_answer": "$0.025\\text{ dm}^3$"
-          },
-          {
-            "title": "Find moles of $NaOH$, then divide by 2",
-            "explanation": "$n(\\text{NaOH}) = 0.2 \\times 0.025 = 0.005\\text{ mol}$. So $n(H_2SO_4) = 0.005 / 2 = 0.0025\\text{ mol}$."
+        {
+          "id": "characters-conflict",
+          "heading": "2. Characters, relationships, and major themes",
+          "body": "JAMB comprehension and novel items love testing minor staff interactions, proprietress decisions by Alhaja, and recurring themes of brain drain ('japa'), quiet integrity versus bribery, and educational leadership.",
+          "lab_widget": {
+            "type": "timeline_compare",
+            "caption": "Explore key roles and turning points across The Lekki Headmaster.",
+            "focus": "lekki_headmaster"
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "What volume does $0.5\\text{ mol}$ of oxygen gas occupy at STP (molar volume $= 22.4\\text{ dm}^3$)?",
-        "options": {
-          "A": "$5.6\\text{ dm}^3$",
-          "B": "$11.2\\text{ dm}^3$",
-          "C": "$22.4\\text{ dm}^3$",
-          "D": "$44.8\\text{ dm}^3$"
         },
-        "answer": "B",
-        "hint": "Multiply moles ($0.5$) by $22.4\\text{ dm}^3$."
-      },
-      "speed_trick": "In titration problems ($H_2SO_4$ vs $NaOH$), check the $1:2$ coefficient FIRST before touching the calculator; half the distractors come from using $1:1$.",
-      "common_traps": [
-        "Forgetting to convert $\\text{cm}^3$ to $\\text{dm}^3$ (divide by 1000).",
-        "Using $1:1$ mole ratio for diprotic acids like $H_2SO_4$ reacting with $NaOH$."
-      ]
-    },
-    {
-      "subtopic_id": "GOV.NIG.CONSTITUTIONS",
-      "subject": "GOV",
-      "title": "Nigerian Colonial Constitutions (1922 to 1960)",
-      "intuition": "Memorize the 4 colonial milestones as an ascending ladder of Nigerian self-rule: Elections (1922) -> Regions (1946) -> Ministers/Consultation (1951) -> Federalism (1954).",
-      "core_rule": "Clifford 1922 (introduced elective principle in Lagos and Calabar), Richards 1946 (created 3 regions), Macpherson 1951 (broad consultation, quasi-federal), Lyttelton 1954 (true federalism).",
-      "guided_example": {
-        "prompt": "Which constitution first allowed Nigerians in Lagos and Calabar to vote for Legislative Council seats?",
-        "steps": [
-          {
-            "title": "Match milestone to governor",
-            "explanation": "1922 Clifford Constitution introduced the elective principle (4 seats: 3 Lagos, 1 Calabar) and sparked Herbert Macaulay's NNDP.",
-            "check_prompt": "Which constitution came next in 1946 to split Nigeria into North, West, and East?",
-            "check_answer": "Richards Constitution (1946)"
-          },
-          {
-            "title": "Separate 1951 from 1954",
-            "explanation": "Macpherson (1951) broke down over the Kano riots and eastern crisis; Lyttelton (1954) established true federalism with Premiers."
+        {
+          "id": "exam-recall",
+          "heading": "3. Separating 'The Lekki Headmaster' from retired past novels",
+          "body": "Do not rely on summaries of 'The Life Changer' (Salma, Ummi, Omar) or 'Sweet Sixteen'. Confirm character roles carefully before locking an answer.",
+          "step_builder": {
+            "problem": "Check two core facts about the novel:",
+            "blanks": [
+              {
+                "id": "l1",
+                "prompt": "Who serves as the proprietress of Stardom Schools?",
+                "options": ["Alhaja", "Mrs Ibidun", "Ummi"],
+                "answer": "Alhaja",
+                "feedback_by_option": {
+                  "Mrs Ibidun": "Ibidun is Bepo's wife living in London, not the school owner.",
+                  "Ummi": "Ummi is from the retired novel 'The Life Changer'."
+                },
+                "correct_feedback": "Correct: Alhaja founded and owns Stardom Schools."
+              }
+            ]
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "True federalism in Nigeria was legally established by which colonial constitution?",
-        "options": {
-          "A": "Clifford Constitution of 1922",
-          "B": "Richards Constitution of 1946",
-          "C": "Macpherson Constitution of 1951",
-          "D": "Lyttelton Constitution of 1954"
-        },
-        "answer": "D",
-        "hint": "Think of the 1954 London/Lagos conferences that separated federal and regional powers."
-      },
-      "speed_trick": "Use the 4-word ladder 'E-R-M-F': Elective (Clifford 1922), Regionalism (Richards 1946), Ministers (Macpherson 1951), Federalism (Lyttelton 1954).",
-      "common_traps": [
-        "Confusing Richards 1946 (regional councils under unitary center) with Lyttelton 1954 (true federalism).",
-        "Confusing Lugard's 1914 Amalgamation with a constitution."
+        }
+      ],
+      "rules_recap": [
+        { "label": "Author & Setting", "formula_or_rule": "Kabir Alabi Garba; Stardom Schools, Lekki, Lagos." },
+        { "label": "Protagonist", "formula_or_rule": "Principal Bepo Adewale (over 20 years of quiet service)." },
+        { "label": "Core Theme", "formula_or_rule": "Brain drain ('japa'), ethical integrity, and institutional duty." }
+      ],
+      "ready_check": [
+        {
+          "question": "Why does Mr Bepo feel torn about relocating to the United Kingdom in 'The Lekki Headmaster'?",
+          "options": {
+            "A": "He lacks a valid passport throughout the story",
+            "B": "He is balancing family ties abroad against decades of commitment to Stardom Schools",
+            "C": "He prefers rural farming over school leadership",
+            "D": "He was dismissed from Stardom Schools"
+          },
+          "answer": "B",
+          "hint": "Remember his long service at Stardom versus his wife and children in London.",
+          "explanation": "Bepo's inner conflict centres on duty to Nigerian education and Stardom students versus joining his family in the UK."
+        }
+      ],
+      "speed_trick": "Verify the character's school role vs home role first; JAMB distractors swap Mrs Ibidun and Alhaja deliberately.",
+      "ai_prompt_suggestions": [
+        "Summarize Mr Bepo's key challenges at Stardom Schools",
+        "List the top themes likely to be tested in UTME",
+        "Quiz me with 3 short novel recall questions"
       ]
     },
     {
       "subtopic_id": "PHY.MECH.MOTION",
       "subject": "PHY",
       "title": "Equations of Uniformly Accelerated Motion",
-      "intuition": "Every SUVAT problem gives you 3 out of 5 variables ($s, u, v, a, t$) and asks for a 4th. Pick the one equation that avoids the variable you do not have or need.",
-      "core_rule": "$v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$, and $s = \\frac{u+v}{2}t$. Under gravity downwards, $a = +g \\approx 10\\text{ m/s}^2$; upwards, $a = -g$.",
-      "guided_example": {
-        "prompt": "A stone starts from rest and falls freely for $3\\text{ s}$ ($g = 10\\text{ m/s}^2$). Find distance fallen.",
-        "steps": [
-          {
-            "title": "List knowns from wording clues",
-            "explanation": "'From rest' means $u = 0$. Knowns: $u = 0, t = 3\\text{ s}, a = 10\\text{ m/s}^2$. Need $s$ (no $v$).",
-            "check_prompt": "Which equation connects $s, u, a,$ and $t$ without $v$?",
-            "check_answer": "$s = ut + \\frac{1}{2}at^2$"
-          },
-          {
-            "title": "Substitute cleanly",
-            "explanation": "$s = 0 + \\frac{1}{2}(10)(3^2) = 5 \\times 9 = 45\\text{ m}$."
+      "subtitle": "Translate English phrases like 'from rest' into SUVAT variables and choose the one equation that skips what you do not need.",
+      "chapters": [
+        {
+          "id": "translating-clues",
+          "heading": "1. Every Physics word hides a number ($u = 0$ or $v = 0$)",
+          "body": "Students rarely fail motion calculations because of algebra; they fail because they miss two disguised clues. Whenever a question says 'starts from rest', write $u = 0$. Whenever an object 'comes to rest' or 'reaches maximum height', write $v = 0$.",
+          "concrete_example": {
+            "expression": "Dropped stone -> $u = 0,\\; a = +g = 10\\text{ m/s}^2$",
+            "breakdown": "Thrown vertically upward -> final velocity at the peak is $v = 0$, and gravity opposes motion so $a = -g = -10\\text{ m/s}^2$."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "A ball is thrown straight up at $20\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). What maximum height does it reach?",
-        "options": {
-          "A": "$10\\text{ m}$",
-          "B": "$20\\text{ m}$",
-          "C": "$40\\text{ m}$",
-          "D": "$200\\text{ m}$"
         },
-        "answer": "B",
-        "hint": "At maximum height, final velocity $v = 0$. Use $v^2 = u^2 - 2gh$."
-      },
-      "speed_trick": "For free fall from rest ($g = 10$), height after $t$ seconds is always simply $5t^2$ ($5\\text{m}, 20\\text{m}, 45\\text{m}, 80\\text{m}$ for $t = 1, 2, 3, 4\\text{s}$).",
-      "common_traps": [
-        "Forgetting to set $u = 0$ ('from rest') or $v = 0$ ('comes to stop' / 'maximum height').",
-        "Forgetting to square $t$ in $\\frac{1}{2}at^2$."
+        {
+          "id": "choosing-equation",
+          "heading": "2. Pick the right equation by checking which variable is missing",
+          "body": "There are 5 variables ($s, u, v, a, t$) and 4 standard equations, each intentionally leaving ONE variable out. List the 3 numbers you know, identify the 1 you want, and pick the equation missing the leftover letter.",
+          "step_builder": {
+            "problem": "A ball is thrown vertically upward at $20\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Find the maximum height $h$ reached.",
+            "blanks": [
+              {
+                "id": "p1",
+                "prompt": "Notice you know $u = 20$, $v = 0$ (at peak), $a = -10$, and want $s = h$. Time $t$ is missing! Which formula avoids $t$?",
+                "options": ["v = u + at", "s = ut + 0.5at^2", "v^2 = u^2 + 2as"],
+                "answer": "v^2 = u^2 + 2as",
+                "feedback_by_option": {
+                  "v = u + at": "Does not contain distance $s$ (height).",
+                  "s = ut + 0.5at^2": "Needs time $t$, which is not given."
+                },
+                "correct_feedback": "Right! $v^2 = u^2 + 2as$ needs no time $t$."
+              },
+              {
+                "id": "p2",
+                "prompt": "Substitute $0 = 20^2 + 2(-10)h \\implies 20h = 400$. What is $h$?",
+                "options": ["10 m", "20 m", "40 m", "200 m"],
+                "answer": "20 m",
+                "feedback_by_option": {
+                  "10 m": "$400 \\div 20$ is $20$, not $10$.",
+                  "40 m": "Remember $2 \\times 10 = 20$ divides $400$, not $10$.",
+                  "200 m": "Divide $400$ by $20$, not by $2$."
+                },
+                "correct_feedback": "Exact: $h = 400 / 20 = 20\\text{ m}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "free-fall-pattern",
+          "heading": "3. The 5t^2 free-fall pattern ($g = 10\\text{ m/s}^2$)",
+          "body": "When dropping anything from rest ($u = 0$) with $g = 10$, distance $s = 0 + \\frac{1}{2}(10)t^2$ simplifies to $s = 5t^2$. Knowing $5, 20, 45, 80$ metres for $1, 2, 3, 4$ seconds lets you verify gravity answers in 2 seconds.",
+          "concrete_example": {
+            "expression": "$t = 1\\text{s} \\rightarrow 5\\text{m};\\; t = 2\\text{s} \\rightarrow 20\\text{m};\\; t = 3\\text{s} \\rightarrow 45\\text{m}$",
+            "breakdown": "Because speed increases every second, each next second covers much more ground than the previous one."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "No distance s", "formula_or_rule": "$v = u + at$" },
+        { "label": "No final velocity v", "formula_or_rule": "$s = ut + \\frac{1}{2}at^2$" },
+        { "label": "No time t", "formula_or_rule": "$v^2 = u^2 + 2as$" },
+        { "label": "No acceleration a", "formula_or_rule": "$s = \\frac{u+v}{2}t$" }
+      ],
+      "ready_check": [
+        {
+          "question": "A car starts from rest and accelerates uniformly at $4\\text{ m/s}^2$ for $5\\text{ s}$. How far does it travel?",
+          "options": {
+            "A": "$20\\text{ m}$",
+            "B": "$40\\text{ m}$",
+            "C": "$50\\text{ m}$",
+            "D": "$100\\text{ m}$"
+          },
+          "answer": "C",
+          "hint": "Use $u = 0, a = 4, t = 5$ in $s = ut + \\frac{1}{2}at^2$ (remember to square $t$!).",
+          "explanation": "$s = 0 + \\frac{1}{2}(4)(5^2) = 2 \\times 25 = 50\\text{ m}$."
+        }
+      ],
+      "speed_trick": "Check units and 'from rest' $u=0$ first; for upward throws with $g=10$, time to peak is simply $t = u / 10$.",
+      "ai_prompt_suggestions": [
+        "Why is $a = -10$ when thrown up but $+10$ coming down?",
+        "How do velocity-time graph areas work?",
+        "Walk me through a braking deceleration question"
+      ]
+    },
+    {
+      "subtopic_id": "CHM.STOICH.MOLES",
+      "subject": "CHM",
+      "title": "Stoichiometry & the Mole Concept",
+      "subtitle": "Use one master Mole Bridge instead of memorizing disconnected Chemistry formulas.",
+      "chapters": [
+        {
+          "id": "why-moles-exist",
+          "heading": "1. Atoms react by count (moles), never directly by grams",
+          "body": "Two grams of Hydrogen holds far more atoms than two grams of Oxygen because Hydrogen atoms are 16 times lighter. That is why you can NEVER compare grams directly between two chemicals. Always walk across the Mole Bridge: convert your starting substance into MOLES first, apply the balanced equation ratio, then convert into the unit asked.",
+          "lab_widget": {
+            "type": "mole_bridge",
+            "caption": "Adjust titration volume and molarity to watch moles move cleanly across the 1:2 H2SO4 : NaOH bridge."
+          }
+        },
+        {
+          "id": "cm3-trap",
+          "heading": "2. Converting $\\text{cm}^3$ to $\\text{dm}^3$ (the #1 titration mark-loser)",
+          "body": "Molarity ($\\text{mol/dm}^3$) measures moles inside $1\\text{ dm}^3$ ($1000\\text{ cm}^3$). Whenever JAMB gives volume in $\\text{cm}^3$ (such as $25\\text{ cm}^3$), always divide by $1000$ before multiplying by concentration.",
+          "step_builder": {
+            "problem": "How many moles of $H_2SO_4$ neutralize $25\\text{ cm}^3$ of $0.2\\text{ mol/dm}^3$ $NaOH$?",
+            "blanks": [
+              {
+                "id": "m1",
+                "prompt": "Balanced equation: $H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O$. How many moles of $NaOH$ are in $25\\text{ cm}^3$ of $0.2\\text{ M}$?",
+                "options": ["5.0 mol", "0.005 mol", "0.05 mol"],
+                "answer": "0.005 mol",
+                "feedback_by_option": {
+                  "5.0 mol": "You forgot to divide $25\\text{ cm}^3$ by $1000$ to get $0.025\\text{ dm}^3$.",
+                  "0.05 mol": "$0.2 \\times 0.025 = 0.005$, one extra zero after the decimal."
+                },
+                "correct_feedback": "Right: $0.2 \\times (25/1000) = 0.005\\text{ mol}$ of NaOH."
+              },
+              {
+                "id": "m2",
+                "prompt": "From the equation ratio $1\\;H_2SO_4 : 2\\;NaOH$, how many moles of $H_2SO_4$ react?",
+                "options": ["0.005 mol", "0.010 mol", "0.0025 mol"],
+                "answer": "0.0025 mol",
+                "feedback_by_option": {
+                  "0.005 mol": "That assumes a $1:1$ ratio; $H_2SO_4$ is dibasic ($1:2$ with $NaOH$).",
+                  "0.010 mol": "You multiplied by $2$ instead of dividing by $2$."
+                },
+                "correct_feedback": "Exact! Half of $0.005 = 0.0025\\text{ mol}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "stp-gases",
+          "heading": "3. Gases at STP ($22.4\\text{ dm}^3$)",
+          "body": "At standard temperature and pressure (STP), 1 mole of any ideal gas occupies $22.4\\text{ dm}^3$, regardless of gas mass.",
+          "concrete_example": {
+            "expression": "$0.5\\text{ mol of } O_2\\text{ at STP} = 0.5 \\times 22.4 = 11.2\\text{ dm}^3$",
+            "breakdown": "Moles = Volume at STP $\\div\\; 22.4\\text{ dm}^3$."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "From mass (g)", "formula_or_rule": "$n = \\text{mass} / M_r$" },
+        { "label": "From solution", "formula_or_rule": "$n = C \\times \\frac{V(\\text{cm}^3)}{1000}$" },
+        { "label": "From gas at STP", "formula_or_rule": "$n = V(\\text{dm}^3) / 22.4$" },
+        { "label": "Titration ratio", "formula_or_rule": "$\\frac{C_a V_a}{C_b V_b} = \\frac{n_a}{n_b}$" }
+      ],
+      "ready_check": [
+        {
+          "question": "What mass of sodium hydroxide ($NaOH$, $M_r = 40$) is needed to prepare $250\\text{ cm}^3$ of a $0.2\\text{ mol/dm}^3$ solution?",
+          "options": {
+            "A": "$2\\text{ g}$",
+            "B": "$4\\text{ g}$",
+            "C": "$8\\text{ g}$",
+            "D": "$20\\text{ g}$"
+          },
+          "answer": "A",
+          "hint": "Step 1: Find moles in $0.25\\text{ dm}^3$ ($0.2 \\times 0.25$). Step 2: Multiply moles by $M_r = 40$.",
+          "explanation": "$n = 0.2 \\times 0.25 = 0.05\\text{ mol}$. Mass $= 0.05 \\times 40 = 2\\text{ g}$."
+        }
+      ],
+      "speed_trick": "Memorize key $M_r$ landmarks ($NaOH = 40$, $H_2SO_4 = 98$, $CaCO_3 = 100$) and check whether $\\text{cm}^3$ was divided by $1000$ before multiplying.",
+      "ai_prompt_suggestions": [
+        "Explain limiting reagent vs excess reactant clearly",
+        "Why does 1 mole of H2 equal 22.4 dm3 same as O2?",
+        "Solve a $C_a V_a / C_b V_b$ titration example"
       ]
     },
     {
       "subtopic_id": "BIO.CELL.DIFFUSION_OSMOSIS",
       "subject": "BIO",
       "title": "Diffusion, Osmosis & Active Transport",
-      "intuition": "All passive movement runs DOWN a concentration gradient without ATP; ONLY active transport uses ATP to pump substances UP a gradient against nature.",
-      "core_rule": "Osmosis moves WATER molecules across a semi-permeable membrane from high water potential (dilute/hypotonic) to low water potential (concentrated/hypertonic).",
-      "guided_example": {
-        "prompt": "What happens to a red blood cell placed in distilled water vs concentrated salt solution?",
-        "steps": [
-          {
-            "title": "Compare water concentration inside vs outside",
-            "explanation": "Distilled water has MORE water molecules (hypotonic) than cell cytoplasm, so water enters by osmosis.",
-            "check_prompt": "Because animal cells lack a rigid cell wall, what happens when too much water enters?",
-            "check_answer": "Haemolysis (bursting)"
-          },
-          {
-            "title": "Check concentrated solution contrast",
-            "explanation": "In concentrated salt solution (hypertonic), water leaves the cell -> animal cell shrivels (crenation); plant cell membrane pulls away from wall (plasmolysis)."
+      "subtitle": "Predict whether a cell swells, bursts, shrivels, or plasmolyzes simply by asking where more free water sits.",
+      "chapters": [
+        {
+          "id": "passive-vs-active",
+          "heading": "1. Rolling downhill (passive) vs pumping uphill (active transport)",
+          "body": "Particles spread naturally from crowded regions to less crowded regions without costing energy (Diffusion and Osmosis). ONLY Active Transport spends ATP energy to pump substances from low concentration to high concentration against the gradient (like root hair cells absorbing scarce soil minerals).",
+          "concrete_example": {
+            "expression": "Soil ($0.1\\%$ nitrate) $\\rightarrow$ Root cell ($0.8\\%$ nitrate)",
+            "breakdown": "Because ions are moving FROM lower to higher concentration, the root MUST burn ATP via Active Transport."
           }
-        ]
-      },
-      "checkpoint": {
-        "question": "Which process explains how plant roots absorb mineral salts when soil concentration is LOWER than inside the root cell?",
-        "options": {
-          "A": "Osmosis",
-          "B": "Diffusion",
-          "C": "Active transport",
-          "D": "Plasmolysis"
         },
-        "answer": "C",
-        "hint": "Moving mineral ions FROM low concentration TO high concentration requires energy (ATP)."
-      },
-      "speed_trick": "Picture 'Water chases Salt/Sugar': water ALWAYS crosses the membrane toward whichever side is more salty or sugary.",
-      "common_traps": [
-        "Confusing crenation (animal cell shrinking) with plasmolysis (plant cell shrinking inside its rigid cell wall).",
-        "Thinking mineral ions move by osmosis (osmosis is strictly for solvent/water molecules)."
+        {
+          "id": "tonicity-lab",
+          "heading": "2. Water ALWAYS chases the saltier/sugarier side",
+          "body": "Osmosis moves ONLY water molecules across a selectively permeable membrane. Rather than memorizing confusing Greek words blindly, compare where more dissolved salt or sugar sits: pure/dilute solution (hypotonic) has MORE free water, so water flows TOWARD the concentrated (hypertonic) side. Test animal vs plant cells below.",
+          "lab_widget": {
+            "type": "cell_tonicity",
+            "caption": "Switch outside solution from distilled water (hypotonic) to concentrated salt (hypertonic) to compare animal RBC vs walled plant cells."
+          }
+        },
+        {
+          "id": "animal-vs-plant",
+          "heading": "3. Why plant cells become turgid instead of bursting",
+          "body": "Animal red blood cells have only a thin cell membrane, so taking in too much water stretches them until they burst (haemolysis). Plant cells are wrapped in a rigid cellulose cell wall that pushes back, making them firm and turgid (critical for keeping leaves upright).",
+          "step_builder": {
+            "problem": "A plant strip is soaked in concentrated sucrose solution for 30 minutes.",
+            "blanks": [
+              {
+                "id": "bio1",
+                "prompt": "Which direction does water move, and what happens to the plant cytoplasm?",
+                "options": [
+                  "Water enters; cell bursts",
+                  "Water leaves; cytoplasm shrinks from wall (plasmolysis)",
+                  "Water leaves; cell becomes turgid"
+                ],
+                "answer": "Water leaves; cytoplasm shrinks from wall (plasmolysis)",
+                "feedback_by_option": {
+                  "Water enters; cell bursts": "Concentrated sucrose is hypertonic outside, drawing water OUT; besides, plant walls prevent bursting.",
+                  "Water leaves; cell becomes turgid": "Turgidity happens when water ENTERS the cell, not leaves."
+                },
+                "correct_feedback": "Right! Water moves out toward the concentrated sucrose, shrinking the cell membrane away from the cell wall (plasmolysis)."
+              }
+            ]
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "Osmosis", "formula_or_rule": "Movement of WATER only through a semi-permeable membrane (down water potential)." },
+        { "label": "Animal cell extremes", "formula_or_rule": "Bursts in pure water (haemolysis); shrivels in salt (crenation)." },
+        { "label": "Plant cell extremes", "formula_or_rule": "Firm in pure water (turgid); membrane shrinks from wall in salt (plasmolysis)." },
+        { "label": "Active transport", "formula_or_rule": "Moves ions UP concentration gradient using ATP energy." }
+      ],
+      "ready_check": [
+        {
+          "question": "If freshwater Amoeba is placed in sea water, what happens to its contractile vacuole activity?",
+          "options": {
+            "A": "Stops or slows sharply because less water enters by osmosis",
+            "B": "Increases rapidly as salt water floods in",
+            "C": "Bursts immediately from excess water intake",
+            "D": "Unchanged regardless of external water potential"
+          },
+          "answer": "A",
+          "hint": "Remember the contractile vacuole pumps OUT excess water entering by osmosis. In salty sea water, water tries to leave instead.",
+          "explanation": "In hypertonic sea water, freshwater stops entering by osmosis, so the contractile vacuole slows down or stops."
+        }
+      ],
+      "speed_trick": "Before answering any Biology osmosis question, draw a quick arrow: 'Water moves toward the MORE concentrated solution.'",
+      "ai_prompt_suggestions": [
+        "Explain flaccid vs plasmolyzed in plants",
+        "Why does placing wilted lettuce in cold water make it crisp?",
+        "Difference between crenation and haemolysis"
+      ]
+    },
+    {
+      "subtopic_id": "ECO.MICRO.ELASTICITY",
+      "subject": "ECO",
+      "title": "Price Elasticity of Demand & Supply",
+      "subtitle": "Connect percentage changes directly to total revenue and seller behavior without mixing up elastic vs inelastic.",
+      "chapters": [
+        {
+          "id": "rubber-band-intuition",
+          "heading": "1. Think of Elasticity as how much buyers stretch away when price rises",
+          "body": "If pure sachet water jumps from ₦50 to ₦70, almost everyone still buys it because you need water daily (inelastic, $E_d < 1$). If a luxury biscuit jumps 50%, many shoppers switch immediately to alternatives (elastic, $E_d > 1$). Availability of close substitutes is the single biggest driver of price elasticity.",
+          "concrete_example": {
+            "expression": "$E_d = \\frac{\\%\\;\\Delta Q_d}{\\%\\;\\Delta P}$",
+            "breakdown": "If price rises by $10\\%$ and quantity demanded drops by $30\\%$, then $E_d = 30 / 10 = 3.0$ (Elastic, since $> 1$). Ignore the negative sign when classifying magnitude."
+          }
+        },
+        {
+          "id": "computing-ped",
+          "heading": "2. Step-by-step calculation from old and new prices",
+          "body": "Always compute percentage change OVER THE ORIGINAL value: $\\frac{\\text{New} - \\text{Old}}{\\text{Old}} \\times 100\\%$. Practice a standard JAMB calculation cleanly below.",
+          "step_builder": {
+            "problem": "Price of a notebook rises from ₦200 to ₦240, and weekly demand falls from 500 to 450.",
+            "blanks": [
+              {
+                "id": "e1",
+                "prompt": "Compute percentage change in price ($\\frac{240 - 200}{200} \\times 100$):",
+                "options": ["10%", "20%", "40%"],
+                "answer": "20%",
+                "feedback_by_option": {
+                  "10%": "Check the arithmetic: $40 / 200 = 0.20 = 20\\%$.",
+                  "40%": "₦40 is the Naira rise; divide by original ₦200 to turn it into a percentage."
+                },
+                "correct_feedback": "Right: price rose by $20\\%$."
+              },
+              {
+                "id": "e2",
+                "prompt": "Demand fell from $500$ to $450$ ($10\\%$ drop). Compute $E_d = 10\\% \\div 20\\%$:",
+                "options": ["0.5 (Inelastic)", "2.0 (Elastic)", "1.0 (Unitary)"],
+                "answer": "0.5 (Inelastic)",
+                "feedback_by_option": {
+                  "2.0 (Elastic)": "Quantity goes on TOP, Price goes on BOTTOM ($10 / 20 = 0.5$).",
+                  "1.0 (Unitary)": "Unitary means $\\%\\Delta Q = \\%\\Delta P$."
+                },
+                "correct_feedback": "Clean: $E_d = 0.5 < 1$, so demand is inelastic."
+              }
+            ]
+          }
+        },
+        {
+          "id": "total-revenue",
+          "heading": "3. How sellers gain or lose revenue ($P \\times Q$)",
+          "body": "If demand is INELASTIC ($E_d < 1$, necessities like salt or petrol), raising price increases Total Revenue because quantity falls very little. If demand is ELASTIC ($E_d > 1$), raising price actually CUTS Total Revenue because too many buyers walk away.",
+          "concrete_example": {
+            "expression": "Inelastic: Price $\\uparrow$ $\\implies$ Revenue $\\uparrow$; Elastic: Price $\\uparrow$ $\\implies$ Revenue $\\downarrow$",
+            "breakdown": "Government taxes goods with INELASTIC demand (fuel, cigarettes) because tax revenue stays high even after price rises."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "PED Formula", "formula_or_rule": "$E_d = \\frac{\\%\\;\\Delta Q}{\\%\\;\\Delta P}$ (always Quantity over Price)" },
+        { "label": "Classifications", "formula_or_rule": "$E_d > 1$ Elastic; $E_d < 1$ Inelastic; $E_d = 1$ Unitary; $E_d = 0$ Perfectly Inelastic" },
+        { "label": "Revenue rule", "formula_or_rule": "Raise price to grow revenue ONLY when demand is inelastic." }
+      ],
+      "ready_check": [
+        {
+          "question": "If the price of salt increases by $25\\%$ and quantity demanded falls by $5\\%$, demand for salt is:",
+          "options": {
+            "A": "Perfectly elastic",
+            "B": "Elastic ($5$)",
+            "C": "Inelastic ($0.2$)",
+            "D": "Unitary elastic ($1$)"
+          },
+          "answer": "C",
+          "hint": "Place $\\%\\Delta Q$ ($5\\%$) over $\\%\\Delta P$ ($25\\%$).",
+          "explanation": "$E_d = 5 / 25 = 0.2$, which is less than $1$ (inelastic, typical for necessities like salt)."
+        }
+      ],
+      "speed_trick": "Alphabetical order helper: 'Q' comes before 'P' in Quantity-over-Price, or remember 'Quantity reacts to Price' so Quantity sits on top.",
+      "ai_prompt_suggestions": [
+        "Explain Cross Elasticity of Demand for substitutes vs complements",
+        "Draw a vertical vs horizontal demand curve in words",
+        "Why does taxation fall heavier on buyers when demand is inelastic?"
+      ]
+    },
+    {
+      "subtopic_id": "GOV.NIG.CONSTITUTIONS",
+      "subject": "GOV",
+      "title": "Nigerian Colonial Constitutions (1922 to 1960)",
+      "subtitle": "Follow the step-by-step political ladder from Lugard's 1914 Amalgamation to Independence.",
+      "chapters": [
+        {
+          "id": "why-timeline",
+          "heading": "1. Follow how British rule slowly yielded self-government in four stages",
+          "body": "Instead of cramming isolated dates, trace the single storyline across colonial Nigeria: First Nigerians entered the Legislative Council by election (1922), then Nigeria split into three regions (1946), then Nigerian ministers joined power (1951), and finally regions gained real constitutional autonomy under True Federalism (1954).",
+          "lab_widget": {
+            "type": "timeline_compare",
+            "caption": "Click each constitution along the timeline to compare its Legislative Council, Regional Setup, and JAMB exam landmark.",
+            "focus": "constitutions"
+          }
+        },
+        {
+          "id": "separating-traps",
+          "heading": "2. Do not confuse Richards (1946) with Lyttelton (1954)",
+          "body": "Both 1946 and 1954 mention Nigeria's three regions (North, West, East). The difference tested by JAMB every year: Richards 1946 created regional councils only as advisory bodies under a UNITARY centre, while Lyttelton 1954 created TRUE FEDERALISM with exclusive/concurrent lists and Regional Premiers.",
+          "step_builder": {
+            "problem": "Match these two landmarks accurately:",
+            "blanks": [
+              {
+                "id": "g1",
+                "prompt": "Which constitution introduced Nigeria's first elective principle (3 Lagos, 1 Calabar seat)?",
+                "options": ["Clifford 1922", "Richards 1946", "Lyttelton 1954"],
+                "answer": "Clifford 1922",
+                "feedback_by_option": {
+                  "Richards 1946": "Richards introduced regionalism, not elections (which began in 1922).",
+                  "Lyttelton 1954": "Lyttelton established true federalism 32 years later."
+                },
+                "correct_feedback": "Right! Sir Hugh Clifford's 1922 Constitution sparked Nigeria's first political party (Herbert Macaulay's NNDP, 1923)."
+              },
+              {
+                "id": "g2",
+                "prompt": "Which crisis prompted the 1953 London/Lagos conferences leading to Lyttelton 1954?",
+                "options": ["1953 Kano Riot & Enahoro independence motion", "1962 Census Crisis", "1914 Amalgamation"],
+                "answer": "1953 Kano Riot & Enahoro independence motion",
+                "feedback_by_option": {
+                  "1962 Census Crisis": "Happened after independence in the First Republic.",
+                  "1914 Amalgamation": "Occurred under Lord Lugard long before 1951 Macpherson."
+                },
+                "correct_feedback": "Exact! Breakdown of the 1951 Macpherson Constitution led straight to true federalism in 1954."
+              }
+            ]
+          }
+        },
+        {
+          "id": "independence-milestones",
+          "heading": "3. Regional self-government (1957, 1959) and Independence (1960)",
+          "body": "After 1954, the Western and Eastern regions gained internal self-government in 1957 alongside Nigeria's first Prime Minister (Sir Abubakar Tafawa Balewa), followed by the Northern Region in 1959 and full Independence on 1 October 1960.",
+          "concrete_example": {
+            "expression": "E-R-M-F Ladder: 1922 (Elective) -> 1946 (Regionalism) -> 1951 (Ministers) -> 1954 (Federalism)",
+            "breakdown": "Remember: Lugard (1914) = Amalgamation (Nigerian Council, NOT elected); Clifford (1922) = first elections."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "1922 Clifford", "formula_or_rule": "Elective principle (4 seats: 3 Lagos, 1 Calabar); NNDP formed." },
+        { "label": "1946 Richards", "formula_or_rule": "Divided Nigeria into 3 regions (North, West, East) without true federalism." },
+        { "label": "1951 Macpherson", "formula_or_rule": "Consultative assembly at Ibadan; collapsed over 1953 crisis." },
+        { "label": "1954 Lyttelton", "formula_or_rule": "True Federalism: Exclusive/Concurrent lists, Premiers, and federal civil service." }
+      ],
+      "ready_check": [
+        {
+          "question": "What major constitutional shift separated the 1954 Lyttelton Constitution from the 1946 Richards Constitution?",
+          "options": {
+            "A": "Introduction of the elective principle in Lagos",
+            "B": "Abolition of the Office of Prime Minister",
+            "C": "Adoption of true federalism with shared legislative powers and regional Premiers",
+            "D": "Amalgamation of the Northern and Southern Protectorates"
+          },
+          "answer": "C",
+          "hint": "Remember Richards 1946 was still unitary at the centre; Lyttelton 1954 shared power formally.",
+          "explanation": "Lyttelton 1954 established true federalism, defining exclusive, concurrent, and residual powers."
+        }
+      ],
+      "speed_trick": "Lock in the acronym 'E-R-M-F': Elective (1922), Regions (1946), Ministers (1951), Federalism (1954).",
+      "ai_prompt_suggestions": [
+        "Compare Macpherson 1951 vs Lyttelton 1954 defects and merits",
+        "When did Eastern, Western, and Northern regions gain self-government?",
+        "Difference between 1960 Independence and 1963 Republican constitutions"
+      ]
+    },
+    {
+      "subtopic_id": "LIT.GEN.FIGURES",
+      "subject": "LIT",
+      "title": "Figures of Speech & Sound Devices",
+      "subtitle": "Distinguish metaphor, metonymy, synecdoche, oxymoron, irony, and sound devices cleanly inside unseen poetry.",
+      "chapters": [
+        {
+          "id": "comparison-family",
+          "heading": "1. Comparison devices: Simile vs Metaphor vs Personification",
+          "body": "Both Simile and Metaphor link two unrelated things. Simile announces the comparison using 'like' or 'as' ('brave as a lion'). Metaphor states it directly ('she is a lion'). Personification gives human emotions or actions to non-human objects ('the angry wind slapped the window').",
+          "concrete_example": {
+            "expression": "'The crown rejected the bill' vs 'All hands on deck'",
+            "breakdown": "'Crown' stands for the King/Monarchy (Metonymy: closely associated symbol). 'Hands' are actual physical parts of sailors standing for whole sailors (Synecdoche: part for whole)."
+          }
+        },
+        {
+          "id": "contrast-devices",
+          "heading": "2. Contrast traps: Oxymoron vs Paradox vs Antithesis",
+          "body": "JAMB tests whether you recognize where contrasting words sit. Put two opposite words side by side ('bitter sweet', 'open secret', 'living dead') -> Oxymoron. Stretch a seemingly absurd full sentence that reveals truth ('the child is father of the man') -> Paradox.",
+          "step_builder": {
+            "problem": "Identify the exact device in two classic JAMB poetry lines:",
+            "blanks": [
+              {
+                "id": "lit1",
+                "prompt": "'Pen is mightier than the sword.' Both 'pen' (writing) and 'sword' (war) represent powers associated with them:",
+                "options": ["Metonymy", "Synecdoche", "Simile"],
+                "answer": "Metonymy",
+                "feedback_by_option": {
+                  "Synecdoche": "A pen is not a physical part of an author's body; it is an associated symbol (Metonymy).",
+                  "Simile": "No 'like' or 'as' comparison word appears."
+                },
+                "correct_feedback": "Right! Associated objects ('pen' = writing, 'sword' = war) = Metonymy."
+              },
+              {
+                "id": "lit2",
+                "prompt": "'O death, where is thy sting?' The poet speaks directly to an abstract idea as if it can answer:",
+                "options": ["Apostrophe", "Alliteration", "Onomatopoeia"],
+                "answer": "Apostrophe",
+                "feedback_by_option": {
+                  "Alliteration": "Alliteration repeats initial consonant sounds.",
+                  "Onomatopoeia": "Onomatopoeia imitates physical sounds like 'buzz' or 'splash'."
+                },
+                "correct_feedback": "Correct! Directly addressing an absent person or abstract thing like Death is Apostrophe."
+              }
+            ]
+          }
+        },
+        {
+          "id": "sound-devices",
+          "heading": "3. Sound devices: Alliteration, Assonance, and Onomatopoeia",
+          "body": "Read unseen lines silently by sound, never only by spelling. Repeated starting consonant SOUNDS ('silent sea') = Alliteration. Repeated inner vowel sounds ('slow road home') = Assonance.",
+          "concrete_example": {
+            "expression": "'The buzzing bees broke the silence'",
+            "breakdown": "'Buzzing' imitates sound (Onomatopoeia), while 'buzzing bees broke' repeats initial /b/ consonant sound (Alliteration)."
+          }
+        }
+      ],
+      "rules_recap": [
+        { "label": "Metonymy vs Synecdoche", "formula_or_rule": "Associated symbol (crown = king) is Metonymy; physical part for whole (wheels = car) is Synecdoche." },
+        { "label": "Oxymoron vs Paradox", "formula_or_rule": "Two adjacent opposite words = Oxymoron; full self-contradictory true statement = Paradox." },
+        { "label": "Apostrophe", "formula_or_rule": "Direct address to an absent person, dead hero, or abstract concept." }
+      ],
+      "ready_check": [
+        {
+          "question": "'The cruel kindness of her silence broke his heart.' The phrase 'cruel kindness' illustrates:",
+          "options": {
+            "A": "Simile",
+            "B": "Oxymoron",
+            "C": "Metonymy",
+            "D": "Personification"
+          },
+          "answer": "B",
+          "hint": "Look at the two opposite words placed right next to each other.",
+          "explanation": "Placing two contradictory words ('cruel' and 'kindness') side by side is an Oxymoron."
+        }
+      ],
+      "speed_trick": "Ask 'Physical part or associated object?': 'Ten sails (ships)' = physical part -> Synecdoche; 'The White House announced' = place/symbol -> Metonymy.",
+      "ai_prompt_suggestions": [
+        "Explain Dramatic Irony vs Verbal Irony with examples",
+        "Give me 3 unseen poem lines to identify figures of speech",
+        "Difference between Euphemism and Hyperbole"
       ]
     }
   ]
