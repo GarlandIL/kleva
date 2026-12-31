@@ -1,0 +1,171 @@
+{
+  "subject": "GOV",
+  "passages": [],
+  "items": [
+    {
+      "id": "GOV-001",
+      "subject": "GOV",
+      "subtopic_id": "GOV.CONCEPTS.POWER_STATE",
+      "stem": "Which concept describes the right to command obedience because citizens accept that right as rightful and lawful?",
+      "options": { "A": "Coercion", "B": "Legitimacy", "C": "Federalism", "D": "Fascism" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Legitimacy is the moral and legal acceptance of a government's right to rule.",
+        "steps": ["Contrast raw power/coercion with accepted authority/legitimacy."],
+        "why_not": { "A": "Force without consent.", "C": "Division of powers.", "D": "Authoritarian ideology." },
+        "speed_trick": "Rightful + accepted by citizens = Legitimacy."
+      }
+    },
+    {
+      "id": "GOV-002",
+      "subject": "GOV",
+      "subtopic_id": "GOV.CONCEPTS.SYSTEMS_CONST",
+      "stem": "In a parliamentary system of government, the Prime Minister and Cabinet are:",
+      "options": {
+        "A": "Strictly barred from sitting in the legislature",
+        "B": "Members of the legislature and collectively responsible to it",
+        "C": "Appointed by the Supreme Court",
+        "D": "Elected separately for a fixed term immune to votes of no confidence"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Parliamentary government features fusion of executive and legislature plus collective responsibility.",
+        "steps": ["Ministers sit in parliament and can be removed by a vote of no confidence."],
+        "why_not": { "A": "Describes presidential separation of powers.", "C": "False.", "D": "Presidential fixed tenure." },
+        "speed_trick": "Presidential = separation of powers; Parliamentary = fusion + vote of no confidence."
+      }
+    },
+    {
+      "id": "GOV-003",
+      "subject": "GOV",
+      "subtopic_id": "GOV.CONCEPTS.ORGANS_RIGHTS",
+      "stem": "Under Nigeria's 1999 Constitution, which body has the primary duty of interpreting laws and settling constitutional disputes?",
+      "options": { "A": "The National Assembly", "B": "The Judiciary", "C": "The Federal Executive Council", "D": "INEC" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Legislature makes laws, Executive implements laws, Judiciary interprets laws.",
+        "steps": ["Match law interpretation -> Judiciary."],
+        "why_not": { "A": "Makes laws.", "C": "Executes policy.", "D": "Conducts elections." },
+        "speed_trick": "Make = Legislature; Enforce = Executive; Interpret = Judiciary."
+      }
+    },
+    {
+      "id": "GOV-004",
+      "subject": "GOV",
+      "subtopic_id": "GOV.NIG.PRE_COLONIAL",
+      "stem": "Which pre-colonial Nigerian political system was notably acephalous (decentralised without a single central monarch)?",
+      "options": { "A": "The Sokoto Caliphate", "B": "The Old Oyo Empire", "C": "The Igbo pre-colonial society", "D": "The Benin Kingdom" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Igbo pre-colonial governance operated through village assemblies, Ofo title-holders, and age grades rather than a centralised king.",
+        "steps": ["Contrast centralised Hausa-Fulani/Oyo/Benin with decentralised Igbo society."],
+        "why_not": { "A": "Centralised Emirate.", "B": "Centralised Alaafin + Oyomesi.", "D": "Centralised Oba." },
+        "speed_trick": "Hausa-Fulani = centralised emirate; Yoruba = constitutional monarchy; Igbo = acephalous/village democracy."
+      }
+    },
+    {
+      "id": "GOV-005",
+      "subject": "GOV",
+      "subtopic_id": "GOV.NIG.CONSTITUTIONS",
+      "stem": "Which colonial constitution first introduced the elective principle in Nigeria (for Lagos and Calabar)?",
+      "options": { "A": "Clifford Constitution of 1922", "B": "Richards Constitution of 1946", "C": "Macpherson Constitution of 1951", "D": "Lyttelton Constitution of 1954" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Clifford (1922) introduced the elective principle, sparking the NNDP led by Herbert Macaulay.",
+        "steps": ["Match: Clifford 1922 (elective principle), Richards 1946 (regionalism), Lyttelton 1954 (true federalism)."],
+        "why_not": { "B": "Introduced three regions.", "C": "Broad Nigerian consultation.", "D": "Established full federalism." },
+        "speed_trick": "Anchor 4 milestones: 1922 Elective (Clifford), 1946 Regions (Richards), 1951 Central Council (Macpherson), 1954 Federalism (Lyttelton)."
+      }
+    },
+    {
+      "id": "GOV-006",
+      "subject": "GOV",
+      "subtopic_id": "GOV.NIG.CONSTITUTIONS",
+      "stem": "Which Nigerian constitution formally established federalism with exclusive, concurrent, and residual legislative lists?",
+      "options": { "A": "Clifford Constitution (1922)", "B": "Richards Constitution (1946)", "C": "Macpherson Constitution (1951)", "D": "Lyttelton Constitution (1954)" },
+      "answer": "D",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The Lyttelton Constitution of 1954 made Nigeria a true federation with powers shared between centre and regions.",
+        "steps": ["Richards introduced regions; Lyttelton formally established federalism."],
+        "why_not": { "A": "Unitary elective principle.", "B": "Regionalisation, not full federalism.", "C": "Quasi-federal." },
+        "speed_trick": "True federalism in Nigeria = Lyttelton 1954."
+      }
+    },
+    {
+      "id": "GOV-007",
+      "subject": "GOV",
+      "subtopic_id": "GOV.NIG.POST_INDEP",
+      "stem": "Nigeria transitioned from a parliamentary system to a presidential system of government under which constitution?",
+      "options": { "A": "1960 Independence Constitution", "B": "1963 Republican Constitution", "C": "1979 Second Republic Constitution", "D": "1999 Constitution" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The 1979 Constitution replaced the First Republic parliamentary model with an executive Presidency.",
+        "steps": ["1960 & 1963 were parliamentary; 1979 introduced the executive President (Shehu Shagari)."],
+        "why_not": { "A": "Parliamentary with Queen as head of state.", "B": "Parliamentary Republic.", "D": "Retained 1979 presidential model." },
+        "speed_trick": "1960/1963 = Parliamentary; 1979 onward = Presidential."
+      }
+    },
+    {
+      "id": "GOV-008",
+      "subject": "GOV",
+      "subtopic_id": "GOV.INTL.ORGS",
+      "stem": "In what year was the Economic Community of West African States (ECOWAS) established by the Treaty of Lagos?",
+      "options": { "A": "1960", "B": "1963", "C": "1975", "D": "1991" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "ECOWAS was founded on 28 May 1975 in Lagos, championed by Nigeria (Yakubu Gowon) and Togo.",
+        "steps": ["Recall 1963 = OAU; 1975 = ECOWAS."],
+        "why_not": { "A": "Nigerian Independence.", "B": "OAU founding year.", "D": "Abuja Treaty / AEC." },
+        "speed_trick": "OAU = 1963 (same year Nigeria became a Republic); ECOWAS = 1975."
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "subject": "PHE",
+  "passages": [],
+  "items": [
+    {
+      "id": "PHE-001",
+      "subject": "PHE",
+      "subtopic_id": "PHE.ANAT.PHYSIOLOGY",
+      "stem": "Which type of joint allows movement in all planes, such as at the shoulder and hip?",
+      "options": { "A": "Hinge joint", "B": "Ball-and-socket joint", "C": "Pivot joint", "D": "Gliding joint" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Ball-and-socket joints at the shoulder and hip allow 360-degree rotation and flexion/extension.",
+        "steps": ["Contrast hinge (elbow/knee) with ball-and-socket (shoulder/hip)."],
+        "why_not": { "A": "One plane only.", "C": "Rotation around single axis (neck).", "D": "Sliding motion (wrist/ankle)." },
+        "speed_trick": "Shoulder and Hip = Ball-and-Socket; Elbow and Knee = Hinge."
+      }
+    },
+    {
+      "id": "PHE-002",
+      "subject": "PHE",
+      "subtopic_id": "PHE.HEALTH.DISEASES_FIRSTAID",
+      "stem": "What is the immediate first-aid procedure (RICE) for a fresh ankle sprain during a football match?",
+      "options": {
+        "A": "Hot massage and immediate sprinting",
+        "B": "Rest, Ice, Compression, and Elevation",
+        "C": "Applying tourniquet above the knee",
+        "D": "Vigorous stretching"
+      },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "RICE limits swelling and tissue damage after acute soft-tissue injuries.",
+        "steps": ["R = Rest, I = Ice, C = Compression, E = Elevation."],
+        "why_not": { "A": "Heat increases bleeding/swelling.", "C": "For severe arterial bleeding, not sprains.", "D": "Worsens ligament tears." },
+        "speed_trick": "Acute sprain = RICE (never hot water or massage immediately)."
+      }
+    },
+    {
+      "id": "PHE-003",
+      "subject": "PHE",
+      "subtopic_id": "PHE.SPORTS.RULES_OFFICIATING",
+      "stem": "How many players are on the court per team at one time in a standard basketball game?",
+      "options": { "A": "5", "B": "6", "C": "7", "D": "11" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Basketball = 5, Volleyball = 6, Handball = 7, Football = 11.",
+        "steps": ["Recall court team sizes: Basketball has 5 players on court per side."],
+        "why_not": { "B": "Volleyball.", "C": "Handball.", "D": "Football." },
+        "speed_trick": "Remember ascending sequence: Basket(5), Volley(6), Hand(7), Foot(11)."
+      }
+    }
+  ]
+}

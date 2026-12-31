@@ -1,0 +1,256 @@
+{
+  "subject": "CHM",
+  "passages": [],
+  "items": [
+    {
+      "id": "CHM-001",
+      "subject": "CHM",
+      "subtopic_id": "CHM.FOUND.SEPARATION",
+      "stem": "Which separation technique is best used to obtain pure water from a mixture of ink and water?",
+      "options": { "A": "Filtration", "B": "Simple distillation", "C": "Sublimation", "D": "Separating funnel" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Distillation separates and collects a volatile solvent (water) from dissolved solids.",
+        "steps": ["Water boils, turns to vapour, and condenses as pure distillate while ink remains behind."],
+        "why_not": { "A": "Ink particles pass through filter paper.", "C": "Only for solids that sublime.", "D": "For immiscible liquids." },
+        "speed_trick": "Notice whether you want the SOLVENT (distillation) or the SOLUTE crystal (evaporation/crystallisation)."
+      }
+    },
+    {
+      "id": "CHM-002",
+      "subject": "CHM",
+      "subtopic_id": "CHM.STOICH.MOLES",
+      "stem": "How many moles are present in $20\\text{ g}$ of sodium hydroxide, $\\text{NaOH}$? ($\\text{Na}=23, \\text{O}=16, \\text{H}=1$)",
+      "options": { "A": "$0.25\\text{ mol}$", "B": "$0.50\\text{ mol}$", "C": "$1.00\\text{ mol}$", "D": "$2.00\\text{ mol}$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Moles $n = \\frac{\\text{mass}}{M_r}$.",
+        "steps": ["$M_r(\\text{NaOH}) = 23 + 16 + 1 = 40$.", "$n = 20 / 40 = 0.50\\text{ mol}$."],
+        "why_not": { "A": "Uses $M_r=80$.", "C": "Uses $M_r=20$.", "D": "Inverts fraction." },
+        "speed_trick": "Know common $M_r$ values cold: $\\text{NaOH}=40, \\text{CaCO}_3=100, \\text{H}_2\\text{SO}_4=98$."
+      }
+    },
+    {
+      "id": "CHM-003",
+      "subject": "CHM",
+      "subtopic_id": "CHM.STOICH.MOLES",
+      "stem": "Calculate the empirical formula of a compound containing $80\\%$ carbon and $20\\%$ hydrogen by mass. ($\\text{C}=12, \\text{H}=1$)",
+      "options": { "A": "$\\text{CH}$", "B": "$\\text{CH}_2$", "C": "$\\text{CH}_3$", "D": "$\\text{C}_2\\text{H}_5$" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 45,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Divide percentage by atomic mass to find mole ratio.",
+        "steps": ["$\\text{C}: 80/12 = 6.67$, $\\text{H}: 20/1 = 20$.", "Divide by $6.67$: $\\text{C}_1\\text{H}_3$."],
+        "why_not": { "A": "1:1.", "B": "1:2.", "D": "2:5." },
+        "speed_trick": "Check reverse % of H in $\\text{CH}_3$ ($M_r=15$): $\\frac{3}{15} = 20\\%$ H instantly!"
+      }
+    },
+    {
+      "id": "CHM-004",
+      "subject": "CHM",
+      "subtopic_id": "CHM.GASES.LAWS",
+      "stem": "At constant temperature, a gas occupies $6\\text{ dm}^3$ at $2\\text{ atm}$. Find its volume at $3\\text{ atm}$.",
+      "options": { "A": "$3\\text{ dm}^3$", "B": "$4\\text{ dm}^3$", "C": "$9\\text{ dm}^3$", "D": "$12\\text{ dm}^3$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Boyle's law: $P_1 V_1 = P_2 V_2$.",
+        "steps": ["$2 \\times 6 = 3 \\times V_2 \\implies V_2 = 4\\text{ dm}^3$."],
+        "why_not": { "A": "Wrong ratio.", "C": "Direct proportion trap.", "D": "Forgets to divide by 3." },
+        "speed_trick": "Pressure went UP ($2 \\to 3$), so volume must go DOWN below $6$, leaving only A or B; $2\\times 6/3 = 4$."
+      }
+    },
+    {
+      "id": "CHM-005",
+      "subject": "CHM",
+      "subtopic_id": "CHM.ATOM.STRUCTURE",
+      "stem": "Which electronic configuration belongs to a neutral sodium atom ($Z = 11$)?",
+      "options": { "A": "$1s^2 2s^2 2p^6 3s^1$", "B": "$1s^2 2s^2 2p^5 3s^2$", "C": "$1s^2 2s^2 2p^6 3p^1$", "D": "$1s^2 2s^2 2p^6$" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Aufbau principle fills $1s \\to 2s \\to 2p \\to 3s$ in order.",
+        "steps": ["$2 + 2 + 6 + 1 = 11$ electrons ending in $3s^1$."],
+        "why_not": { "B": "Leaves $2p$ incomplete.", "C": "Skips $3s$.", "D": "10 electrons ($\\text{Na}^+$ ion)." },
+        "speed_trick": "Count superscripts first (eliminates D=10), then verify subshells fill before jumping to $3p$."
+      }
+    },
+    {
+      "id": "CHM-006",
+      "subject": "CHM",
+      "subtopic_id": "CHM.ATOM.BONDING",
+      "stem": "Why does water ($\\text{H}_2\\text{O}$) have a much higher boiling point than hydrogen sulphide ($\\text{H}_2\\text{S}$)?",
+      "options": {
+        "A": "Water has a higher molar mass than $\\text{H}_2\\text{S}$",
+        "B": "Strong intermolecular hydrogen bonding exists between water molecules",
+        "C": "Water contains ionic bonds",
+        "D": "$\\text{H}_2\\text{S}$ is linear while water is non-polar"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Hydrogen bonding occurs when H is bonded directly to highly electronegative N, O, or F.",
+        "steps": ["Oxygen creates strong hydrogen bonds in $\\text{H}_2\\text{O}$; sulphur does not in $\\text{H}_2\\text{S}$."],
+        "why_not": { "A": "$\\text{H}_2\\text{S}$ ($34$) is heavier than $\\text{H}_2\\text{O}$ ($18$).", "C": "Water is covalent.", "D": "Water is polar." },
+        "speed_trick": "Hydrogen bonding trigger: H attached to F, O, or N (remember 'FON')."
+      }
+    },
+    {
+      "id": "CHM-007",
+      "subject": "CHM",
+      "subtopic_id": "CHM.ACIDS.PH",
+      "stem": "What is the $\\text{pH}$ of a $0.001\\text{ mol dm}^{-3}$ solution of $\\text{HCl}$?",
+      "options": { "A": "$1$", "B": "$2$", "C": "$3$", "D": "$4$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$\\text{pH} = -\\log_{10}[\\text{H}^+]$.",
+        "steps": ["$0.001 = 10^{-3}\\text{ mol dm}^{-3} \\implies \\text{pH} = 3$."],
+        "why_not": { "A": "$0.1\\text{ M}$.", "B": "$0.01\\text{ M}$.", "D": "$0.0001\\text{ M}$." },
+        "speed_trick": "For $0.00\\dots1\\text{ M}$ strong monoprotic acid, count the decimal places: 3 places = pH 3."
+      }
+    },
+    {
+      "id": "CHM-008",
+      "subject": "CHM",
+      "subtopic_id": "CHM.PHYS.REDOX_ELECTRO",
+      "stem": "What is the oxidation number of manganese in $\\text{KMnO}_4$?",
+      "options": { "A": "$+4$", "B": "$+5$", "C": "$+6$", "D": "$+7$" },
+      "answer": "D",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Sum of oxidation numbers in a neutral compound is $0$ ($\\text{K}=+1, \\text{O}=-2$).",
+        "steps": ["$+1 + \\text{Mn} + 4(-2) = 0 \\implies \\text{Mn} = +7$."],
+        "why_not": { "A": "In $\\text{MnO}_2$.", "B": "Arithmetic error.", "C": "In $\\text{K}_2\\text{MnO}_4$." },
+        "speed_trick": "Count oxygens ($4 \\times 2 = 8$) minus Group 1 metal ($1$) = $+7$."
+      }
+    },
+    {
+      "id": "CHM-009",
+      "subject": "CHM",
+      "subtopic_id": "CHM.PHYS.KINETICS_EQUIL",
+      "stem": "For $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)\\; (\\Delta H < 0)$, increasing pressure shifts equilibrium:",
+      "options": {
+        "A": "To the left (more reactants)",
+        "B": "To the right (more ammonia)",
+        "C": "No shift occurs",
+        "D": "Only speeds up the reverse reaction"
+      },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Le Chatelier's principle: higher pressure favours the side with fewer gas moles.",
+        "steps": ["Left has $1 + 3 = 4$ gas moles; right has $2$ gas moles.", "Equilibrium shifts right toward fewer moles."],
+        "why_not": { "A": "Favoured by lower pressure.", "C": "Moles differ ($4 \\neq 2$).", "D": "False." },
+        "speed_trick": "Count gas molecules on both sides ($4$ vs $2$): high pressure squeezes toward the smaller count ($2$)."
+      }
+    },
+    {
+      "id": "CHM-010",
+      "subject": "CHM",
+      "subtopic_id": "CHM.INORG.ELEMENTS",
+      "stem": "Which ore is commonly reduced in a blast furnace to extract iron?",
+      "options": { "A": "Bauxite", "B": "Haematite", "C": "Galena", "D": "Cassiterite" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Haematite ($\\text{Fe}_2\\text{O}_3$) is the primary iron ore; bauxite is aluminium, galena is lead, cassiterite is tin.",
+        "steps": ["Match Iron -> Haematite."],
+        "why_not": { "A": "Aluminium ore.", "C": "Lead ore.", "D": "Tin ore (Jos Plateau)." },
+        "speed_trick": "'Haem-' (like haemoglobin/blood) always signals Iron!"
+      }
+    },
+    {
+      "id": "CHM-011",
+      "subject": "CHM",
+      "subtopic_id": "CHM.ORG.HYDROCARBONS",
+      "stem": "What is the general molecular formula for alkenes?",
+      "options": { "A": "$\\text{C}_n\\text{H}_{2n+2}$", "B": "$\\text{C}_n\\text{H}_{2n}$", "C": "$\\text{C}_n\\text{H}_{2n-2}$", "D": "$\\text{C}_n\\text{H}_{2n+1}\\text{OH}$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Alkenes have one carbon-carbon double bond and formula $\\text{C}_n\\text{H}_{2n}$.",
+        "steps": ["Test with ethene ($\\text{C}_2\\text{H}_4$): $n=2 \\implies 2n = 4$."],
+        "why_not": { "A": "Alkanes.", "C": "Alkynes.", "D": "Alkanols." },
+        "speed_trick": "Plug in $n=2$ using ethene ($\\text{C}_2\\text{H}_4$) if you ever blank on formulas."
+      }
+    },
+    {
+      "id": "CHM-012",
+      "subject": "CHM",
+      "subtopic_id": "CHM.ORG.HYDROCARBONS",
+      "stem": "Which reagent distinguishes an alkene (like ethene) from an alkane (like ethane) by decolourising?",
+      "options": { "A": "Limewater", "B": "Bromine water", "C": "Dilute HCl", "D": "Sodium hydroxide" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Unsaturated hydrocarbons undergo addition across the double bond, decolourising brown bromine water.",
+        "steps": ["Ethene rapidly turns bromine water colourless; ethane does not in the dark."],
+        "why_not": { "A": "Tests for $\\text{CO}_2$.", "C": "No visible test.", "D": "No reaction." },
+        "speed_trick": "Unsaturation test = Bromine water (or acidified $\\text{KMnO}_4$) decolourises."
+      }
+    }
+  ]
+}

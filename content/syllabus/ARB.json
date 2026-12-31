@@ -1,0 +1,26 @@
+{
+  "subject": "ARB",
+  "name": "Arabic",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ARB.LANG",
+      "subject": "ARB",
+      "name": "Comprehension, Nahw/Sarf & Arabic Literature",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "ARB.LANG.GRAMMAR_LIT",
+          "topic_id": "ARB.LANG",
+          "name": "Arabic Grammar (Nahw & Sarf), Comprehension & West African Arabic Texts",
+          "objectives": [
+            "Apply Arabic syntax and morphology rules and interpret West African Arabic prose and poetry"
+          ],
+          "jamb_weight": 1.0,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

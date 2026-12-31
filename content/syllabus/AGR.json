@@ -1,0 +1,62 @@
+{
+  "subject": "AGR",
+  "name": "Agricultural Science",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "AGR.CROP",
+      "subject": "AGR",
+      "name": "General Agriculture & Crop Production",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "AGR.CROP.SOIL_AGRONOMY",
+          "topic_id": "AGR.CROP",
+          "name": "Soil Science, Crop Ecology, Pests & Diseases",
+          "objectives": [
+            "Classify soil types, NPK deficiencies, propagation methods, crop rotation, and pest control"
+          ],
+          "jamb_weight": 0.4,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "AGR.ANIM",
+      "subject": "AGR",
+      "name": "Animal Production & Health",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "AGR.ANIM.LIVESTOCK",
+          "topic_id": "AGR.ANIM",
+          "name": "Livestock Nutrition, Anatomy & Disease Management",
+          "objectives": [
+            "Compare ruminant vs. non-ruminant digestion, feed rations, and common livestock parasites"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "AGR.ECON",
+      "subject": "AGR",
+      "name": "Agricultural Economics & Technology",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "AGR.ECON.EXTENSION_TECH",
+          "topic_id": "AGR.ECON",
+          "name": "Farm Management, Extension & Agricultural Machinery",
+          "objectives": [
+            "Analyze factors of farm production, cooperatives, irrigation, and mechanization"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": ["AGR.CROP.SOIL_AGRONOMY"]
+        }
+      ]
+    }
+  ]
+}

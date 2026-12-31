@@ -1,0 +1,62 @@
+{
+  "subject": "IRS",
+  "name": "Islamic Religious Studies",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "IRS.QURAN",
+      "subject": "IRS",
+      "name": "Qur'an & Hadith",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "IRS.QURAN.TEXTS_HADITH",
+          "topic_id": "IRS.QURAN",
+          "name": "Preservation of Qur'an, Selected Surahs & An-Nawawi Hadiths",
+          "objectives": [
+            "Explain revelation/compilation of the Qur'an, themes of prescribed Surahs, and selected Hadiths"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "IRS.FIQH",
+      "subject": "IRS",
+      "name": "Aqidah, Ibadah & Shari'ah",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "IRS.FIQH.PILLARS_LAW",
+          "topic_id": "IRS.FIQH",
+          "name": "Articles of Faith, Five Pillars & Sources of Shari'ah",
+          "objectives": [
+            "Analyze Iman, Salah, Zakah, Sawm, Hajj, and Qur'an/Sunnah/Ijma/Qiyas"
+          ],
+          "jamb_weight": 0.4,
+          "prereqs": ["IRS.QURAN.TEXTS_HADITH"]
+        }
+      ]
+    },
+    {
+      "id": "IRS.HIST",
+      "subject": "IRS",
+      "name": "Islamic History & Moral Values",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "IRS.HIST.SIRAH_CALIPHS",
+          "topic_id": "IRS.HIST",
+          "name": "Sirah, Rightly Guided Caliphs & Ethics",
+          "objectives": [
+            "Trace Hijrah, Khulafa'u Rashidun, West African Islam, and moral conduct"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

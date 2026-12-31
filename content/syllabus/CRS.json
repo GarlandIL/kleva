@@ -1,0 +1,82 @@
+{
+  "subject": "CRS",
+  "name": "Christian Religious Studies",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "CRS.OT",
+      "subject": "CRS",
+      "name": "Old Testament History & Prophecy",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "CRS.OT.CREATION_COVENANT",
+          "topic_id": "CRS.OT",
+          "name": "Creation, Sovereignty & Patriarchal Covenants",
+          "objectives": [
+            "Trace Creation accounts, Abraham's covenant, Joseph's leadership, and Moses' call"
+          ],
+          "jamb_weight": 0.16,
+          "prereqs": []
+        },
+        {
+          "id": "CRS.OT.LEADERSHIP_PROPHETS",
+          "topic_id": "CRS.OT",
+          "name": "Leadership in Israel & Major Prophets",
+          "objectives": [
+            "Analyze leadership of Joshua, Samuel, David, Solomon, Elijah, Amos, Hosea, Isaiah, and Jeremiah"
+          ],
+          "jamb_weight": 0.22,
+          "prereqs": ["CRS.OT.CREATION_COVENANT"]
+        }
+      ]
+    },
+    {
+      "id": "CRS.GOSPELS",
+      "subject": "CRS",
+      "name": "Life & Teachings of Jesus",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "CRS.GOSPELS.MINISTRY_PARABLES",
+          "topic_id": "CRS.GOSPELS",
+          "name": "Baptism, Temptation, Discipleship & Parables",
+          "objectives": [
+            "Interpret Sermon on the Mount, Kingdom parables, and healing miracles"
+          ],
+          "jamb_weight": 0.22,
+          "prereqs": []
+        },
+        {
+          "id": "CRS.GOSPELS.PASSION_RESURRECTION",
+          "topic_id": "CRS.GOSPELS",
+          "name": "Passion, Crucifixion & Resurrection",
+          "objectives": [
+            "Trace Triumphal Entry, Last Supper, trials before Pilate/Caiaphas, and Resurrection appearances"
+          ],
+          "jamb_weight": 0.16,
+          "prereqs": ["CRS.GOSPELS.MINISTRY_PARABLES"]
+        }
+      ]
+    },
+    {
+      "id": "CRS.CHURCH",
+      "subject": "CRS",
+      "name": "Early Church & Christian Living",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "CRS.CHURCH.ACTS_EPISTLES",
+          "topic_id": "CRS.CHURCH",
+          "name": "Pentecost, Paul's Journeys & Christian Living",
+          "objectives": [
+            "Examine Pentecost, Council of Jerusalem, Paul's missionary journeys, faith and works, and civic duty"
+          ],
+          "jamb_weight": 0.24,
+          "prereqs": ["CRS.GOSPELS.PASSION_RESURRECTION"]
+        }
+      ]
+    }
+  ]
+}

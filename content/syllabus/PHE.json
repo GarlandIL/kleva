@@ -1,0 +1,62 @@
+{
+  "subject": "PHE",
+  "name": "Physical & Health Education",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "PHE.ANAT",
+      "subject": "PHE",
+      "name": "Foundations, Anatomy & Fitness",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "PHE.ANAT.PHYSIOLOGY",
+          "topic_id": "PHE.ANAT",
+          "name": "Skeletal, Muscular & Circulatory Systems in Sports",
+          "objectives": [
+            "Explain bone/joint types, muscle contraction, cardiovascular fitness, and biomechanics"
+          ],
+          "jamb_weight": 0.35,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "PHE.HEALTH",
+      "subject": "PHE",
+      "name": "Health Education & First Aid",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "PHE.HEALTH.DISEASES_FIRSTAID",
+          "topic_id": "PHE.HEALTH",
+          "name": "Communicable Diseases, Nutrition, Drugs & First Aid",
+          "objectives": [
+            "Compare communicable/non-communicable diseases, drug abuse prevention, and emergency first aid"
+          ],
+          "jamb_weight": 0.35,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "PHE.SPORTS",
+      "subject": "PHE",
+      "name": "Athletics & Team Sports",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "PHE.SPORTS.RULES_OFFICIATING",
+          "topic_id": "PHE.SPORTS",
+          "name": "Track & Field, Ball Games & Officiating Rules",
+          "objectives": [
+            "Recall court dimensions, scoring rules, and officiating duties in athletics, football, basketball, and volleyball"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

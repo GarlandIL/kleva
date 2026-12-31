@@ -1,0 +1,136 @@
+{
+  "subject": "CRS",
+  "passages": [],
+  "items": [
+    {
+      "id": "CRS-001",
+      "subject": "CRS",
+      "subtopic_id": "CRS.OT.CREATION_COVENANT",
+      "stem": "What sign did God establish with Abraham as the everlasting token of His covenant?",
+      "options": { "A": "The rainbow", "B": "Circumcision", "C": "The Sabbath", "D": "Passover lamb" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Genesis 17 records circumcision as the sign of the Abrahamic covenant.",
+        "steps": ["Distinguish covenants: Noah (rainbow), Abraham (circumcision), Moses (Sabbath/Law)."],
+        "why_not": { "A": "Noahic covenant.", "C": "Mosaic covenant.", "D": "Exodus deliverance." },
+        "speed_trick": "Covenant signs: Noah = Rainbow; Abraham = Circumcision; Moses = Sabbath."
+      }
+    },
+    {
+      "id": "CRS-002",
+      "subject": "CRS",
+      "subtopic_id": "CRS.OT.LEADERSHIP_PROPHETS",
+      "stem": "Which prophet confronted King Ahab and Jezebel on Mount Carmel to demonstrate God's supremacy over Baal?",
+      "options": { "A": "Isaiah", "B": "Elijah", "C": "Amos", "D": "Jeremiah" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Elijah challenged the 450 prophets of Baal on Mount Carmel (1 Kings 18).",
+        "steps": ["Link Ahab + Jezebel + Mount Carmel -> Elijah."],
+        "why_not": { "A": "Prophesied in Judah.", "C": "Denounced social injustice in Bethel.", "D": "Weeping prophet of Judah." },
+        "speed_trick": "Mount Carmel + fire from heaven = Elijah."
+      }
+    },
+    {
+      "id": "CRS-003",
+      "subject": "CRS",
+      "subtopic_id": "CRS.GOSPELS.MINISTRY_PARABLES",
+      "stem": "In the Parable of the Sower, what do the seeds that fell among thorns represent?",
+      "options": {
+        "A": "People who never understand the word",
+        "B": "People choked by the cares of this world and deceitfulness of riches",
+        "C": "People who fall away during persecution",
+        "D": "Fruitful believers yielding thirty, sixty, and a hundredfold"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Each soil tests a response to the word: wayside (snatched), rocky (shallow/persecution), thorns (world's cares/wealth), good soil (fruitful).",
+        "steps": ["Thorns choke growth -> cares and riches choke the word."],
+        "why_not": { "A": "Wayside.", "C": "Rocky ground.", "D": "Good soil." },
+        "speed_trick": "Match imagery: Thorns = choking worries/wealth; Rocks = shallow roots/heat of persecution."
+      }
+    },
+    {
+      "id": "CRS-004",
+      "subject": "CRS",
+      "subtopic_id": "CRS.GOSPELS.PASSION_RESURRECTION",
+      "stem": "Who was compelled by the Roman soldiers to help carry Jesus' cross to Golgotha?",
+      "options": { "A": "Joseph of Arimathea", "B": "Simon of Cyrene", "C": "Nicodemus", "D": "Barabbas" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Simon of Cyrene (father of Alexander and Rufus) carried the cross.",
+        "steps": ["Distinguish: Simon of Cyrene carried cross; Joseph of Arimathea provided the tomb."],
+        "why_not": { "A": "Buried Jesus.", "C": "Brought spices for burial.", "D": "Released prisoner." },
+        "speed_trick": "Cross = Simon of Cyrene; Tomb = Joseph of Arimathea."
+      }
+    },
+    {
+      "id": "CRS-005",
+      "subject": "CRS",
+      "subtopic_id": "CRS.CHURCH.ACTS_EPISTLES",
+      "stem": "Why were seven deacons (including Stephen and Philip) appointed in Acts 6?",
+      "options": {
+        "A": "To replace the twelve apostles",
+        "B": "To ensure fair daily food distribution to Hellenist widows while apostles focused on prayer and the word",
+        "C": "To collect taxes for Rome",
+        "D": "To write the Epistle to the Romans"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Hellenistic (Greek-speaking) Jews complained their widows were overlooked in daily distribution.",
+        "steps": ["Seven men full of the Spirit and wisdom were chosen to handle charity administration."],
+        "why_not": { "A": "Apostles remained.", "C": "False.", "D": "Paul wrote Romans." },
+        "speed_trick": "Acts 6 = administrative delegation for widows' food distribution."
+      }
+    },
+    {
+      "id": "CRS-006",
+      "subject": "CRS",
+      "subtopic_id": "CRS.CHURCH.ACTS_EPISTLES",
+      "stem": "Which epistle teaches most explicitly that 'faith by itself, if it does not have works, is dead'?",
+      "options": { "A": "Galatians", "B": "James", "C": "Philemon", "D": "1 Thessalonians" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "James 2 stresses that living faith demonstrates itself through practical good works.",
+        "steps": ["Link 'faith without works is dead' directly to James 2:17."],
+        "why_not": { "A": "Stresses justification by faith.", "C": "About Onesimus.", "D": "About Christ's return." },
+        "speed_trick": "Faith + Works = James; Justification by Faith = Romans/Galatians."
+      }
+    }
+  ]
+}

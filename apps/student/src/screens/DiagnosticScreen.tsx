@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, CheckCircle2, HelpCircle, Pause } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  HelpCircle,
+  Pause,
+} from "lucide-react";
 import type { Item, OptionKey, SubjectCode } from "@kleva/content-schema";
 import {
   createDiagnosticSession,
@@ -11,17 +18,16 @@ import {
 } from "@kleva/engine";
 import { AppShell } from "../components/AppShell";
 import { MathText } from "../components/MathText";
+import { SUBJECT_NAME_MAP } from "../data/catalog";
 import { useKlevaStore } from "../store/useKlevaStore";
 
-const SUBJECT_NAMES: Record<SubjectCode, string> = {
-  ENG: "Use of English",
-  MTH: "Mathematics",
-  BIO: "Biology",
-  CHM: "Chemistry",
-  PHY: "Physics",
-};
-
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
+
+function formatMMSS(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 export function DiagnosticScreen() {
   const navigate = useNavigate();
@@ -37,6 +43,7 @@ export function DiagnosticScreen() {
   const [session, setSession] = useState<DiagnosticSession | null>(null);
   const [selectedChoice, setSelectedChoice] = useState<OptionKey | null>(null);
   const [showPassage, setShowPassage] = useState(true);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const sessionIdRef = useRef<string>("diag-session");
   const questionStartRef = useRef<number>(Date.now());
 
@@ -73,6 +80,14 @@ export function DiagnosticScreen() {
     );
   }, [activeSubject, currentItem, packs]);
 
+  useEffect(() => {
+    if (!activeSubject || !session || !currentItem) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [activeSubject, session, currentItem]);
+
   function startDiagnostic(subject: SubjectCode) {
     const pack = packs[subject];
     const subtopics = pack.subtopics.map((s) => ({
@@ -90,6 +105,7 @@ export function DiagnosticScreen() {
     );
     sessionIdRef.current = `diag-${subject}-${Date.now()}`;
     questionStartRef.current = Date.now();
+    setElapsedSec(0);
     setSelectedChoice(null);
     setActiveSubject(subject);
     setSession(newSession);
@@ -161,35 +177,31 @@ export function DiagnosticScreen() {
   if (activeSubject && session && currentItem) {
     const answeredCount = session.answeredItemIds.length;
     const estTotal = Math.max(answeredCount + 1, session.maxItems);
-    const progressPct = Math.min(100, Math.round((answeredCount / estTotal) * 100));
+    const progressPct = Math.min(100, Math.round(((answeredCount + 1) / estTotal) * 100));
 
     return (
       <AppShell hideNav>
         <div className="mx-auto max-w-4xl space-y-6">
-          <div className="space-y-3 border-b border-[#DDD9CE] pb-4">
+          <div className="space-y-3 pb-2">
             <div className="flex items-center justify-between gap-4">
-              <div>
-                <h1 className="text-lg font-bold text-[#111827]">
-                  {SUBJECT_NAMES[activeSubject]} Checkup
-                </h1>
-                <p className="text-xs text-[#4B5563] tabular-nums">
-                  Question {answeredCount + 1} of {estTotal} (adapts to your answers)
-                </p>
-              </div>
+              <h1 className="text-lg font-extrabold text-[#111827]">
+                {SUBJECT_NAME_MAP[activeSubject]} Checkup
+              </h1>
               <button
                 type="button"
                 onClick={() => {
                   setSession(null);
                   setActiveSubject(null);
                 }}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DDD9CE] bg-white px-3.5 text-xs font-semibold text-[#111827] hover:bg-[#ECEAE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DDD9CE] bg-white px-3 text-xs font-semibold text-[#111827] hover:bg-[#ECEAE3]"
               >
                 <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Save &amp; exit</span>
+                <span>Pause</span>
               </button>
             </div>
+
             <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECEAE3]"
+              className="h-2 w-full overflow-hidden rounded-full bg-[#ECEAE3]"
               role="progressbar"
               aria-label="Diagnostic progress"
               aria-valuenow={progressPct}
@@ -197,9 +209,19 @@ export function DiagnosticScreen() {
               aria-valuemax={100}
             >
               <div
-                className="h-full w-full origin-left bg-[#064E3B] transition-transform duration-200"
+                className="h-full w-full origin-left rounded-full bg-[#064E3B] transition-transform duration-200"
                 style={{ transform: `scaleX(${Math.max(0.06, progressPct / 100)})` }}
               />
+            </div>
+
+            <div className="flex items-center justify-between text-xs font-medium text-[#4B5563] tabular-nums">
+              <span>
+                Question {answeredCount + 1} of ~{estTotal}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {formatMMSS(elapsedSec)}
+              </span>
             </div>
           </div>
 
@@ -227,7 +249,7 @@ export function DiagnosticScreen() {
               </aside>
             )}
 
-            <div className={currentPassage ? "space-y-6 lg:col-span-7" : "space-y-6"}>
+            <div className={currentPassage ? "space-y-5 lg:col-span-7" : "space-y-5"}>
               <div className="rounded-xl border border-[#DDD9CE] bg-white p-5 sm:p-6">
                 <p className="text-base leading-relaxed font-medium text-[#111827] sm:text-lg">
                   <MathText text={currentItem.stem} />
@@ -244,22 +266,22 @@ export function DiagnosticScreen() {
                       role="radio"
                       aria-checked={chosen}
                       onClick={() => setSelectedChoice(key)}
-                      className={`flex min-h-14 w-full cursor-pointer items-start gap-3.5 rounded-xl border px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                      className={`flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
                         chosen
-                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          ? "border-[#064E3B] bg-[#EDF5F2] text-[#111827]"
                           : "border-[#DDD9CE] bg-white text-[#111827] hover:border-[#064E3B]/50"
                       }`}
                     >
                       <span
-                        className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
+                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-colors ${
                           chosen
-                            ? "bg-amber-400 text-[#111827]"
-                            : "bg-[#ECEAE3] text-[#111827]"
+                            ? "border-[#064E3B] bg-[#064E3B] text-white"
+                            : "border-[#DDD9CE] bg-[#F6F5F0] text-[#4B5563]"
                         }`}
                       >
                         {key}
                       </span>
-                      <span className="text-sm leading-relaxed sm:text-base">
+                      <span className="text-sm leading-relaxed font-medium sm:text-base">
                         <MathText text={currentItem.options[key]} />
                       </span>
                     </button>
@@ -271,7 +293,7 @@ export function DiagnosticScreen() {
                 <button
                   type="button"
                   onClick={() => void submitDiagnosticStep(true)}
-                  className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-4 text-xs font-semibold text-[#4B5563] transition-colors hover:bg-[#ECEAE3] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                  className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DDD9CE] bg-white px-4 text-xs font-semibold text-[#4B5563] transition-colors hover:bg-[#ECEAE3] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
                 >
                   <HelpCircle className="h-4 w-4" aria-hidden="true" />
                   <span>I haven&apos;t learned this yet</span>
@@ -281,7 +303,7 @@ export function DiagnosticScreen() {
                   type="button"
                   disabled={!selectedChoice}
                   onClick={() => void submitDiagnosticStep(false)}
-                  className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#064E3B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#043B2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] disabled:cursor-not-allowed disabled:bg-stone-300"
+                  className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#043B2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] disabled:cursor-not-allowed disabled:bg-stone-300"
                 >
                   <span>Next question</span>
                   <ArrowRight className="h-4 w-4 text-amber-300" aria-hidden="true" />
@@ -299,11 +321,11 @@ export function DiagnosticScreen() {
       <div className="space-y-6">
         <div className="space-y-2 border-b border-[#DDD9CE] pb-5">
           <h1 className="text-2xl font-extrabold tracking-tight text-[#111827]">
-            Subject Checkup
+            Adaptive Subject Checkup
           </h1>
           <p className="text-sm leading-relaxed text-[#4B5563]">
-            Run a quick adaptive checkup per subject. Choose &ldquo;I haven&apos;t learned this
-            yet&rdquo; whenever you don&apos;t know a topic so your report stays honest.
+            Pinpoints your exact weak topics across your 4 UTME subjects. Tap &ldquo;I
+            haven&apos;t learned this yet&rdquo; instead of guessing so your report stays honest.
           </p>
         </div>
 
@@ -319,7 +341,7 @@ export function DiagnosticScreen() {
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <h2 className="text-base font-bold text-[#111827]">
-                      {SUBJECT_NAMES[subject]}
+                      {SUBJECT_NAME_MAP[subject]}
                     </h2>
                     {done && (
                       <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-[#047857]">
@@ -329,14 +351,14 @@ export function DiagnosticScreen() {
                     )}
                   </div>
                   <p className="text-xs text-[#4B5563] tabular-nums">
-                    {packs[subject].subtopics.length} core topics, {itemCount} starter items
+                    {packs[subject].subtopics.length} syllabus topics, {itemCount} bank items
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => startDiagnostic(subject)}
-                  className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${
                     done
                       ? "border border-[#DDD9CE] bg-[#FAF9F5] text-[#111827] hover:bg-[#ECEAE3]"
                       : "bg-[#064E3B] text-white hover:bg-[#043B2D]"
@@ -353,7 +375,7 @@ export function DiagnosticScreen() {
         {diagnosedSubjects.length > 0 && (
           <div className="flex items-center justify-between rounded-xl border border-[#DDD9CE] bg-white px-5 py-4">
             <p className="text-sm font-medium text-[#111827]">
-              Your Weakness Report is ready for {diagnosedSubjects.length} subject(s).
+              Weakness Report ready for {diagnosedSubjects.length} subject(s).
             </p>
             <Link
               to="/progress"

@@ -28,6 +28,7 @@ export const ExplanationSchema = z.object({
   steps: z.array(z.string().min(1)).min(1),
   why_not: z.record(OptionKeySchema, z.string().min(1)).default({}),
   tip: z.string().min(1).optional(),
+  speed_trick: z.string().min(3).optional(),
 });
 export type Explanation = z.infer<typeof ExplanationSchema>;
 

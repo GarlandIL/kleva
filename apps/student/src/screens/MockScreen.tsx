@@ -5,12 +5,14 @@ import {
   Clock,
   Flag,
   Grid2x2,
+  Keyboard,
   Play,
   X,
 } from "lucide-react";
 import type { Item, OptionKey, SubjectCode } from "@kleva/content-schema";
 import { AppShell } from "../components/AppShell";
 import { MathText } from "../components/MathText";
+import { SUBJECT_NAME_MAP } from "../data/catalog";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
@@ -99,7 +101,7 @@ function CbtCalculator({ onClose }: { onClose: () => void }) {
           type="button"
           aria-label="Close calculator"
           onClick={onClose}
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[#4B5563] hover:bg-[#ECEAE3]"
+          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-[#4B5563] hover:bg-[#ECEAE3]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -113,7 +115,7 @@ function CbtCalculator({ onClose }: { onClose: () => void }) {
             key={k}
             type="button"
             onClick={() => press(k)}
-            className="min-h-10 cursor-pointer rounded-md border border-[#DDD9CE] bg-[#FAF9F5] text-sm font-semibold text-[#111827] hover:bg-[#ECEAE3]"
+            className="min-h-11 cursor-pointer rounded-md border border-[#DDD9CE] bg-[#FAF9F5] text-sm font-semibold text-[#111827] hover:bg-[#ECEAE3]"
           >
             {k}
           </button>
@@ -121,7 +123,7 @@ function CbtCalculator({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           onClick={() => press("=")}
-          className="col-span-4 min-h-10 cursor-pointer rounded-md bg-[#064E3B] text-sm font-bold text-white hover:bg-[#043B2D]"
+          className="col-span-4 min-h-11 cursor-pointer rounded-md bg-[#064E3B] text-sm font-bold text-white hover:bg-[#043B2D]"
         >
           =
         </button>
@@ -135,6 +137,7 @@ export function MockScreen() {
     selectedSubjects,
     packs,
     mockAttempts,
+    getShuffledItemsForSubject,
     recordResponse,
     recordMockAttempt,
   } = useKlevaStore();
@@ -143,15 +146,13 @@ export function MockScreen() {
   const [activeSubject, setActiveSubject] = useState<SubjectCode>(
     selectedSubjects[0] ?? "ENG",
   );
-  const [subjectIndex, setSubjectIndex] = useState<Record<SubjectCode, number>>({
-    ENG: 0,
-    MTH: 0,
-    BIO: 0,
-    CHM: 0,
-    PHY: 0,
-  });
+  const [examItemsBySubject, setExamItemsBySubject] = useState<
+    Partial<Record<SubjectCode, Item[]>>
+  >({});
+  const [subjectIndex, setSubjectIndex] = useState<Record<string, number>>({});
   const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [timeSpentMs, setTimeSpentMs] = useState<Record<string, number>>({});
   const [secondsLeft, setSecondsLeft] = useState(900);
   const [showCalc, setShowCalc] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
@@ -162,33 +163,51 @@ export function MockScreen() {
   } | null>(null);
 
   const sessionIdRef = useRef<string>("");
-
-  const examItemsBySubject = useMemo(() => {
-    const map: Partial<Record<SubjectCode, Item[]>> = {};
-    for (const s of selectedSubjects) {
-      map[s] = packs[s].items;
-    }
-    return map;
-  }, [selectedSubjects, packs]);
+  const itemEnteredAtRef = useRef<number>(Date.now());
 
   const allExamItems = useMemo(
     () => selectedSubjects.flatMap((s) => examItemsBySubject[s] ?? []),
     [selectedSubjects, examItemsBySubject],
   );
 
+  function captureCurrentItemTime(itemId?: string) {
+    if (!itemId) return;
+    const elapsed = Date.now() - itemEnteredAtRef.current;
+    setTimeSpentMs((prev) => ({
+      ...prev,
+      [itemId]: (prev[itemId] ?? 0) + Math.max(0, elapsed),
+    }));
+    itemEnteredAtRef.current = Date.now();
+  }
+
   function startMock() {
+    const seed = Date.now();
+    const drafted: Partial<Record<SubjectCode, Item[]>> = {};
+    let totalQuestions = 0;
+
+    selectedSubjects.forEach((subj, idx) => {
+      const targetCount = subj === "ENG" ? 25 : 15;
+      const picked = getShuffledItemsForSubject(subj, targetCount, seed + idx * 17);
+      drafted[subj] = picked;
+      totalQuestions += picked.length;
+    });
+
+    setExamItemsBySubject(drafted);
     setAnswers({});
     setFlagged({});
-    setSubjectIndex({ ENG: 0, MTH: 0, BIO: 0, CHM: 0, PHY: 0 });
+    setTimeSpentMs({});
+    setSubjectIndex({});
     setActiveSubject(selectedSubjects[0] ?? "ENG");
-    setSecondsLeft(Math.max(300, allExamItems.length * 45));
+    setSecondsLeft(Math.max(300, totalQuestions * 40)); // 40s/question authentic JAMB pace
     setLastResult(null);
     setConfirmSubmit(false);
-    sessionIdRef.current = `mock-${Date.now()}`;
+    sessionIdRef.current = `mock-${seed}`;
+    itemEnteredAtRef.current = Date.now();
     setInExam(true);
   }
 
   async function finalizeExam() {
+    captureCurrentItemTime(currentItem?.id);
     setInExam(false);
     setConfirmSubmit(false);
     setShowCalc(false);
@@ -209,7 +228,7 @@ export function MockScreen() {
           choice: picked,
           correct: ok,
           idk: picked === null,
-          timeMs: 35_000,
+          timeMs: timeSpentMs[item.id] ?? 35_000,
           context: "mock",
           sessionId: sessionIdRef.current,
         });
@@ -246,6 +265,12 @@ export function MockScreen() {
   const currentPos = subjectIndex[activeSubject] ?? 0;
   const currentItem = currentItems[currentPos];
 
+  function jumpTo(subj: SubjectCode, pos: number) {
+    captureCurrentItemTime(currentItem?.id);
+    setActiveSubject(subj);
+    setSubjectIndex((prev) => ({ ...prev, [subj]: pos }));
+  }
+
   useEffect(() => {
     if (!inExam || !currentItem) return;
     function onKeyDown(e: KeyboardEvent) {
@@ -254,17 +279,13 @@ export function MockScreen() {
       if (key === "A" || key === "B" || key === "C" || key === "D") {
         setAnswers((prev) => ({ ...prev, [currentItem!.id]: key as OptionKey }));
       } else if (key === "N") {
-        setSubjectIndex((prev) => ({
-          ...prev,
-          [activeSubject]: Math.min(currentItems.length - 1, currentPos + 1),
-        }));
+        jumpTo(activeSubject, Math.min(currentItems.length - 1, currentPos + 1));
       } else if (key === "P") {
-        setSubjectIndex((prev) => ({
-          ...prev,
-          [activeSubject]: Math.max(0, currentPos - 1),
-        }));
-      } else if (key === "F") {
+        jumpTo(activeSubject, Math.max(0, currentPos - 1));
+      } else if (key === "R" || key === "F") {
         setFlagged((prev) => ({ ...prev, [currentItem!.id]: !prev[currentItem!.id] }));
+      } else if (key === "S") {
+        setConfirmSubmit(true);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -279,17 +300,17 @@ export function MockScreen() {
 
     return (
       <AppShell hideNav>
-        <div className="space-y-4">
+        <div className="max-w-full space-y-4 overflow-x-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD9CE] pb-3">
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Exam subjects">
+            <div className="flex min-w-0 flex-wrap gap-1.5" role="tablist" aria-label="Exam subjects">
               {selectedSubjects.map((subj) => (
                 <button
                   key={subj}
                   type="button"
                   role="tab"
                   aria-selected={activeSubject === subj}
-                  onClick={() => setActiveSubject(subj)}
-                  className={`min-h-10 cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors ${
+                  onClick={() => jumpTo(subj, subjectIndex[subj] ?? 0)}
+                  className={`min-h-11 cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors ${
                     activeSubject === subj
                       ? "bg-[#064E3B] text-white"
                       : "border border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3]"
@@ -300,8 +321,8 @@ export function MockScreen() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#DDD9CE] bg-white px-3 font-mono text-xs font-bold tabular-nums text-[#111827]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#DDD9CE] bg-white px-3 font-mono text-xs font-bold tabular-nums text-[#111827]">
                 <Clock className="h-3.5 w-3.5 text-[#D97706]" aria-hidden="true" />
                 {formatTime(secondsLeft)}
               </span>
@@ -310,7 +331,7 @@ export function MockScreen() {
                 type="button"
                 aria-label="Toggle calculator"
                 onClick={() => setShowCalc((v) => !v)}
-                className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg border border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3]"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3]"
               >
                 <Calculator className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -319,7 +340,7 @@ export function MockScreen() {
                 type="button"
                 aria-label="Toggle question grid"
                 onClick={() => setShowPalette((v) => !v)}
-                className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg border border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3] lg:hidden"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3] lg:hidden"
               >
                 <Grid2x2 className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -327,15 +348,15 @@ export function MockScreen() {
               <button
                 type="button"
                 onClick={() => setConfirmSubmit(true)}
-                className="min-h-10 cursor-pointer rounded-lg bg-[#D97706] px-3.5 text-xs font-bold text-white hover:bg-[#B45309]"
+                className="min-h-11 cursor-pointer rounded-lg bg-[#D97706] px-3.5 text-xs font-bold text-white hover:bg-[#B45309]"
               >
-                Submit
+                Submit (S)
               </button>
             </div>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-8">
+            <div className="min-w-0 space-y-4 lg:col-span-8">
               {passage && (
                 <div className="rounded-xl border border-[#DDD9CE] bg-white p-4 text-sm leading-relaxed">
                   <p className="mb-1 text-xs font-bold text-[#064E3B]">
@@ -345,10 +366,11 @@ export function MockScreen() {
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#DDD9CE] bg-white p-5 space-y-3">
+              <div className="space-y-3 rounded-xl border border-[#DDD9CE] bg-white p-5">
                 <div className="flex items-center justify-between text-xs text-[#4B5563]">
                   <span className="font-bold text-[#111827] tabular-nums">
-                    {activeSubject} Question {currentPos + 1} of {currentItems.length}
+                    {SUBJECT_NAME_MAP[activeSubject]} Question {currentPos + 1} of{" "}
+                    {currentItems.length}
                   </span>
                   <button
                     type="button"
@@ -358,14 +380,14 @@ export function MockScreen() {
                         [currentItem.id]: !prev[currentItem.id],
                       }))
                     }
-                    className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold ${
+                    className={`inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md px-3 text-xs font-semibold ${
                       flagged[currentItem.id]
                         ? "bg-amber-100 text-[#B45309]"
                         : "text-[#4B5563] hover:bg-[#ECEAE3]"
                     }`}
                   >
                     <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{flagged[currentItem.id] ? "Flagged" : "Flag"}</span>
+                    <span>{flagged[currentItem.id] ? "Flagged" : "Flag (R)"}</span>
                   </button>
                 </div>
 
@@ -384,22 +406,22 @@ export function MockScreen() {
                       onClick={() =>
                         setAnswers((prev) => ({ ...prev, [currentItem.id]: key }))
                       }
-                      className={`flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                      className={`flex min-h-13 w-full cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-colors ${
                         chosen
-                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          ? "border-[#064E3B] bg-[#EDF5F2] text-[#111827]"
                           : "border-[#DDD9CE] bg-white text-[#111827] hover:border-[#064E3B]/50"
                       }`}
                     >
                       <span
-                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
+                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
                           chosen
-                            ? "bg-amber-400 text-[#111827]"
-                            : "bg-[#ECEAE3] text-[#111827]"
+                            ? "border-[#064E3B] bg-[#064E3B] text-white"
+                            : "border-[#DDD9CE] bg-[#F6F5F0] text-[#4B5563]"
                         }`}
                       >
                         {key}
                       </span>
-                      <span className="text-sm">
+                      <span className="text-sm font-medium">
                         <MathText text={currentItem.options[key]} />
                       </span>
                     </button>
@@ -411,12 +433,7 @@ export function MockScreen() {
                 <button
                   type="button"
                   disabled={currentPos === 0}
-                  onClick={() =>
-                    setSubjectIndex((prev) => ({
-                      ...prev,
-                      [activeSubject]: Math.max(0, currentPos - 1),
-                    }))
-                  }
+                  onClick={() => jumpTo(activeSubject, Math.max(0, currentPos - 1))}
                   className="min-h-11 cursor-pointer rounded-lg border border-[#DDD9CE] bg-white px-4 text-xs font-semibold text-[#111827] disabled:opacity-40"
                 >
                   Previous (P)
@@ -425,10 +442,10 @@ export function MockScreen() {
                   type="button"
                   disabled={currentPos >= currentItems.length - 1}
                   onClick={() =>
-                    setSubjectIndex((prev) => ({
-                      ...prev,
-                      [activeSubject]: Math.min(currentItems.length - 1, currentPos + 1),
-                    }))
+                    jumpTo(
+                      activeSubject,
+                      Math.min(currentItems.length - 1, currentPos + 1),
+                    )
                   }
                   className="min-h-11 cursor-pointer rounded-lg bg-[#064E3B] px-4 text-xs font-semibold text-white disabled:opacity-40"
                 >
@@ -456,10 +473,10 @@ export function MockScreen() {
                       key={item.id}
                       type="button"
                       onClick={() => {
-                        setSubjectIndex((prev) => ({ ...prev, [activeSubject]: idx }));
+                        jumpTo(activeSubject, idx);
                         setShowPalette(false);
                       }}
-                      className={`min-h-10 cursor-pointer rounded-md border text-xs font-bold tabular-nums ${
+                      className={`min-h-11 cursor-pointer rounded-md border text-xs font-bold tabular-nums ${
                         isCurrent
                           ? "border-[#111827] ring-2 ring-[#064E3B]"
                           : "border-[#DDD9CE]"
@@ -476,9 +493,12 @@ export function MockScreen() {
                   );
                 })}
               </div>
-              <p className="mt-4 text-[11px] text-[#4B5563]">
-                Desktop keys: A to D select, N next, P previous, F flag.
-              </p>
+              <div className="mt-4 flex items-start gap-2 rounded-lg bg-[#F6F5F0] p-2.5 text-[11px] text-[#4B5563]">
+                <Keyboard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#064E3B]" aria-hidden="true" />
+                <span>
+                  8-key JAMB CBT mode: A-D answer, N next, P previous, R flag, S submit.
+                </span>
+              </div>
             </aside>
           </div>
         </div>
@@ -526,11 +546,12 @@ export function MockScreen() {
       <div className="space-y-6">
         <div className="space-y-2 border-b border-[#DDD9CE] pb-5">
           <h1 className="text-2xl font-extrabold tracking-tight text-[#111827]">
-            CBT Mock Exam
+            Shuffled CBT Mock Exam
           </h1>
           <p className="text-sm leading-relaxed text-[#4B5563]">
-            Practise the real JAMB computer-based test rhythm: switch subjects freely, flag
-            tricky questions, use the built-in calculator, and beat the clock.
+            Draws unseen questions first and freshly shuffles every attempt so you do not keep
+            seeing the same repeats. Practise JAMB&apos;s 8-key shortcuts (A, B, C, D, N, P, R, S)
+            and 40s/question pace.
           </p>
         </div>
 
@@ -546,7 +567,7 @@ export function MockScreen() {
             <div className="grid grid-cols-2 gap-3 border-t border-[#ECEAE3] pt-3 sm:grid-cols-4">
               {selectedSubjects.map((s) => (
                 <div key={s}>
-                  <p className="text-xs text-[#4B5563]">{s}</p>
+                  <p className="text-xs text-[#4B5563]">{SUBJECT_NAME_MAP[s]}</p>
                   <p className="text-sm font-bold text-[#111827] tabular-nums">
                     {lastResult.bySubject[s] ?? 0} / 100
                   </p>
@@ -556,14 +577,14 @@ export function MockScreen() {
           </section>
         )}
 
-        <section className="rounded-xl border border-[#DDD9CE] bg-white p-5 space-y-4">
+        <section className="space-y-4 rounded-xl border border-[#DDD9CE] bg-white p-5">
           <div className="space-y-1">
             <h2 className="text-base font-bold text-[#111827]">
-              4-Subject Timed Starter Mock
+              Non-Repeating 4-Subject CBT Mock
             </h2>
-            <p className="text-xs text-[#4B5563] tabular-nums">
-              {allExamItems.length} questions across {selectedSubjects.join(", ")} (
-              {Math.round(Math.max(300, allExamItems.length * 45) / 60)} minutes)
+            <p className="text-xs text-[#4B5563]">
+              Subjects: {selectedSubjects.map((s) => SUBJECT_NAME_MAP[s]).join(", ")} (40s per
+              question pace, built-in calculator, 8-key shortcuts)
             </p>
           </div>
           <button
@@ -572,7 +593,7 @@ export function MockScreen() {
             className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[#064E3B] px-5 text-sm font-semibold text-white hover:bg-[#043B2D]"
           >
             <Play className="h-4 w-4 text-amber-300" aria-hidden="true" />
-            <span>Start Timed CBT Mock</span>
+            <span>Start Shuffled CBT Mock</span>
           </button>
         </section>
 

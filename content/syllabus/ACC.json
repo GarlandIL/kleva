@@ -1,0 +1,64 @@
+{
+  "subject": "ACC",
+  "name": "Principles of Accounts",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ACC.CORE",
+      "subject": "ACC",
+      "name": "Concepts, Prime Entry & Ledgers",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "ACC.CORE.CONCEPTS_PRIME",
+          "topic_id": "ACC.CORE",
+          "name": "Accounting Concepts, Source Documents & Books of Prime Entry",
+          "objectives": [
+            "Apply going concern, prudence, accruals, and record cash books and day books"
+          ],
+          "jamb_weight": 0.22,
+          "prereqs": []
+        },
+        {
+          "id": "ACC.CORE.LEDGER_RECON",
+          "topic_id": "ACC.CORE",
+          "name": "Double Entry, Trial Balance, Bank Reconciliation & Control Accounts",
+          "objectives": [
+            "Correct trial balance errors, prepare bank reconciliation statements, and debtors/creditors control accounts"
+          ],
+          "jamb_weight": 0.28,
+          "prereqs": ["ACC.CORE.CONCEPTS_PRIME"]
+        }
+      ]
+    },
+    {
+      "id": "ACC.FINAL",
+      "subject": "ACC",
+      "name": "Adjustments & Final Accounts",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "ACC.FINAL.DEPRECIATION_SOLE",
+          "topic_id": "ACC.FINAL",
+          "name": "Depreciation, Capital/Revenue & Sole Trader Final Accounts",
+          "objectives": [
+            "Compute straight-line and reducing-balance depreciation and prepare Trading, P&L, and Balance Sheet"
+          ],
+          "jamb_weight": 0.26,
+          "prereqs": ["ACC.CORE.LEDGER_RECON"]
+        },
+        {
+          "id": "ACC.FINAL.PARTNER_NONPROFIT",
+          "topic_id": "ACC.FINAL",
+          "name": "Partnership, Manufacturing, Non-Profit & Public Sector Accounts",
+          "objectives": [
+            "Prepare appropriation accounts, income and expenditure accounts, prime cost, and company share capital entries"
+          ],
+          "jamb_weight": 0.24,
+          "prereqs": ["ACC.FINAL.DEPRECIATION_SOLE"]
+        }
+      ]
+    }
+  ]
+}

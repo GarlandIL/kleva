@@ -4,14 +4,18 @@ import type {
   ResponseEvent,
   SubjectCode,
 } from "@kleva/content-schema";
+import type { OLevelGrade } from "@kleva/engine";
 
 export interface LocalProfile {
   id: "current";
   user_id: string | null;
+  student_name?: string;
+  target_course_id?: string | null;
   subjects: SubjectCode[];
   target_score: number;
   daily_minutes: number;
   exam_date: string;
+  olevel_grades?: OLevelGrade[];
   updated_at: string;
 }
 

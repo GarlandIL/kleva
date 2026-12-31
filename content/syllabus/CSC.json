@@ -1,0 +1,54 @@
+{
+  "subject": "CSC",
+  "name": "Computer Studies",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "CSC.SYS",
+      "subject": "CSC",
+      "name": "Computing Evolution, Hardware & Software",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "CSC.SYS.HARDWARE_LOGIC",
+          "topic_id": "CSC.SYS",
+          "name": "Generations, CPU, Memory, Number Systems & Logic Gates",
+          "objectives": [
+            "Convert binary/hexadecimal, distinguish RAM/ROM/registers, and evaluate AND/OR/NOT/NAND truth tables"
+          ],
+          "jamb_weight": 0.4,
+          "prereqs": []
+        },
+        {
+          "id": "CSC.SYS.SOFTWARE_ICT",
+          "topic_id": "CSC.SYS",
+          "name": "Operating Systems, Networks, Databases & Security",
+          "objectives": [
+            "Compare compilers/interpreters, LAN/WAN topologies, spreadsheet formulas, and cybersecurity threats"
+          ],
+          "jamb_weight": 0.35,
+          "prereqs": ["CSC.SYS.HARDWARE_LOGIC"]
+        }
+      ]
+    },
+    {
+      "id": "CSC.ALGO",
+      "subject": "CSC",
+      "name": "Algorithms & Problem Solving",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "CSC.ALGO.FLOWCHARTS",
+          "topic_id": "CSC.ALGO",
+          "name": "Flowcharts, Pseudocode & Basic Programming",
+          "objectives": [
+            "Trace loops, conditionals, and flowchart symbols in introductory BASIC/algorithm problems"
+          ],
+          "jamb_weight": 0.25,
+          "prereqs": ["CSC.SYS.HARDWARE_LOGIC"]
+        }
+      ]
+    }
+  ]
+}

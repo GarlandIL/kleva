@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 interface KlevaLogoProps {
   size?: number;
   showWordmark?: boolean;
@@ -9,8 +11,11 @@ export function KlevaLogo({
   showWordmark = true,
   className = "",
 }: KlevaLogoProps) {
+  const uid = useId().replace(/:/g, "");
+  const maskId = `kleva-cut-${uid}`;
+
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`} translate="no">
+    <div className={`inline-flex items-center gap-2 ${className}`} translate="no">
       <svg
         width={size}
         height={size}
@@ -20,21 +25,32 @@ export function KlevaLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect x="2" y="2" width="32" height="32" rx="7" fill="#064E3B" />
-        <path d="M10 8.5H14.2V27.5H10V8.5Z" fill="#FAF9F5" />
+        <defs>
+          <mask id={maskId}>
+            <rect x="0" y="0" width="36" height="36" fill="white" />
+            <path
+              d="M6.5 25.5L22.5 9.5"
+              stroke="black"
+              strokeWidth="6.4"
+              strokeLinecap="butt"
+            />
+          </mask>
+        </defs>
+
+        <g mask={`url(#${maskId})`}>
+          <path d="M8.5 8.5L14 6.2V29.5H8.5V8.5Z" fill="#064E3B" />
+          <path d="M15.2 19.6L19.4 16L28.2 29.5H21.8L15.2 19.6Z" fill="#064E3B" />
+        </g>
+
         <path
-          d="M15.2 18.2L18.4 15.8L26.5 27.5H21.4L15.2 18.2Z"
-          fill="#FAF9F5"
-        />
-        <path
-          d="M14.2 17.6L21.9 8.5H26.6L17.2 19.3L14.2 17.6Z"
-          fill="#F59E0B"
+          d="M6.2 23.8L20.8 9.2L18.4 6.8L29.2 4.6L27 15.4L24.6 13L9.8 27.6L6.2 23.8Z"
+          fill="#D97706"
         />
       </svg>
 
       {showWordmark && (
-        <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">
-          Kleva
+        <span className="font-display text-xl font-extrabold tracking-tight text-[#111827]">
+          kleva
         </span>
       )}
     </div>

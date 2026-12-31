@@ -1,0 +1,86 @@
+{
+  "subject": "IRS",
+  "passages": [],
+  "items": [
+    {
+      "id": "IRS-001",
+      "subject": "IRS",
+      "subtopic_id": "IRS.QURAN.TEXTS_HADITH",
+      "stem": "Under which Caliph was the standard single dialect copy (Mushaf) of the Glorious Qur'an compiled and distributed across provinces?",
+      "options": { "A": "Umar ibn al-Khattab", "B": "Uthman ibn Affan", "C": "Ali ibn Abi Talib", "D": "Mu'awiyah" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Abu Bakr initiated the first bound collection; Uthman ibn Affan standardised the Quraysh dialect Mushaf.",
+        "steps": ["Distinguish Abu Bakr (first compilation) vs Uthman (standardisation and regional copies)."],
+        "why_not": { "A": "Suggested compilation to Abu Bakr.", "C": "Fourth Caliph.", "D": "Umayyad founder." },
+        "speed_trick": "Standardisation = Uthmanic Mushaf (Caliph Uthman)."
+      }
+    },
+    {
+      "id": "IRS-002",
+      "subject": "IRS",
+      "subtopic_id": "IRS.FIQH.PILLARS_LAW",
+      "stem": "Which is the fourth secondary/agreed source of Shari'ah derived through analogical deduction?",
+      "options": { "A": "Ijma", "B": "Qiyas", "C": "Sunnah", "D": "Hadith" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The four Sunni sources in order are: Qur'an, Sunnah, Ijma (consensus), and Qiyas (analogical deduction).",
+        "steps": ["Match analogical deduction -> Qiyas."],
+        "why_not": { "A": "Scholarly consensus.", "C": "Prophetic practice.", "D": "Reported sayings/actions." },
+        "speed_trick": "Ijma = Consensus; Qiyas = Analogy."
+      }
+    },
+    {
+      "id": "IRS-003",
+      "subject": "IRS",
+      "subtopic_id": "IRS.FIQH.PILLARS_LAW",
+      "stem": "What is the standard rate of Zakah payable on cash savings held for one lunar year above the Nisab threshold?",
+      "options": { "A": "2.5%", "B": "5%", "C": "10%", "D": "20%" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Zakah on gold, silver, cash, and trade goods held for one Hawl is 2.5% (1/40th).",
+        "steps": ["1/40 = 2.5%."],
+        "why_not": { "B": "Irrigated crops rate.", "C": "Rain-fed crops rate.", "D": "Buried treasure (Rikaz)." },
+        "speed_trick": "Money/gold Zakah = 2.5% (divide amount by 40)."
+      }
+    },
+    {
+      "id": "IRS-004",
+      "subject": "IRS",
+      "subtopic_id": "IRS.HIST.SIRAH_CALIPHS",
+      "stem": "In which year did the Hijrah (migration of Prophet Muhammad PBUH from Makkah to Madinah) mark the start of the Islamic calendar?",
+      "options": { "A": "570 CE", "B": "610 CE", "C": "622 CE", "D": "632 CE" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "570 CE = Birth, 610 CE = First Revelation, 622 CE = Hijrah, 632 CE = Farewell Pilgrimage & passing.",
+        "steps": ["Match Hijrah -> 622 CE (1 AH)."],
+        "why_not": { "A": "Year of the Elephant (birth).", "B": "First revelation in Cave Hira.", "D": "Passing of the Prophet." },
+        "speed_trick": "Anchor 4 dates: 570 (Birth), 610 (Revelation), 622 (Hijrah), 632 (Completion)."
+      }
+    }
+  ]
+}

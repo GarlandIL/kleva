@@ -150,15 +150,16 @@
     {
       "id": "ENG.NOVEL",
       "subject": "ENG",
-      "name": "Prescribed Literary Text",
+      "name": "Prescribed Literary Text (The Lekki Headmaster)",
       "order": 5,
       "subtopics": [
         {
           "id": "ENG.NOVEL.PLOT_CHARACTERS",
           "topic_id": "ENG.NOVEL",
-          "name": "Plot, Characters & Themes",
+          "name": "Plot, Characters & Themes (The Lekki Headmaster)",
           "objectives": [
-            "Recall key events, character roles, relationships, and central themes in the prescribed UTME text"
+            "Recall plot events, Stardom Schools setting, and Bepo's leadership dilemmas in The Lekki Headmaster by Kabir Alabi Garba",
+            "Analyze themes of professional integrity, economic pressure, and migration (Japa syndrome)"
           ],
           "jamb_weight": 0.08,
           "prereqs": []

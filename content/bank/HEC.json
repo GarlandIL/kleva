@@ -1,0 +1,66 @@
+{
+  "subject": "HEC",
+  "passages": [],
+  "items": [
+    {
+      "id": "HEC-001",
+      "subject": "HEC",
+      "subtopic_id": "HEC.FOOD.NUTRITION_MGMT",
+      "stem": "Deficiency of Vitamin C (ascorbic acid) in the diet leads to which condition?",
+      "options": { "A": "Rickets", "B": "Scurvy", "C": "Beriberi", "D": "Goitre" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Vitamin C deficiency causes bleeding gums and poor wound healing (scurvy).",
+        "steps": ["Match: Vit D = Rickets, Vit C = Scurvy, Vit B1 = Beriberi, Iodine = Goitre."],
+        "why_not": { "A": "Vitamin D / Calcium.", "C": "Vitamin B1.", "D": "Iodine deficiency." },
+        "speed_trick": "Citrus prevents Scurvy (C -> Scurvy)."
+      }
+    },
+    {
+      "id": "HEC-002",
+      "subject": "HEC",
+      "subtopic_id": "HEC.TEXTILE.GARMENT_CHILD",
+      "stem": "Which natural fibre is obtained from the cocoon of an insect larva?",
+      "options": { "A": "Cotton", "B": "Linen", "C": "Silk", "D": "Nylon" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Silk is an animal protein fibre spun by silkworms (Bombyx mori).",
+        "steps": ["Cotton and linen are plant cellulose; nylon is synthetic; silk is animal protein."],
+        "why_not": { "A": "Plant seed hair.", "B": "Flax stem.", "D": "Synthetic." },
+        "speed_trick": "Silk = Silkworm cocoon."
+      }
+    },
+    {
+      "id": "HEC-003",
+      "subject": "HEC",
+      "subtopic_id": "HEC.TEXTILE.GARMENT_CHILD",
+      "stem": "Which vaccine is given to newborns at birth in Nigeria to protect against tuberculosis?",
+      "options": { "A": "BCG", "B": "Yellow fever vaccine", "C": "Measles vaccine", "D": "MMR" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "BCG (Bacillus Calmette-Guerin) protects against severe tuberculosis and is administered at birth.",
+        "steps": ["Match at-birth TB vaccine -> BCG."],
+        "why_not": { "B": "Given at 9 months.", "C": "Given at 9 months.", "D": "Later childhood." },
+        "speed_trick": "Birth immunization in Nigeria = BCG + OPV0 + HepB0."
+      }
+    }
+  ]
+}

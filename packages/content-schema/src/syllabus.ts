@@ -1,7 +1,81 @@
 import { z } from "zod";
 
-export const SubjectCodeSchema = z.enum(["ENG", "MTH", "BIO", "CHM", "PHY"]);
+export const ALL_SUBJECT_CODES = [
+  "ENG",
+  "MTH",
+  "PHY",
+  "CHM",
+  "BIO",
+  "AGR",
+  "ECO",
+  "COM",
+  "ACC",
+  "GOV",
+  "LIT",
+  "CRS",
+  "IRS",
+  "GEO",
+  "HIS",
+  "CSC",
+  "PHE",
+  "HEC",
+  "ART",
+  "MUS",
+  "FRE",
+  "ARB",
+  "HAU",
+  "IGB",
+  "YOR",
+] as const;
+
+export const SubjectCodeSchema = z.enum(ALL_SUBJECT_CODES);
 export type SubjectCode = z.infer<typeof SubjectCodeSchema>;
+
+export type SubjectCategory =
+  | "compulsory"
+  | "science"
+  | "commercial"
+  | "arts"
+  | "language";
+
+export interface SubjectInfo {
+  code: SubjectCode;
+  name: string;
+  category: SubjectCategory;
+  exam_question_count: number;
+}
+
+export const SUBJECT_CATALOG: readonly SubjectInfo[] = [
+  { code: "ENG", name: "Use of English", category: "compulsory", exam_question_count: 60 },
+  { code: "MTH", name: "Mathematics", category: "science", exam_question_count: 40 },
+  { code: "PHY", name: "Physics", category: "science", exam_question_count: 40 },
+  { code: "CHM", name: "Chemistry", category: "science", exam_question_count: 40 },
+  { code: "BIO", name: "Biology", category: "science", exam_question_count: 40 },
+  { code: "AGR", name: "Agricultural Science", category: "science", exam_question_count: 40 },
+  { code: "CSC", name: "Computer Studies", category: "science", exam_question_count: 40 },
+  { code: "GEO", name: "Geography", category: "science", exam_question_count: 40 },
+  { code: "PHE", name: "Physical & Health Education", category: "science", exam_question_count: 40 },
+  { code: "HEC", name: "Home Economics", category: "science", exam_question_count: 40 },
+  { code: "ECO", name: "Economics", category: "commercial", exam_question_count: 40 },
+  { code: "COM", name: "Commerce", category: "commercial", exam_question_count: 40 },
+  { code: "ACC", name: "Principles of Accounts", category: "commercial", exam_question_count: 40 },
+  { code: "GOV", name: "Government", category: "arts", exam_question_count: 40 },
+  { code: "LIT", name: "Literature in English", category: "arts", exam_question_count: 40 },
+  { code: "CRS", name: "Christian Religious Studies", category: "arts", exam_question_count: 40 },
+  { code: "IRS", name: "Islamic Religious Studies", category: "arts", exam_question_count: 40 },
+  { code: "HIS", name: "History", category: "arts", exam_question_count: 40 },
+  { code: "ART", name: "Fine Art", category: "arts", exam_question_count: 40 },
+  { code: "MUS", name: "Music", category: "arts", exam_question_count: 40 },
+  { code: "FRE", name: "French", category: "language", exam_question_count: 40 },
+  { code: "ARB", name: "Arabic", category: "language", exam_question_count: 40 },
+  { code: "HAU", name: "Hausa", category: "language", exam_question_count: 40 },
+  { code: "IGB", name: "Igbo", category: "language", exam_question_count: 40 },
+  { code: "YOR", name: "Yoruba", category: "language", exam_question_count: 40 },
+];
+
+export const SUBJECT_NAME_MAP: Record<SubjectCode, string> = Object.fromEntries(
+  SUBJECT_CATALOG.map((s) => [s.code, s.name]),
+) as Record<SubjectCode, string>;
 
 export const SubtopicIdSchema = z
   .string()

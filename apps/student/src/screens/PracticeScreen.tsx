@@ -7,14 +7,17 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Clock,
   Flag,
   Lightbulb,
   XCircle,
+  Zap,
 } from "lucide-react";
 import type { Item, OptionKey } from "@kleva/content-schema";
+import { selectShuffledPoolItems } from "@kleva/engine";
 import { AppShell } from "../components/AppShell";
 import { MathText } from "../components/MathText";
-import { TOPIC_SUMMARIES } from "../data/starterPacks";
+import { SUBJECT_NAME_MAP, TOPIC_SUMMARIES } from "../data/catalog";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
@@ -26,6 +29,7 @@ export function PracticeScreen() {
   const subtopicFilter = searchParams.get("subtopic");
 
   const {
+    responses,
     getTodayMission,
     getAllItems,
     getPassageById,
@@ -33,14 +37,23 @@ export function PracticeScreen() {
     reportItem,
   } = useKlevaStore();
 
-  // Freeze queue for the current session so recording answers doesn't mutate it mid-flight
   const [sessionQueue] = useState<{ item: Item; reason: string }[]>(() => {
     const all = getAllItems();
+    const seenIds = new Set(responses.map((r) => r.item_id));
+
     if (subtopicFilter) {
-      return all
-        .filter((i) => i.subtopic_id === subtopicFilter && i.pool !== "mock")
-        .map((item) => ({ item, reason: "Focused topic practice" }));
+      const matching = all.filter(
+        (i) => i.subtopic_id === subtopicFilter && i.pool !== "mock",
+      );
+      const shuffled = selectShuffledPoolItems({
+        items: matching,
+        seenItemIds: seenIds,
+        count: matching.length,
+        seed: Date.now(),
+      });
+      return shuffled.map((item) => ({ item, reason: "Focused topic practice" }));
     }
+
     if (mode === "mission") {
       const mission = getTodayMission();
       const mapped = mission.allItems
@@ -51,10 +64,14 @@ export function PracticeScreen() {
         .filter((x): x is { item: Item; reason: string } => x !== null);
       if (mapped.length > 0) return mapped;
     }
-    return all
-      .filter((i) => i.pool !== "mock")
-      .slice(0, 8)
-      .map((item) => ({ item, reason: "Practice session" }));
+
+    const nonMock = all.filter((i) => i.pool !== "mock");
+    return selectShuffledPoolItems({
+      items: nonMock,
+      seenItemIds: seenIds,
+      count: 10,
+      seed: Date.now(),
+    }).map((item) => ({ item, reason: "Shuffled practice" }));
   });
 
   const [index, setIndex] = useState(0);
@@ -64,12 +81,21 @@ export function PracticeScreen() {
   const [showReport, setShowReport] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [itemSeconds, setItemSeconds] = useState(0);
 
   const sessionIdRef = useRef(`prac-${Date.now()}`);
   const startRef = useRef(Date.now());
 
   const currentEntry = sessionQueue[index];
   const currentItem = currentEntry?.item;
+
+  useEffect(() => {
+    if (!currentItem || submitted) return;
+    const id = window.setInterval(() => {
+      setItemSeconds((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [currentItem, submitted]);
 
   const summaryCard = useMemo(() => {
     if (!currentItem) return undefined;
@@ -109,6 +135,7 @@ export function PracticeScreen() {
     setSubmitted(false);
     setShowReport(false);
     setReportSaved(false);
+    setItemSeconds(0);
     startRef.current = Date.now();
   }
 
@@ -160,7 +187,7 @@ export function PracticeScreen() {
             <h1 className="text-2xl font-extrabold text-[#111827]">Session complete</h1>
             <p className="text-sm text-[#4B5563] tabular-nums">
               You got {correctCount} out of {sessionQueue.length} right, and your mastery
-              map has been updated.
+              map and pacing metrics have been updated.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -189,8 +216,8 @@ export function PracticeScreen() {
 
   return (
     <AppShell hideNav>
-      <div className="mx-auto max-w-3xl space-y-6">
-        <div className="flex items-center justify-between gap-4 border-b border-[#DDD9CE] pb-4">
+      <div className="mx-auto max-w-3xl space-y-5">
+        <div className="flex items-center justify-between gap-3 border-b border-[#DDD9CE] pb-4">
           <Link
             to="/today"
             className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#4B5563] hover:text-[#111827]"
@@ -202,12 +229,19 @@ export function PracticeScreen() {
           <div className="text-center">
             <p className="text-xs font-bold text-[#111827]">{currentEntry.reason}</p>
             <p className="text-[11px] text-[#4B5563] tabular-nums">
-              Item {index + 1} of {sessionQueue.length}
+              Item {index + 1} of {sessionQueue.length} ({SUBJECT_NAME_MAP[currentItem.subject]})
             </p>
           </div>
 
-          <span className="rounded-md bg-[#ECEAE3] px-2.5 py-1 text-xs font-semibold text-[#111827]">
-            {currentItem.subject}
+          <span
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums ${
+              itemSeconds > 40
+                ? "bg-amber-50 text-[#B45309]"
+                : "bg-[#ECEAE3] text-[#111827]"
+            }`}
+          >
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            {itemSeconds}s
           </span>
         </div>
 
@@ -276,15 +310,15 @@ export function PracticeScreen() {
 
             let rowClass =
               "border-[#DDD9CE] bg-white text-[#111827] hover:border-[#064E3B]/50";
-            let badgeClass = "bg-[#ECEAE3] text-[#111827]";
+            let badgeClass = "border-[#DDD9CE] bg-[#F6F5F0] text-[#4B5563]";
 
             if (submitted) {
               if (isAnswer) {
                 rowClass = "border-[#047857] bg-emerald-50 text-[#111827]";
-                badgeClass = "bg-[#047857] text-white";
+                badgeClass = "border-[#047857] bg-[#047857] text-white";
               } else if (isPicked) {
                 rowClass = "border-[#B91C1C] bg-red-50 text-[#111827]";
-                badgeClass = "bg-[#B91C1C] text-white";
+                badgeClass = "border-[#B91C1C] bg-[#B91C1C] text-white";
               } else {
                 rowClass = "border-[#ECEAE3] bg-[#FAF9F5] text-[#4B5563]";
               }
@@ -298,13 +332,13 @@ export function PracticeScreen() {
                 onClick={() => void handleSelectOption(key)}
                 className={`flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] disabled:cursor-default ${rowClass}`}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3.5">
                   <span
-                    className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${badgeClass}`}
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${badgeClass}`}
                   >
                     {key}
                   </span>
-                  <span className="text-sm leading-relaxed sm:text-base">
+                  <span className="text-sm leading-relaxed font-medium sm:text-base">
                     <MathText text={currentItem.options[key]} />
                   </span>
                 </div>
@@ -337,7 +371,7 @@ export function PracticeScreen() {
                   <>
                     <CheckCircle2 className="h-5 w-5 text-[#047857]" aria-hidden="true" />
                     <span className="text-sm font-bold text-[#047857]">
-                      Correct (Option {currentItem.answer})
+                      Correct (Option {currentItem.answer}, {itemSeconds}s)
                     </span>
                   </>
                 ) : (
@@ -353,7 +387,7 @@ export function PracticeScreen() {
               <button
                 type="button"
                 onClick={() => setShowReport((r) => !r)}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
+                className="inline-flex min-h-10 cursor-pointer items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
               >
                 <Flag className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Report</span>
@@ -377,13 +411,27 @@ export function PracticeScreen() {
                           reportItem(currentItem.id, reason);
                           setReportSaved(true);
                         }}
-                        className="min-h-10 cursor-pointer rounded-md border border-[#DDD9CE] bg-white px-2.5 font-medium text-[#111827] hover:bg-[#ECEAE3]"
+                        className="min-h-9 cursor-pointer rounded-md border border-[#DDD9CE] bg-white px-2.5 font-medium text-[#111827] hover:bg-[#ECEAE3]"
                       >
                         {reason}
                       </button>
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {currentItem.explanation.speed_trick && (
+              <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-[#111827]">
+                <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                <div>
+                  <p className="font-bold text-[#B45309]">
+                    UTME Speed Trick (beat the 40s clock)
+                  </p>
+                  <p className="mt-0.5">
+                    <MathText text={currentItem.explanation.speed_trick} />
+                  </p>
+                </div>
               </div>
             )}
 

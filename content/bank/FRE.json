@@ -1,0 +1,46 @@
+{
+  "subject": "FRE",
+  "passages": [],
+  "items": [
+    {
+      "id": "FRE-001",
+      "subject": "FRE",
+      "subtopic_id": "FRE.LANG.GRAMMAR_COMP",
+      "stem": "Completez la phrase: Hier, nous _____ au marche central d'Abuja.",
+      "options": { "A": "allons", "B": "sommes alles", "C": "irons", "D": "allions" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Hier' (yesterday) triggers passe compose; 'aller' uses auxiliary 'etre' (nous sommes alles).",
+        "steps": ["Match completed past action ('Hier') + 'etre' verb 'aller' -> 'sommes alles'."],
+        "why_not": { "A": "Present.", "C": "Future.", "D": "Imperfect habitual." },
+        "speed_trick": "'Hier' = Passe compose; Dr & Mrs Vandertramp verbs (like 'aller') always take 'etre'."
+      }
+    },
+    {
+      "id": "FRE-002",
+      "subject": "FRE",
+      "subtopic_id": "FRE.LANG.GRAMMAR_COMP",
+      "stem": "Choisissez le pronom correct: Tu as vu Marie? Oui, je _____ ai vue ce matin.",
+      "options": { "A": "lui", "B": "l'", "C": "leur", "D": "en" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Voir quelqu'un' takes a direct object pronoun (la -> l' before 'ai'), and past participle agrees ('vue').",
+        "steps": ["Feminine singular direct object 'Marie' before vowel -> l'."],
+        "why_not": { "A": "Indirect object.", "C": "Plural indirect.", "D": "Partitive." },
+        "speed_trick": "Notice the '-e' on 'vue': direct object agreement confirms 'l'' (la)!"
+      }
+    }
+  ]
+}

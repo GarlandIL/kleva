@@ -1,0 +1,46 @@
+{
+  "subject": "ART",
+  "passages": [],
+  "items": [
+    {
+      "id": "ART-001",
+      "subject": "ART",
+      "subtopic_id": "ART.PRIN.TRADITIONS_DESIGN",
+      "stem": "Which ancient Nigerian art culture is famous for the earliest known terracotta sculptures in sub-Saharan Africa (c. 500 BCE)?",
+      "options": { "A": "Benin bronze", "B": "Nok culture", "C": "Igbo-Ukwu", "D": "Owo" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Nok (central Nigeria) produced the earliest terracotta figures with triangular eyes and pierced pupils.",
+        "steps": ["Match earliest Nigerian terracotta -> Nok."],
+        "why_not": { "A": "Famous for brass/bronze plaques.", "C": "Famous for intricate leaded bronze vessels.", "D": "Ife/Benin-linked terracotta and ivory." },
+        "speed_trick": "Nok = oldest terracotta; Ife = naturalistic bronze/terracotta; Benin = royal court bronze plaques."
+      }
+    },
+    {
+      "id": "ART-002",
+      "subject": "ART",
+      "subtopic_id": "ART.PRIN.TRADITIONS_DESIGN",
+      "stem": "In colour theory, which pair consists of complementary colours that sit opposite each other on the colour wheel?",
+      "options": { "A": "Red and Orange", "B": "Blue and Orange", "C": "Yellow and Green", "D": "Blue and Violet" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Complementary pairs combine one primary with the secondary made from the other two primaries (Blue <-> Orange).",
+        "steps": ["Red <-> Green; Yellow <-> Violet; Blue <-> Orange."],
+        "why_not": { "A": "Analogous.", "C": "Analogous.", "D": "Analogous." },
+        "speed_trick": "Complementary pairs: R-G, B-O, Y-V (one primary + mixture of the other two)."
+      }
+    }
+  ]
+}

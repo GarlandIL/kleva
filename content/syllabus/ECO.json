@@ -1,0 +1,112 @@
+{
+  "subject": "ECO",
+  "name": "Economics",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ECO.MICRO",
+      "subject": "ECO",
+      "name": "Basic Concepts, Demand, Supply & Markets",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "ECO.MICRO.SCARCITY",
+          "topic_id": "ECO.MICRO",
+          "name": "Scarcity, Choice, Opportunity Cost & Economic Systems",
+          "objectives": [
+            "Interpret production possibility curves and compare capitalist, socialist, and mixed economies"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "ECO.MICRO.DEMAND_SUPPLY",
+          "topic_id": "ECO.MICRO",
+          "name": "Demand, Supply & Price Elasticity",
+          "objectives": [
+            "Compute price elasticity of demand/supply and determine equilibrium shifts"
+          ],
+          "jamb_weight": 0.16,
+          "prereqs": ["ECO.MICRO.SCARCITY"]
+        },
+        {
+          "id": "ECO.MICRO.PROD_COST",
+          "topic_id": "ECO.MICRO",
+          "name": "Production, Utility & Cost Curves",
+          "objectives": [
+            "Apply law of diminishing returns, marginal utility, and short-run cost relationships (MC, AC, AFC)"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": ["ECO.MICRO.DEMAND_SUPPLY"]
+        },
+        {
+          "id": "ECO.MICRO.MARKETS",
+          "topic_id": "ECO.MICRO",
+          "name": "Market Structures & Business Organisations",
+          "objectives": [
+            "Contrast perfect competition, monopoly, monopolistic competition, and oligopoly"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["ECO.MICRO.PROD_COST"]
+        }
+      ]
+    },
+    {
+      "id": "ECO.MACRO",
+      "subject": "ECO",
+      "name": "National Income, Money & Public Finance",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "ECO.MACRO.NAT_INCOME",
+          "topic_id": "ECO.MACRO",
+          "name": "National Income Accounting & Multiplier",
+          "objectives": [
+            "Calculate GDP, GNP, NNP using income, output, and expenditure methods"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["ECO.MICRO.SCARCITY"]
+        },
+        {
+          "id": "ECO.MACRO.MONEY_BANKING",
+          "topic_id": "ECO.MACRO",
+          "name": "Money, Inflation & Central/Commercial Banking",
+          "objectives": [
+            "Explain CBN monetary policy tools, credit creation, and causes/control of inflation"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": ["ECO.MACRO.NAT_INCOME"]
+        },
+        {
+          "id": "ECO.MACRO.PUBLIC_FINANCE",
+          "topic_id": "ECO.MACRO",
+          "name": "Taxation, Government Budget & National Debt",
+          "objectives": [
+            "Distinguish direct vs. indirect taxes, progressive vs. regressive taxes, and fiscal policy"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["ECO.MACRO.MONEY_BANKING"]
+        }
+      ]
+    },
+    {
+      "id": "ECO.INTL",
+      "subject": "ECO",
+      "name": "International Trade, Population & Growth",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "ECO.INTL.TRADE_DEV",
+          "topic_id": "ECO.INTL",
+          "name": "International Trade, Balance of Payments & ECOWAS",
+          "objectives": [
+            "Apply comparative advantage, exchange rate mechanisms, ECOWAS, IMF, and OPEC roles"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["ECO.MACRO.NAT_INCOME"]
+        }
+      ]
+    }
+  ]
+}

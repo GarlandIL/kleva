@@ -1,0 +1,130 @@
+{
+  "subject": "BIO",
+  "name": "Biology",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "BIO.CELL",
+      "subject": "BIO",
+      "name": "Variety of Life & Cell Biology",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "BIO.CELL.CLASSIFICATION",
+          "topic_id": "BIO.CELL",
+          "name": "Classification of Living Organisms",
+          "objectives": [
+            "Classify organisms across the five kingdoms and distinguish viruses from cellular life"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "BIO.CELL.ORGANELLES",
+          "topic_id": "BIO.CELL",
+          "name": "Cell Structure & Organelle Functions",
+          "objectives": [
+            "Compare plant and animal cells and state functions of key organelles"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "BIO.CELL.OSMOSIS",
+          "topic_id": "BIO.CELL",
+          "name": "Diffusion, Osmosis & Transport Systems",
+          "objectives": [
+            "Explain haemolysis, plasmolysis, transpiration, and mammalian blood circulation"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["BIO.CELL.ORGANELLES"]
+        }
+      ]
+    },
+    {
+      "id": "BIO.PHYS",
+      "subject": "BIO",
+      "name": "Nutrition, Respiration & Coordination",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "BIO.PHYS.NUTRITION",
+          "topic_id": "BIO.PHYS",
+          "name": "Photosynthesis, Enzymes & Mammalian Digestion",
+          "objectives": [
+            "Trace light and dark stages of photosynthesis, enzyme action, and food tests"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": ["BIO.CELL.ORGANELLES"]
+        },
+        {
+          "id": "BIO.PHYS.RESP_EXCR",
+          "topic_id": "BIO.PHYS",
+          "name": "Respiration, Excretion & Homeostasis",
+          "objectives": [
+            "Contrast aerobic and anaerobic respiration, kidney nephron filtration, and thermoregulation"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["BIO.CELL.OSMOSIS"]
+        },
+        {
+          "id": "BIO.PHYS.COORDINATION",
+          "topic_id": "BIO.PHYS",
+          "name": "Nervous System, Sense Organs & Hormones",
+          "objectives": [
+            "Describe reflex arcs, eye/ear defects, plant auxins, and endocrine hormones"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["BIO.PHYS.RESP_EXCR"]
+        }
+      ]
+    },
+    {
+      "id": "BIO.GEN",
+      "subject": "BIO",
+      "name": "Reproduction, Genetics & Evolution",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "BIO.GEN.REPRODUCTION",
+          "topic_id": "BIO.GEN",
+          "name": "Reproduction in Plants & Animals",
+          "objectives": [
+            "Compare sexual and asexual reproduction, pollination, placentation, and germination"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["BIO.CELL.ORGANELLES"]
+        },
+        {
+          "id": "BIO.GEN.MENDEL",
+          "topic_id": "BIO.GEN",
+          "name": "Mendelian Genetics, Chromosomes & Evolution",
+          "objectives": [
+            "Solve monohybrid crosses, sex-linked inheritance, blood groups, and natural selection"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["BIO.GEN.REPRODUCTION"]
+        }
+      ]
+    },
+    {
+      "id": "BIO.ECOL",
+      "subject": "BIO",
+      "name": "Ecology & Conservation",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "BIO.ECOL.ECOSYSTEMS",
+          "topic_id": "BIO.ECOL",
+          "name": "Food Chains, Nigerian Biomes & Conservation",
+          "objectives": [
+            "Analyze trophic pyramids, ecological succession, nutrient cycles, and pollution control"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["BIO.PHYS.NUTRITION"]
+        }
+      ]
+    }
+  ]
+}

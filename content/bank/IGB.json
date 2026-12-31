@@ -1,0 +1,46 @@
+{
+  "subject": "IGB",
+  "passages": [],
+  "items": [
+    {
+      "id": "IGB-001",
+      "subject": "IGB",
+      "subtopic_id": "IGB.LANG.GRAMMAR_LIT",
+      "stem": "N'asusu Igbo, otu ndi e ji amata udaume ndi so n'otu 'a, i, o, u' bu site n'usoro:",
+      "options": { "A": "Ndakorita udaume (Vowel harmony)", "B": "Olundii", "C": "Nkwukwo", "D": "Mkpurokwu" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Igbo divides its 8 vowels into two harmony sets (heavy: e, i, o, u; light: a, i, o, u with subdots).",
+        "steps": ["Match vowel grouping rule -> Ndakorita udaume (vowel harmony)."],
+        "why_not": { "B": "Dialect.", "C": "Elision.", "D": "Syllable/word." },
+        "speed_trick": "Ndakorita udaume = Vowel Harmony (the core phonological rule of Igbo)."
+      }
+    },
+    {
+      "id": "IGB-002",
+      "subject": "IGB",
+      "subtopic_id": "IGB.LANG.GRAMMAR_LIT",
+      "stem": "Onye dere akwukwo agumagu Igbo mbu bu 'Omenuko'?",
+      "options": { "A": "Pita Nwana", "B": "Tony Ubesie", "C": "Uchenna Ubesie", "D": "Chinua Achebe" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Pita Nwana published 'Omenuko' (1933), the first Igbo novel.",
+        "steps": ["Match Omenuko -> Pita Nwana."],
+        "why_not": { "B": "Wrote Isi Akwu Dara N'Ala.", "C": "Distractor.", "D": "Wrote in English." },
+        "speed_trick": "Omenuko = Pita Nwana (1933)."
+      }
+    }
+  ]
+}

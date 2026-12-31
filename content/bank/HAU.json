@@ -1,0 +1,46 @@
+{
+  "subject": "HAU",
+  "passages": [],
+  "items": [
+    {
+      "id": "HAU-001",
+      "subject": "HAU",
+      "subtopic_id": "HAU.LANG.GRAMMAR_LIT",
+      "stem": "Wane marubuci ne ya rubuta shahararren littafin nan na Hausa mai suna 'Magana Jari Ce'?",
+      "options": { "A": "Abubakar Imam", "B": "Sa'adu Zungur", "C": "Aminu Kano", "D": "Tafawa Balewa" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Alhaji Abubakar Imam wrote the classic 'Magana Jari Ce' and 'Ruwan Bagaja'.",
+        "steps": ["Match Magana Jari Ce -> Abubakar Imam."],
+        "why_not": { "B": "Renowned Hausa poet.", "C": "Politician/poet.", "D": "Wrote Shaihu Umar." },
+        "speed_trick": "Magana Jari Ce / Ruwan Bagaja = Abubakar Imam; Shaihu Umar = Tafawa Balewa."
+      }
+    },
+    {
+      "id": "HAU-002",
+      "subject": "HAU",
+      "subtopic_id": "HAU.LANG.GRAMMAR_LIT",
+      "stem": "A nahawun Hausa, wadanne haruffa ake kira masu tanadi (hooked/glottalized consonants)?",
+      "options": { "A": "b, d, k", "B": "ɓ, ɗ, ƙ", "C": "m, n, r", "D": "s, t, w" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Hausa orthography uses hooked letters (ɓ, ɗ, ƙ, 'y) for implosive/ejective consonants.",
+        "steps": ["Identify the glottalized/hooked consonants in option B."],
+        "why_not": { "A": "Plain stops.", "C": "Nasals/liquid.", "D": "Plain consonants." },
+        "speed_trick": "Look for the hooked letters (ɓ, ɗ, ƙ) directly."
+      }
+    }
+  ]
+}

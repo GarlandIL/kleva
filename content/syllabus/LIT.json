@@ -1,0 +1,100 @@
+{
+  "subject": "LIT",
+  "name": "Literature in English",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "LIT.APPREC",
+      "subject": "LIT",
+      "name": "Literary Terms & Unseen Appreciation",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "LIT.APPREC.DEVICES",
+          "topic_id": "LIT.APPREC",
+          "name": "Figures of Speech & Literary Devices",
+          "objectives": [
+            "Identify irony, metaphor, oxymoron, synecdoche, metonymy, rhyme, and tone in unseen extracts"
+          ],
+          "jamb_weight": 0.25,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "LIT.DRAMA",
+      "subject": "LIT",
+      "name": "Prescribed Drama (2025-2027)",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "LIT.DRAMA.ANANSEWA",
+          "topic_id": "LIT.DRAMA",
+          "name": "The Marriage of Anansewa (Efua T. Sutherland)",
+          "objectives": [
+            "Analyze plot, Ghanaian storytelling (Anansesem) devices, characters, and themes"
+          ],
+          "jamb_weight": 0.15,
+          "prereqs": ["LIT.APPREC.DEVICES"]
+        },
+        {
+          "id": "LIT.DRAMA.ANTONY_CLEOPATRA",
+          "topic_id": "LIT.DRAMA",
+          "name": "Antony and Cleopatra (William Shakespeare)",
+          "objectives": [
+            "Analyze Rome vs. Egypt conflict, tragic flaws, dramatic irony, and major speeches"
+          ],
+          "jamb_weight": 0.15,
+          "prereqs": ["LIT.APPREC.DEVICES"]
+        }
+      ]
+    },
+    {
+      "id": "LIT.PROSE",
+      "subject": "LIT",
+      "name": "Prescribed Prose (2025-2027)",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "LIT.PROSE.AFRICAN",
+          "topic_id": "LIT.PROSE",
+          "name": "So the Path Does Not Die & Redemption Road",
+          "objectives": [
+            "Analyze narrative point of view, cultural conflict, and post-war trauma themes"
+          ],
+          "jamb_weight": 0.15,
+          "prereqs": ["LIT.APPREC.DEVICES"]
+        },
+        {
+          "id": "LIT.PROSE.NON_AFRICAN",
+          "topic_id": "LIT.PROSE",
+          "name": "Path of Lucas: The Journey He Endured",
+          "objectives": [
+            "Examine character resilience, setting, and narrative structure"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["LIT.APPREC.DEVICES"]
+        }
+      ]
+    },
+    {
+      "id": "LIT.POETRY",
+      "subject": "LIT",
+      "name": "Prescribed Poetry (2025-2027)",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "LIT.POETRY.SELECTED",
+          "topic_id": "LIT.POETRY",
+          "name": "African & Non-African Prescribed Poems",
+          "objectives": [
+            "Analyze imagery, diction, and themes across Okara, Soyinka, Osundare, Byron, Chaucer, Adcock, and Gibson"
+          ],
+          "jamb_weight": 0.2,
+          "prereqs": ["LIT.APPREC.DEVICES"]
+        }
+      ]
+    }
+  ]
+}

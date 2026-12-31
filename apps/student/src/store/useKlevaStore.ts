@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type {
   ContentPack,
+  CourseRequirement,
   Item,
   OptionKey,
   Passage,
@@ -10,19 +11,27 @@ import type {
 } from "@kleva/content-schema";
 import {
   DEFAULT_ENGINE_CONFIG,
+  computePacingMetrics,
   generateDailyMission,
   getWeaknessReport,
   predictUtmeScore,
   replayEvents,
+  selectShuffledPoolItems,
   type DailyMission,
   type ItemMeta,
   type MockScoreSnapshot,
+  type OLevelGrade,
+  type PacingSummary,
   type SkillState,
   type SubtopicMeta,
   type UtmePrediction,
   type WeaknessInsight,
 } from "@kleva/engine";
-import { STARTER_PACKS, getSubtopicMetaList } from "../data/starterPacks";
+import {
+  IBASS_COURSES,
+  PACKS_BY_SUBJECT,
+  getSubtopicMetaList,
+} from "../data/catalog";
 import { localDb, type StoredResponseEvent } from "../lib/db";
 
 const DEVICE_STORAGE_KEY = "kleva_device_id";
@@ -58,10 +67,13 @@ export interface LocalReport {
 interface KlevaState {
   initialized: boolean;
   hasCompletedSetup: boolean;
+  studentName: string;
+  targetCourseId: string | null;
   selectedSubjects: SubjectCode[];
   targetScore: number;
   dailyMinutes: number;
   examDate: string;
+  olevelGrades: OLevelGrade[];
   packs: Record<SubjectCode, ContentPack>;
   responses: StoredResponseEvent[];
   mockAttempts: MockScoreSnapshot[];
@@ -70,12 +82,15 @@ interface KlevaState {
   diagnosedSubjects: SubjectCode[];
 
   initialize: () => Promise<void>;
-  saveSetup: (
-    subjects: SubjectCode[],
-    targetScore: number,
-    dailyMinutes: number,
-    examDate?: string,
-  ) => Promise<void>;
+  saveSetup: (params: {
+    studentName?: string;
+    targetCourseId: string | null;
+    subjects: SubjectCode[];
+    targetScore: number;
+    dailyMinutes: number;
+    examDate?: string;
+  }) => Promise<void>;
+  saveOLevelGrades: (grades: OLevelGrade[]) => Promise<void>;
   recordResponse: (params: {
     item: Item;
     choice: OptionKey | null;
@@ -90,12 +105,16 @@ interface KlevaState {
   reportItem: (itemId: string, reason: string) => void;
   resetProgress: () => Promise<void>;
 
+  getTargetCourse: () => CourseRequirement | undefined;
   getAllSubtopics: () => SubtopicMeta[];
   getAllItems: () => Item[];
+  getShuffledItemsForSubject: (subject: SubjectCode, count: number, seed?: number) => Item[];
   getPassageById: (id: string | null) => Passage | undefined;
   getPrediction: () => UtmePrediction;
   getWeaknesses: () => WeaknessInsight[];
+  getPacing: () => PacingSummary;
   getTodayMission: () => DailyMission;
+  getStreakDays: () => number;
 }
 
 function computeSkillStates(
@@ -137,11 +156,14 @@ function computeSkillStates(
 export const useKlevaStore = create<KlevaState>((set, get) => ({
   initialized: false,
   hasCompletedSetup: false,
-  selectedSubjects: ["ENG", "MTH", "CHM", "PHY"],
+  studentName: "",
+  targetCourseId: "CSC",
+  selectedSubjects: ["ENG", "MTH", "PHY", "CHM"],
   targetScore: 260,
   dailyMinutes: 30,
   examDate: DEFAULT_EXAM_DATE,
-  packs: STARTER_PACKS,
+  olevelGrades: ["B2", "B3", "B3", "C4", "C4"],
+  packs: PACKS_BY_SUBJECT,
   responses: [],
   mockAttempts: [],
   reports: [],
@@ -156,8 +178,8 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
         localDb.responses.orderBy("created_at").toArray(),
       ]);
 
-      const subjects = profile?.subjects ?? ["ENG", "MTH", "CHM", "PHY"];
-      const packs = STARTER_PACKS;
+      const subjects = profile?.subjects ?? ["ENG", "MTH", "PHY", "CHM"];
+      const packs = PACKS_BY_SUBJECT;
       const skillStates = computeSkillStates(responses, subjects, packs);
 
       const diagnosedSet = new Set<SubjectCode>();
@@ -176,10 +198,13 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
       set({
         initialized: true,
         hasCompletedSetup: Boolean(profile),
+        studentName: profile?.student_name ?? "",
+        targetCourseId: profile?.target_course_id ?? "CSC",
         selectedSubjects: subjects,
         targetScore: profile?.target_score ?? 260,
         dailyMinutes: profile?.daily_minutes ?? 30,
         examDate: profile?.exam_date ?? DEFAULT_EXAM_DATE,
+        olevelGrades: profile?.olevel_grades ?? ["B2", "B3", "B3", "C4", "C4"],
         responses,
         skillStates,
         mockAttempts,
@@ -190,30 +215,59 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
     }
   },
 
-  saveSetup: async (subjects, targetScore, dailyMinutes, examDate = DEFAULT_EXAM_DATE) => {
+  saveSetup: async ({
+    studentName = "",
+    targetCourseId,
+    subjects,
+    targetScore,
+    dailyMinutes,
+    examDate = DEFAULT_EXAM_DATE,
+  }) => {
     const nowIso = new Date().toISOString();
     try {
       await localDb.profile.put({
         id: "current",
         user_id: null,
+        student_name: studentName.trim(),
+        target_course_id: targetCourseId,
         subjects,
         target_score: targetScore,
         daily_minutes: dailyMinutes,
         exam_date: examDate,
+        olevel_grades: get().olevelGrades,
         updated_at: nowIso,
       });
     } catch {
-      // IndexedDB unavailable in private browsing fallback
+      // Fallback if IndexedDB unavailable
     }
     const { responses, packs } = get();
     set({
       hasCompletedSetup: true,
+      studentName: studentName.trim(),
+      targetCourseId,
       selectedSubjects: subjects,
       targetScore,
       dailyMinutes,
       examDate,
       skillStates: computeSkillStates(responses, subjects, packs),
     });
+  },
+
+  saveOLevelGrades: async (grades) => {
+    const normalized = grades.slice(0, 5);
+    set({ olevelGrades: normalized });
+    try {
+      const existing = await localDb.profile.get("current");
+      if (existing) {
+        await localDb.profile.put({
+          ...existing,
+          olevel_grades: normalized,
+          updated_at: new Date().toISOString(),
+        });
+      }
+    } catch {
+      // Ignore
+    }
   },
 
   recordResponse: async ({ item, choice, correct, idk, timeMs, context, sessionId }) => {
@@ -296,11 +350,28 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
     });
   },
 
+  getTargetCourse: () => {
+    const id = get().targetCourseId;
+    return id ? IBASS_COURSES.find((c) => c.id === id) : undefined;
+  },
+
   getAllSubtopics: () => getSubtopicMetaList(get().selectedSubjects),
 
   getAllItems: () => {
     const { selectedSubjects, packs } = get();
     return selectedSubjects.flatMap((s) => packs[s].items);
+  },
+
+  getShuffledItemsForSubject: (subject, count, seed = Date.now()) => {
+    const seen = new Set(get().responses.map((r) => r.item_id));
+    const items = get().packs[subject].items;
+    return selectShuffledPoolItems({
+      items,
+      seenItemIds: seen,
+      count,
+      seed,
+      preferPool: "mock",
+    });
   },
 
   getPassageById: (id) => {
@@ -342,6 +413,13 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
   getWeaknesses: () => {
     const subtopics = get().getAllSubtopics();
     return getWeaknessReport(subtopics, get().skillStates, Date.now());
+  },
+
+  getPacing: () => {
+    const subtopics = new Map(
+      get().getAllSubtopics().map((s) => [s.id, s]),
+    );
+    return computePacingMetrics(get().responses, subtopics);
   },
 
   getTodayMission: () => {
@@ -392,5 +470,12 @@ export const useKlevaStore = create<KlevaState>((set, get) => ({
       lastMockMs,
       nowMs: Date.now(),
     });
+  },
+
+  getStreakDays: () => {
+    const dates = new Set(
+      get().responses.map((r) => r.created_at.slice(0, 10)),
+    );
+    return Math.max(dates.size, get().responses.length > 0 ? 1 : 0);
   },
 }));

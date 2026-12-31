@@ -1,0 +1,826 @@
+{
+  "subject": "MTH",
+  "passages": [],
+  "items": [
+    {
+      "id": "MTH-NUM-001",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.BASES_FRACTIONS",
+      "stem": "Convert $10110_2$ to base ten.",
+      "options": { "A": "20", "B": "22", "C": "24", "D": "26" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Multiply each binary digit by its power of 2 from right ($2^0$) to left ($2^4$).",
+        "steps": ["$1(16) + 0(8) + 1(4) + 1(2) + 0(1) = 16 + 4 + 2 = 22$."],
+        "why_not": { "A": "Drops $2^1$.", "C": "Uses $2^3$ instead of $2^2 + 2^1$.", "D": "Arithmetic error." },
+        "speed_trick": "Read place values above each digit (16, 8, 4, 2, 1) and add only the positions with a 1."
+      }
+    },
+    {
+      "id": "MTH-NUM-002",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.BASES_FRACTIONS",
+      "stem": "Convert $34_5$ to base ten.",
+      "options": { "A": "14", "B": "17", "C": "19", "D": "23" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Expand in powers of 5: $3 \\times 5^1 + 4 \\times 5^0$.",
+        "steps": ["$3(5) + 4(1) = 15 + 4 = 19$."],
+        "why_not": { "A": "Uses base 3.", "B": "Adds $3+4=7$ wrongly.", "D": "Uses base 6." },
+        "speed_trick": "For a 2-digit number $ab_n$, compute $a \\times n + b$ directly in 3 seconds."
+      }
+    },
+    {
+      "id": "MTH-NUM-003",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.BASES_FRACTIONS",
+      "stem": "A trader bought a bag of rice for $\\text{N}40{,}000$ and sold it for $\\text{N}46{,}000$. Calculate the percentage profit.",
+      "options": { "A": "$13\\%$", "B": "$15\\%$", "C": "$18\\%$", "D": "$20\\%$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 45,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Percentage profit is always divided by cost price, never selling price.",
+        "steps": ["Profit $= 46{,}000 - 40{,}000 = 6{,}000$.", "$\\frac{6{,}000}{40{,}000} \\times 100\\% = 15\\%$."],
+        "why_not": { "A": "Divides by selling price $46{,}000$.", "C": "Arithmetic error.", "D": "Uses wrong profit." },
+        "speed_trick": "Drop trailing zeros first: $6 / 40 = 3 / 20 = 15\\%$."
+      }
+    },
+    {
+      "id": "MTH-NUM-004",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.BASES_FRACTIONS",
+      "stem": "Three friends share $\\text{N}50{,}000$ in the ratio $2:3:5$. What is the largest share?",
+      "options": { "A": "$\\text{N}15{,}000$", "B": "$\\text{N}20{,}000$", "C": "$\\text{N}25{,}000$", "D": "$\\text{N}30{,}000$" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Divide total by the sum of ratio parts ($2+3+5=10$).",
+        "steps": ["Largest part $= \\frac{5}{10} \\times 50{,}000 = \\text{N}25{,}000$."],
+        "why_not": { "A": "Middle share.", "B": "Wrong fraction.", "D": "Exceeds half." },
+        "speed_trick": "Notice $5$ is half of $2+3+5=10$, so largest share is half of $\\text{N}50{,}000$."
+      }
+    },
+    {
+      "id": "MTH-NUM-005",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.INDICES",
+      "stem": "Simplify $8^{2/3} \\times 2^{-1}$.",
+      "options": { "A": "$1$", "B": "$2$", "C": "$4$", "D": "$8$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Convert $8$ to $2^3$ so all powers share base 2.",
+        "steps": ["$8^{2/3} = (2^3)^{2/3} = 2^2 = 4$.", "$4 \\times \\frac{1}{2} = 2$."],
+        "why_not": { "A": "Exponent error.", "C": "Forgets $2^{-1}$.", "D": "Adds +1 instead of -1." },
+        "speed_trick": "Cube root of $8$ is $2$, square it ($4$), halve it ($2$)."
+      }
+    },
+    {
+      "id": "MTH-NUM-006",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.INDICES",
+      "stem": "Solve for $x$ if $3^{2x - 1} = 27$.",
+      "options": { "A": "$1$", "B": "$1.5$", "C": "$2$", "D": "$4$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Express $27 = 3^3$, then equate exponents.",
+        "steps": ["$2x - 1 = 3 \\implies 2x = 4 \\implies x = 2$."],
+        "why_not": { "A": "Sign error.", "B": "Ignores $-1$.", "D": "Forgets to divide by 2." },
+        "speed_trick": "Plug options back in: $x=2 \\implies 3^{4-1}=3^3=27$."
+      }
+    },
+    {
+      "id": "MTH-NUM-007",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.INDICES",
+      "stem": "Rationalise the denominator of $\\frac{6}{\\sqrt{3}}$.",
+      "options": { "A": "$2\\sqrt{3}$", "B": "$3\\sqrt{2}$", "C": "$6\\sqrt{3}$", "D": "$\\sqrt{2}$" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Multiply numerator and denominator by $\\sqrt{3}$.",
+        "steps": ["$\\frac{6\\sqrt{3}}{\\sqrt{3}\\cdot\\sqrt{3}} = \\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}$."],
+        "why_not": { "B": "Swaps 2 and 3.", "C": "Forgets to divide by 3.", "D": "Wrongly cancels inside root." },
+        "speed_trick": "Divide the top number directly by the number inside the bottom root: $6/3 = 2$, attach $\\sqrt{3}$."
+      }
+    },
+    {
+      "id": "MTH-NUM-008",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.INDICES",
+      "stem": "Simplify $\\sqrt{50} - \\sqrt{18}$.",
+      "options": { "A": "$\\sqrt{32}$", "B": "$2\\sqrt{2}$", "C": "$4\\sqrt{2}$", "D": "$8\\sqrt{2}$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Factor out the largest perfect square from each surd.",
+        "steps": ["$\\sqrt{50} = 5\\sqrt{2}$ and $\\sqrt{18} = 3\\sqrt{2}$.", "$5\\sqrt{2} - 3\\sqrt{2} = 2\\sqrt{2}$."],
+        "why_not": { "A": "Cannot subtract inside roots directly.", "C": "Arithmetic error.", "D": "Adds instead of subtracting." },
+        "speed_trick": "Never subtract under a square root! Estimate: $\\approx 7.1 - 4.2 = 2.9$, and $2\\sqrt{2} \\approx 2.83$."
+      }
+    },
+    {
+      "id": "MTH-NUM-009",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.LOGARITHMS",
+      "stem": "Evaluate $\\log_{10} 25 + \\log_{10} 4$.",
+      "options": { "A": "$1$", "B": "$2$", "C": "$2.9$", "D": "$100$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Sum of logs with the same base equals log of the product.",
+        "steps": ["$\\log_{10}(25 \\times 4) = \\log_{10}(100) = 2$."],
+        "why_not": { "A": "$10^1=10$.", "C": "Adds $25+4$.", "D": "Forgets to take $\\log_{10}$." },
+        "speed_trick": "Spot $25 \\times 4 = 100$ -> count the zeros ($2$)."
+      }
+    },
+    {
+      "id": "MTH-NUM-010",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.LOGARITHMS",
+      "stem": "Solve $\\log_2(x - 1) = 3$.",
+      "options": { "A": "$5$", "B": "$7$", "C": "$8$", "D": "$9$" },
+      "answer": "D",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Convert $\\log_b A = c$ to index form $A = b^c$.",
+        "steps": ["$x - 1 = 2^3 = 8 \\implies x = 9$."],
+        "why_not": { "A": "Multiplies $2 \\times 3$.", "B": "Subtracts 1 instead of adding.", "C": "Forgets $+1$." },
+        "speed_trick": "Push base $2$ under $3$: $2^3 = 8$, then add $1$ to get $9$."
+      }
+    },
+    {
+      "id": "MTH-NUM-011",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.LOGARITHMS",
+      "stem": "Given $\\log_{10} 2 = 0.3010$, find $\\log_{10} 8$.",
+      "options": { "A": "$0.6020$", "B": "$0.8030$", "C": "$0.9030$", "D": "$1.2040$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Use $\\log(a^k) = k\\log a$ with $8 = 2^3$.",
+        "steps": ["$\\log_{10}(2^3) = 3 \\times 0.3010 = 0.9030$."],
+        "why_not": { "A": "$\\log 4$.", "B": "Digit error.", "D": "$\\log 16$." },
+        "speed_trick": "$8 = 2^3$, so triple $0.3010$ mentally to $0.9030$."
+      }
+    },
+    {
+      "id": "MTH-NUM-012",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.SETS",
+      "stem": "In a class of 40 students, 25 study Maths, 20 study Physics, and 38 study at least one of the two. How many study both?",
+      "options": { "A": "$5$", "B": "$7$", "C": "$13$", "D": "$15$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 45,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$n(M \\cup P) = n(M) + n(P) - n(M \\cap P)$.",
+        "steps": ["$38 = 25 + 20 - n(M \\cap P) \\implies n(M \\cap P) = 45 - 38 = 7$."],
+        "why_not": { "A": "Uses 40 instead of 38.", "C": "40 - 27.", "D": "40 - 25." },
+        "speed_trick": "Add the two groups ($25+20=45$) and subtract the union ($38$) to get overlap ($7$) instantly."
+      }
+    },
+    {
+      "id": "MTH-NUM-013",
+      "subject": "MTH",
+      "subtopic_id": "MTH.NUM.SETS",
+      "stem": "If $P = \\{1, 2, 3, 4\\}$ and $Q = \\{3, 4, 5, 6\\}$, find $P \\cap Q$.",
+      "options": { "A": "$\\{3, 4\\}$", "B": "$\\{1, 2\\}$", "C": "$\\{5, 6\\}$", "D": "$\\{1, 2, 3, 4, 5, 6\\}$" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Intersection ($\\cap$) contains elements common to both sets.",
+        "steps": ["Common elements are $3$ and $4$."],
+        "why_not": { "B": "$P - Q$.", "C": "$Q - P$.", "D": "Union $P \\cup Q$." },
+        "speed_trick": "Remember: $\\cup$ looks like U for Union (all); $\\cap$ is intersection (overlap)."
+      }
+    },
+    {
+      "id": "MTH-ALG-001",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.LINEAR_EQ",
+      "stem": "Solve for $x$: $3x - 7 = 2x + 5$.",
+      "options": { "A": "$2$", "B": "$6$", "C": "$12$", "D": "$-2$" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Collect like terms on opposite sides.",
+        "steps": ["$3x - 2x = 5 + 7 \\implies x = 12$."],
+        "why_not": { "A": "Subtracts 5 from 7.", "B": "Arithmetic error.", "D": "Sign error." },
+        "speed_trick": "Move $2x$ left ($x$) and $-7$ right ($+7+5=12$)."
+      }
+    },
+    {
+      "id": "MTH-ALG-002",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.LINEAR_EQ",
+      "stem": "If $y$ varies directly as $x^2$ and $y = 12$ when $x = 2$, find $y$ when $x = 3$.",
+      "options": { "A": "$18$", "B": "$24$", "C": "$27$", "D": "$36$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Set $y = kx^2$, find $k$, then evaluate at $x=3$.",
+        "steps": ["$12 = k(2^2) \\implies k = 3$.", "$y = 3(3^2) = 27$."],
+        "why_not": { "A": "Uses linear variation $y \\propto x$.", "B": "Multiplies wrongly.", "D": "Uses $k=4$." },
+        "speed_trick": "Ratio shortcut: $x$ scaled by $\\frac{3}{2}$, so $y$ scales by $(\\frac{3}{2})^2 = \\frac{9}{4}$: $12 \\times \\frac{9}{4} = 27$."
+      }
+    },
+    {
+      "id": "MTH-ALG-003",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.LINEAR_EQ",
+      "stem": "Make $t$ the subject of the formula $v = u + at$.",
+      "options": { "A": "$t = \\frac{v - u}{a}$", "B": "$t = \\frac{v + u}{a}$", "C": "$t = \\frac{u - v}{a}$", "D": "$t = a(v - u)$" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Subtract $u$ from both sides, then divide by $a$.",
+        "steps": ["$v - u = at \\implies t = \\frac{v - u}{a}$."],
+        "why_not": { "B": "Wrong sign for $u$.", "C": "Reversed subtraction.", "D": "Multiplies instead of dividing by $a$." },
+        "speed_trick": "Test with numbers ($u=0, a=2, t=3 \\implies v=6$): only A gives $\\frac{6-0}{2} = 3$."
+      }
+    },
+    {
+      "id": "MTH-ALG-004",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.QUADRATICS",
+      "stem": "Solve $x^2 - 5x + 6 = 0$.",
+      "options": { "A": "$2, 3$", "B": "$-2, -3$", "C": "$1, 6$", "D": "$-1, 6$" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Factorise: find two numbers multiplying to $+6$ and adding to $-5$.",
+        "steps": ["$(x - 2)(x - 3) = 0 \\implies x = 2$ or $3$."],
+        "why_not": { "B": "Forgets to flip signs.", "C": "Sum is 7, not 5.", "D": "Product is -6." },
+        "speed_trick": "Sum of roots $= -b/a = +5$, product $= c/a = +6$. Only $2$ and $3$ fit both."
+      }
+    },
+    {
+      "id": "MTH-ALG-005",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.QUADRATICS",
+      "stem": "Find the sum of the roots of $2x^2 - 6x + 5 = 0$.",
+      "options": { "A": "$-3$", "B": "$\\frac{5}{2}$", "C": "$3$", "D": "$6$" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "For $ax^2 + bx + c = 0$, sum of roots $= -\\frac{b}{a}$.",
+        "steps": ["$-\\frac{-6}{2} = 3$."],
+        "why_not": { "A": "Drops the negative sign.", "B": "That is the product $c/a$.", "D": "Forgets to divide by $a=2$." },
+        "speed_trick": "Never use quadratic formula when asked for sum or product; use $-b/a$ and $c/a$ directly!"
+      }
+    },
+    {
+      "id": "MTH-ALG-006",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.QUADRATICS",
+      "stem": "Find the remainder when $x^2 + 3x - 4$ is divided by $(x - 2)$.",
+      "options": { "A": "$2$", "B": "$6$", "C": "$8$", "D": "$14$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Remainder theorem: remainder on dividing $f(x)$ by $(x - a)$ is $f(a)$.",
+        "steps": ["Evaluate $f(2) = 2^2 + 3(2) - 4 = 4 + 6 - 4 = 6$."],
+        "why_not": { "A": "Plugs in $x=-2$ wrongly.", "C": "Arithmetic error.", "D": "Adds $+4$ instead of $-4$." },
+        "speed_trick": "Skip long division completely; substitute $x = +2$ directly into the polynomial."
+      }
+    },
+    {
+      "id": "MTH-ALG-007",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.INEQUALITIES",
+      "stem": "Find the range of values of $x$ for which $x^2 - 9 < 0$.",
+      "options": { "A": "$x < 3$", "B": "$-3 < x < 3$", "C": "$x < -3$ or $x > 3$", "D": "$-9 < x < 9$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$(x-3)(x+3) < 0$ holds between the two roots.",
+        "steps": ["Critical points are $-3$ and $3$.", "Test $x=0$: $0 - 9 < 0$ is true, so $-3 < x < 3$."],
+        "why_not": { "A": "Misses lower bound $-3$.", "C": "Solves $x^2 - 9 > 0$.", "D": "Forgets square root." },
+        "speed_trick": "Test $x=0$! $0^2 - 9 = -9 < 0$ (true), so eliminate every option that excludes $0$ or allows $x=-10$."
+      }
+    },
+    {
+      "id": "MTH-ALG-008",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.PROGRESSIONS",
+      "stem": "Find the 10th term of the arithmetic progression $3, 7, 11, \\dots$",
+      "options": { "A": "$35$", "B": "$37$", "C": "$39$", "D": "$43$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$T_n = a + (n - 1)d$.",
+        "steps": ["$a = 3, d = 4, n = 10$.", "$T_{10} = 3 + 9(4) = 39$."],
+        "why_not": { "A": "Uses $8d$.", "B": "Arithmetic slip.", "D": "Uses $10d$ instead of $9d$." },
+        "speed_trick": "10th term is always first term + $9$ steps: $3 + 36 = 39$."
+      }
+    },
+    {
+      "id": "MTH-ALG-009",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.PROGRESSIONS",
+      "stem": "Find the sum to infinity of the geometric progression $12, 4, \\frac{4}{3}, \\dots$",
+      "options": { "A": "$16$", "B": "$18$", "C": "$24$", "D": "$36$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$S_\\infty = \\frac{a}{1 - r}$ for $|r| < 1$.",
+        "steps": ["$a = 12, r = \\frac{4}{12} = \\frac{1}{3}$.", "$S_\\infty = \\frac{12}{1 - 1/3} = \\frac{12}{2/3} = 18$."],
+        "why_not": { "A": "Estimates wrongly.", "C": "Uses $r=1/2$.", "D": "Divides by $1/3$ instead of $2/3$." },
+        "speed_trick": "First three terms already sum to $17.33$, so the limit must be slightly above $17.33$ -> $18$!"
+      }
+    },
+    {
+      "id": "MTH-ALG-010",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.MATRICES",
+      "stem": "Find the determinant of the matrix $\\begin{pmatrix} 4 & 2 \\\\ 3 & 5 \\end{pmatrix}$.",
+      "options": { "A": "$10$", "B": "$12$", "C": "$14$", "D": "$26$" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "For $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, determinant is $ad - bc$.",
+        "steps": ["$(4 \\times 5) - (2 \\times 3) = 20 - 6 = 14$."],
+        "why_not": { "A": "Arithmetic error.", "B": "Uses $4\\times 3$.", "D": "Adds $20 + 6$ instead of subtracting." },
+        "speed_trick": "Leading diagonal product minus off-diagonal product: $20 - 6 = 14$."
+      }
+    },
+    {
+      "id": "MTH-ALG-011",
+      "subject": "MTH",
+      "subtopic_id": "MTH.ALG.MATRICES",
+      "stem": "Find $x$ if the matrix $\\begin{pmatrix} x & 4 \\\\ 3 & 6 \\end{pmatrix}$ is singular.",
+      "options": { "A": "$1$", "B": "$2$", "C": "$3$", "D": "$8$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A singular matrix has determinant equal to $0$ (no inverse).",
+        "steps": ["$6x - 4(3) = 0 \\implies 6x = 12 \\implies x = 2$."],
+        "why_not": { "A": "$6 - 12 \\neq 0$.", "C": "$18 - 12 \\neq 0$.", "D": "$48 - 12 \\neq 0$." },
+        "speed_trick": "Singular = rows are proportional: bottom row is $3, 6$ (double), so top row $x, 4$ gives $x = 2$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-001",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.ANGLES_CIRCLES",
+      "stem": "An arc subtends an angle of $110^\\circ$ at the centre of a circle. What angle does the same arc subtend at the circumference?",
+      "options": { "A": "$35^\\circ$", "B": "$55^\\circ$", "C": "$70^\\circ$", "D": "$220^\\circ$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Angle at the centre is twice the angle at the circumference on the same arc.",
+        "steps": ["$\\frac{110^\\circ}{2} = 55^\\circ$."],
+        "why_not": { "A": "$90 - 55$.", "C": "$180 - 110$.", "D": "Doubles instead of halving." },
+        "speed_trick": "Centre is bigger (2x), circumference is smaller (half)."
+      }
+    },
+    {
+      "id": "MTH-GEOM-002",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.ANGLES_CIRCLES",
+      "stem": "Calculate each interior angle of a regular hexagon.",
+      "options": { "A": "$60^\\circ$", "B": "$108^\\circ$", "C": "$120^\\circ$", "D": "$135^\\circ$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Exterior angle of a regular $n$-gon is $\\frac{360^\\circ}{n}$; interior $= 180^\\circ - \\text{exterior}$.",
+        "steps": ["$n = 6 \\implies \\text{exterior} = 360/6 = 60^\\circ$.", "Interior $= 180^\\circ - 60^\\circ = 120^\\circ$."],
+        "why_not": { "A": "Exterior angle.", "B": "Pentagon ($n=5$).", "D": "Octagon ($n=8$)." },
+        "speed_trick": "Always find exterior angle $360/n$ first and subtract from $180$; it is twice as fast as $(n-2)180/n$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-003",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.MENSURATION",
+      "stem": "Find the volume of a cylinder of base radius $7\\text{ cm}$ and height $10\\text{ cm}$ (take $\\pi = \\frac{22}{7}$).",
+      "options": { "A": "$440\\text{ cm}^3$", "B": "$770\\text{ cm}^3$", "C": "$1{,}540\\text{ cm}^3$", "D": "$2{,}200\\text{ cm}^3$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Volume of cylinder $= \\pi r^2 h$.",
+        "steps": ["$V = \\frac{22}{7} \\times 7 \\times 7 \\times 10 = 154 \\times 10 = 1{,}540\\text{ cm}^3$."],
+        "why_not": { "A": "Curved surface area $2\\pi rh$.", "B": "Halves the volume.", "D": "Uses $r=10$." },
+        "speed_trick": "Memorize $\\pi r^2 = 154$ whenever $r = 7$! Multiply by $h = 10$ to get $1{,}540$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-004",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.MENSURATION",
+      "stem": "A sector of a circle of radius $6\\text{ cm}$ subtends $60^\\circ$ at the centre. Find its area in terms of $\\pi$.",
+      "options": { "A": "$6\\pi\\text{ cm}^2$", "B": "$12\\pi\\text{ cm}^2$", "C": "$18\\pi\\text{ cm}^2$", "D": "$36\\pi\\text{ cm}^2$" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Area of sector $= \\frac{\\theta}{360^\\circ} \\pi r^2$.",
+        "steps": ["$\\frac{60}{360} \\times \\pi \\times 6^2 = \\frac{1}{6} \\times 36\\pi = 6\\pi\\text{ cm}^2$."],
+        "why_not": { "B": "Uses $120^\\circ$.", "C": "Semicircle.", "D": "Full circle area." },
+        "speed_trick": "$60^\\circ$ is $\\frac{1}{6}$ of a circle, so divide $6^2\\pi = 36\\pi$ by $6$ -> $6\\pi$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-005",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.COORDINATE",
+      "stem": "Find the gradient of the straight line passing through $(2, 3)$ and $(6, 11)$.",
+      "options": { "A": "$1$", "B": "$2$", "C": "$4$", "D": "$8$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Gradient $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+        "steps": ["$m = \\frac{11 - 3}{6 - 2} = \\frac{8}{4} = 2$."],
+        "why_not": { "A": "Wrong subtraction.", "C": "$x_2 - x_1$ only.", "D": "$y_2 - y_1$ only." },
+        "speed_trick": "Rise ($8$) over run ($4$) gives $2$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-006",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.COORDINATE",
+      "stem": "Find the distance between the points $(1, 2)$ and $(4, 6)$.",
+      "options": { "A": "$3$", "B": "$4$", "C": "$5$", "D": "$7$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Distance $= \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.",
+        "steps": ["$\\Delta x = 3, \\Delta y = 4$.", "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."],
+        "why_not": { "A": "$\\Delta x$ only.", "B": "$\\Delta y$ only.", "D": "Adds $3 + 4$." },
+        "speed_trick": "Spot the 3-4-5 Pythagorean triple as soon as $\\Delta x = 3$ and $\\Delta y = 4$!"
+      }
+    },
+    {
+      "id": "MTH-GEOM-007",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.TRIGONOMETRY",
+      "stem": "If $\\sin \\theta = \\frac{3}{5}$ and $\\theta$ is acute, find $\\tan \\theta$.",
+      "options": { "A": "$\\frac{4}{5}$", "B": "$\\frac{3}{4}$", "C": "$\\frac{4}{3}$", "D": "$\\frac{5}{3}$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Use a 3-4-5 right triangle: opposite = 3, hypotenuse = 5, so adjacent = 4.",
+        "steps": ["$\\tan \\theta = \\frac{\\text{opp}}{\\text{adj}} = \\frac{3}{4}$."],
+        "why_not": { "A": "This is $\\cos\\theta$.", "C": "$\\cot\\theta$.", "D": "$\\csc\\theta$." },
+        "speed_trick": "Spot 3-4-5 immediately -> $\\tan\\theta = \\text{opp}/\\text{adj} = 3/4$."
+      }
+    },
+    {
+      "id": "MTH-GEOM-008",
+      "subject": "MTH",
+      "subtopic_id": "MTH.GEOM.TRIGONOMETRY",
+      "stem": "The bearing of town $B$ from town $A$ is $070^\\circ$. What is the bearing of town $A$ from town $B$?",
+      "options": { "A": "$110^\\circ$", "B": "$160^\\circ$", "C": "$250^\\circ$", "D": "$290^\\circ$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Back bearing: add $180^\\circ$ if the forward bearing is less than $180^\\circ$; subtract $180^\\circ$ if greater.",
+        "steps": ["$070^\\circ < 180^\\circ \\implies 070^\\circ + 180^\\circ = 250^\\circ$."],
+        "why_not": { "A": "$180 - 70$.", "B": "$90 + 70$.", "D": "$360 - 70$." },
+        "speed_trick": "Reverse bearing rule: $+180^\\circ$ when below $180^\\circ$; $-180^\\circ$ when above."
+      }
+    },
+    {
+      "id": "MTH-CALC-001",
+      "subject": "MTH",
+      "subtopic_id": "MTH.CALC.DIFFERENTIATION",
+      "stem": "Differentiate $y = 3x^2 - 4x + 5$ with respect to $x$.",
+      "options": { "A": "$6x + 4$", "B": "$6x - 4$", "C": "$3x - 4$", "D": "$6x - 4 + 5$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Power rule: $\\frac{d}{dx}(ax^n) = nax^{n-1}$, and the derivative of a constant is $0$.",
+        "steps": ["$\\frac{dy}{dx} = 6x - 4$."],
+        "why_not": { "A": "Sign flip.", "C": "Forgets to multiply by 2.", "D": "Keeps constant 5." },
+        "speed_trick": "Constant $+5$ vanishes immediately, leaving $6x - 4$."
+      }
+    },
+    {
+      "id": "MTH-CALC-002",
+      "subject": "MTH",
+      "subtopic_id": "MTH.CALC.DIFFERENTIATION",
+      "stem": "Find the value of $x$ at the turning point of $y = 12x - x^2$.",
+      "options": { "A": "$3$", "B": "$6$", "C": "$12$", "D": "$36$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "At any turning point, $\\frac{dy}{dx} = 0$.",
+        "steps": ["$12 - 2x = 0 \\implies x = 6$."],
+        "why_not": { "A": "Divides by 4.", "C": "x-intercept.", "D": "Maximum y-value." },
+        "speed_trick": "For a parabola $ax^2 + bx + c$, vertex is at $x = -b/(2a) = -12/(-2) = 6$."
+      }
+    },
+    {
+      "id": "MTH-CALC-003",
+      "subject": "MTH",
+      "subtopic_id": "MTH.CALC.INTEGRATION",
+      "stem": "Find $\\int (6x^2 + 2x)\\,dx$.",
+      "options": { "A": "$2x^3 + x^2 + C$", "B": "$3x^3 + x^2 + C$", "C": "$12x + 2 + C$", "D": "$6x^3 + 2x^2 + C$" },
+      "answer": "A",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Add 1 to each exponent and divide by the new exponent.",
+        "steps": ["$\\frac{6x^3}{3} + \\frac{2x^2}{2} + C = 2x^3 + x^2 + C$."],
+        "why_not": { "B": "Wrong coefficient.", "C": "Differentiated instead of integrating.", "D": "Forgot to divide by new powers." },
+        "speed_trick": "Differentiate option A mentally ($6x^2 + 2x$) to verify in 2 seconds."
+      }
+    },
+    {
+      "id": "MTH-CALC-004",
+      "subject": "MTH",
+      "subtopic_id": "MTH.CALC.INTEGRATION",
+      "stem": "Evaluate $\\int_0^2 3x^2\\,dx$.",
+      "options": { "A": "$4$", "B": "$6$", "C": "$8$", "D": "$12$" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Integrate $3x^2$ to $x^3$, then evaluate upper minus lower limit.",
+        "steps": ["$[x^3]_0^2 = 2^3 - 0^3 = 8$."],
+        "why_not": { "A": "$2^2$.", "B": "Uses $3(2)$.", "D": "Differentiates at $x=2$." },
+        "speed_trick": "$3x^2$ integrates cleanly to $x^3$, so $2^3 = 8$."
+      }
+    },
+    {
+      "id": "MTH-STAT-001",
+      "subject": "MTH",
+      "subtopic_id": "MTH.STAT.MEASURES",
+      "stem": "Calculate the mean of $4, 7, 9, 10, 15$.",
+      "options": { "A": "$8$", "B": "$9$", "C": "$10$", "D": "$11$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Mean = sum of values divided by count.",
+        "steps": ["$(4 + 7 + 9 + 10 + 15) / 5 = 45 / 5 = 9$."],
+        "why_not": { "A": "Underestimate.", "C": "Overestimate.", "D": "Overestimate." },
+        "speed_trick": "Pair from outside in: $4+15=19$, $7+10=17$, $+9 = 45$; $45/5=9$."
+      }
+    },
+    {
+      "id": "MTH-STAT-002",
+      "subject": "MTH",
+      "subtopic_id": "MTH.STAT.MEASURES",
+      "stem": "Find the median of the scores $12, 5, 8, 19, 10$.",
+      "options": { "A": "$8$", "B": "$9$", "C": "$10$", "D": "$12$" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Sort values in ascending order first, then pick the middle number.",
+        "steps": ["Sorted: $5, 8, 10, 12, 19$. Middle value = $10$."],
+        "why_not": { "A": "Middle before sorting!", "B": "Arithmetic slip.", "D": "4th value." },
+        "speed_trick": "Never pick the middle without sorting! 8 is the classic unsorted trap."
+      }
+    },
+    {
+      "id": "MTH-STAT-003",
+      "subject": "MTH",
+      "subtopic_id": "MTH.STAT.MEASURES",
+      "stem": "What is the standard deviation of the dataset $5, 5, 5, 5$?",
+      "options": { "A": "$0$", "B": "$1$", "C": "$5$", "D": "$20$" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Standard deviation measures spread; identical numbers have zero spread.",
+        "steps": ["Mean = $5$; every deviation $(x - \\bar{x}) = 0$, so SD $= 0$."],
+        "why_not": { "B": "No variation exists.", "C": "That is the mean.", "D": "That is the sum." },
+        "speed_trick": "Zero calculation needed: all numbers equal -> dispersion is $0$."
+      }
+    },
+    {
+      "id": "MTH-STAT-004",
+      "subject": "MTH",
+      "subtopic_id": "MTH.STAT.PROBABILITY",
+      "stem": "A fair six-sided die is rolled once. What is the probability of obtaining a prime number?",
+      "options": { "A": "$\\frac{1}{6}$", "B": "$\\frac{1}{3}$", "C": "$\\frac{1}{2}$", "D": "$\\frac{2}{3}$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$1$ is NOT prime. Primes on a die are $2, 3, 5$.",
+        "steps": ["$3$ prime outcomes out of $6 = \\frac{3}{6} = \\frac{1}{2}$."],
+        "why_not": { "A": "Counts 1 prime.", "B": "Forgets 2 is prime.", "D": "Wrongly counts 1 as prime." },
+        "speed_trick": "Remember: $2$ IS prime, $1$ is NOT prime -> $2, 3, 5$ gives half ($1/2$)."
+      }
+    },
+    {
+      "id": "MTH-STAT-005",
+      "subject": "MTH",
+      "subtopic_id": "MTH.STAT.PROBABILITY",
+      "stem": "In how many ways can all the letters of the word \"JAMB\" be arranged?",
+      "options": { "A": "$12$", "B": "$16$", "C": "$24$", "D": "$256$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$n$ distinct letters can be arranged in $n!$ ways.",
+        "steps": ["$4! = 4 \\times 3 \\times 2 \\times 1 = 24$."],
+        "why_not": { "A": "$4!/2$.", "B": "$4^2$.", "D": "$4^4$ (with repetition)." },
+        "speed_trick": "All 4 letters are distinct, so compute $4! = 24$ directly."
+      }
+    }
+  ]
+}

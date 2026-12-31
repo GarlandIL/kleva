@@ -1,0 +1,131 @@
+{
+  "subject": "COM",
+  "passages": [],
+  "items": [
+    {
+      "id": "COM-001",
+      "subject": "COM",
+      "subtopic_id": "COM.TRADE.HOME_FOREIGN",
+      "stem": "Which foreign trade document serves simultaneously as a receipt for goods shipped, a contract of carriage, and a document of title?",
+      "options": { "A": "Consular invoice", "B": "Bill of lading", "C": "Certificate of origin", "D": "Pro-forma invoice" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A bill of lading is issued by the shipping company and proves ownership (document of title) of sea cargo.",
+        "steps": ["Match sea cargo receipt + contract + title -> Bill of lading."],
+        "why_not": { "A": "Certifies price/duty for customs.", "C": "Proves country of manufacture.", "D": "Price quotation before shipment." },
+        "speed_trick": "Sea cargo title = Bill of Lading; Air cargo = Airway Bill (not a document of title)."
+      }
+    },
+    {
+      "id": "COM-002",
+      "subject": "COM",
+      "subtopic_id": "COM.TRADE.AIDS",
+      "stem": "Under the insurance principle of _____, an insurer that compensates an insured party takes over the right to sue the third party who caused the loss.",
+      "options": { "A": "Contribution", "B": "Subrogation", "C": "Proximate cause", "D": "Utmost good faith" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Subrogation prevents the insured from collecting twice (from both insurer and negligent third party).",
+        "steps": ["Stepping into the insured's shoes to recover from a third party = Subrogation."],
+        "why_not": { "A": "Sharing loss across multiple insurers.", "C": "Direct cause of loss.", "D": "Full disclosure of material facts." },
+        "speed_trick": "Subrogation = Substitute (insurer steps into your shoes)."
+      }
+    },
+    {
+      "id": "COM-003",
+      "subject": "COM",
+      "subtopic_id": "COM.ORG.UNITS_FINANCE",
+      "stem": "Which business organisation has a minimum of 2 and no maximum limit on shareholders, and can raise capital from the general public?",
+      "options": { "A": "Private limited company", "B": "Public limited company (PLC)", "C": "Ordinary partnership", "D": "Sole proprietorship" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A Public Limited Company (PLC) can invite the public to subscribe for shares and has no upper shareholder cap.",
+        "steps": ["Private Ltd = 2 to 50 members; PLC = 2+ with no maximum."],
+        "why_not": { "A": "Capped at 50 and cannot invite public.", "C": "Usually 2 to 20 partners.", "D": "1 owner." },
+        "speed_trick": "'Public' in PLC = sells shares to the public + unlimited members."
+      }
+    },
+    {
+      "id": "COM-004",
+      "subject": "COM",
+      "subtopic_id": "COM.ORG.MGMT_MKTG",
+      "stem": "Which elements make up the traditional 4 Ps of the marketing mix?",
+      "options": {
+        "A": "Product, Price, Place, Promotion",
+        "B": "Planning, Profit, People, Packaging",
+        "C": "Production, Purchasing, Pricing, Publicity",
+        "D": "Product, Patent, Profit, Place"
+      },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "McCarthy's 4 Ps are Product, Price, Place, and Promotion.",
+        "steps": ["Verify all four appear in option A."],
+        "why_not": { "B": "Includes Profit/Planning.", "C": "Includes Purchasing.", "D": "Includes Patent." },
+        "speed_trick": "Never pick 'Profit' as one of the 4 Ps."
+      }
+    },
+    {
+      "id": "COM-005",
+      "subject": "COM",
+      "subtopic_id": "COM.TRADE.HOME_FOREIGN",
+      "stem": "Which document is sent by a seller to correct an OVERCHARGE on an invoice already issued?",
+      "options": { "A": "Debit note", "B": "Credit note", "C": "Statement of account", "D": "Quotation" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A credit note reduces the buyer's debt (used for overcharges or returned goods); a debit note corrects undercharges.",
+        "steps": ["Overcharge means buyer was billed too much -> seller sends Credit Note to reduce balance."],
+        "why_not": { "A": "Increases buyer's debt (undercharge).", "C": "Monthly summary.", "D": "Pre-order price offer." },
+        "speed_trick": "Overcharge / Returns = Credit note (cuts debt); Undercharge = Debit note (adds debt)."
+      }
+    },
+    {
+      "id": "COM-006",
+      "subject": "COM",
+      "subtopic_id": "COM.TRADE.AIDS",
+      "stem": "A crossed cheque payable only into a bank account (never encashed over the counter) protects against:",
+      "options": { "A": "Bankruptcy", "B": "Theft or fraudulent cash encashment", "C": "Inflation", "D": "Exchange rate fluctuations" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Two parallel lines across a cheque force clearing through a bank account, creating an audit trail.",
+        "steps": ["Prevents unauthorized cash withdrawal over the counter."],
+        "why_not": { "A": "Unrelated.", "C": "Monetary issue.", "D": "FX issue." },
+        "speed_trick": "Crossed cheque = 'Account payee' security against cash theft."
+      }
+    }
+  ]
+}

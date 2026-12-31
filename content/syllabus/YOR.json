@@ -1,0 +1,26 @@
+{
+  "subject": "YOR",
+  "name": "Yoruba",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "YOR.LANG",
+      "subject": "YOR",
+      "name": "Ede, Litireso ati Asa",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "YOR.LANG.GRAMMAR_LIT",
+          "topic_id": "YOR.LANG",
+          "name": "Yoruba Orthography, Tone, Literature & Asa",
+          "objectives": [
+            "Apply Yoruba tone marks and grammar rules and analyze prescribed Yoruba prose, poetry, and culture"
+          ],
+          "jamb_weight": 1.0,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

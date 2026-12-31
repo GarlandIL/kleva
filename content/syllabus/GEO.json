@@ -1,0 +1,44 @@
+{
+  "subject": "GEO",
+  "name": "Geography",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "GEO.PHYS",
+      "subject": "GEO",
+      "name": "Practical & Physical Geography",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "GEO.PHYS.MAPS_LANDFORMS",
+          "topic_id": "GEO.PHYS",
+          "name": "Map Reading, Rocks, Landforms & Weather/Climate",
+          "objectives": [
+            "Calculate map scales and gradients, classify rocks/landforms, and interpret Koppen climate zones"
+          ],
+          "jamb_weight": 0.45,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "GEO.HUMAN",
+      "subject": "GEO",
+      "name": "Human & Regional Geography",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "GEO.HUMAN.POP_NIGERIA",
+          "topic_id": "GEO.HUMAN",
+          "name": "Population, Settlement & Regional Geography of Nigeria/Africa",
+          "objectives": [
+            "Analyze migration, urban hierarchy, Nigerian relief/vegetation belts, and mineral/industrial distribution"
+          ],
+          "jamb_weight": 0.55,
+          "prereqs": ["GEO.PHYS.MAPS_LANDFORMS"]
+        }
+      ]
+    }
+  ]
+}

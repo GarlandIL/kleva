@@ -1,0 +1,44 @@
+{
+  "subject": "HEC",
+  "name": "Home Economics",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "HEC.FOOD",
+      "subject": "HEC",
+      "name": "Food, Nutrition & Home Management",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "HEC.FOOD.NUTRITION_MGMT",
+          "topic_id": "HEC.FOOD",
+          "name": "Nutrients, Meal Planning, Preservation & Consumer Management",
+          "objectives": [
+            "Match macro/micronutrients to deficiency diseases, food preservation, and household budgeting"
+          ],
+          "jamb_weight": 0.5,
+          "prereqs": []
+        }
+      ]
+    },
+    {
+      "id": "HEC.TEXTILE",
+      "subject": "HEC",
+      "name": "Clothing, Textiles & Child Care",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "HEC.TEXTILE.GARMENT_CHILD",
+          "topic_id": "HEC.TEXTILE",
+          "name": "Fibers, Garment Construction & Child Development",
+          "objectives": [
+            "Identify natural/synthetic fibers, basic stitches, prenatal care, and immunization schedules"
+          ],
+          "jamb_weight": 0.5,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

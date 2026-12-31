@@ -1,0 +1,46 @@
+{
+  "subject": "ARB",
+  "passages": [],
+  "items": [
+    {
+      "id": "ARB-001",
+      "subject": "ARB",
+      "subtopic_id": "ARB.LANG.GRAMMAR_LIT",
+      "stem": "In Arabic grammar (Nahw), what grammatical case (I'rab) is assigned to the Fa'il (subject of a verbal sentence)?",
+      "options": { "A": "Mansub (Accusative)", "B": "Marfu' (Nominative)", "C": "Majrur (Genitive)", "D": "Majzum (Jussive)" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The Fa'il (doer of the verb) is always Marfu' (nominative, marked typically with Dammah).",
+        "steps": ["Fa'il = Marfu'; Maf'ul bihi = Mansub; Mudaf ilayhi = Majrur."],
+        "why_not": { "A": "Object.", "C": "After preposition/Idafah.", "D": "Present verbs after jussive particles." },
+        "speed_trick": "Fa'il (doer) = Marfu' (u-ending)."
+      }
+    },
+    {
+      "id": "ARB-002",
+      "subject": "ARB",
+      "subtopic_id": "ARB.LANG.GRAMMAR_LIT",
+      "stem": "Which West African scholar authored 'Infaq al-Maysur' documenting the history of the Sokoto Caliphate?",
+      "options": { "A": "Muhammad Bello", "B": "Ahmad Baba al-Tinbukti", "C": "Imam Malik", "D": "Al-Jahiz" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Sultan Muhammad Bello (son of Shaykh Uthman dan Fodio) wrote Infaq al-Maysur.",
+        "steps": ["Associate Infaq al-Maysur with Sokoto Caliphate -> Muhammad Bello."],
+        "why_not": { "B": "Timbuktu jurist.", "C": "Founder of Maliki school.", "D": "Abbasid prose writer." },
+        "speed_trick": "Infaq al-Maysur = Muhammad Bello (Sokoto)."
+      }
+    }
+  ]
+}

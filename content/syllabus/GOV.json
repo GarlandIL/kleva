@@ -1,0 +1,102 @@
+{
+  "subject": "GOV",
+  "name": "Government",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "GOV.CONCEPTS",
+      "subject": "GOV",
+      "name": "Basic Concepts, Systems & Constitutions",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "GOV.CONCEPTS.POWER_STATE",
+          "topic_id": "GOV.CONCEPTS",
+          "name": "Power, Authority, Sovereignty & Political Ideologies",
+          "objectives": [
+            "Distinguish power, legitimacy, sovereignty, democracy, capitalism, socialism, and fascism"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": []
+        },
+        {
+          "id": "GOV.CONCEPTS.SYSTEMS_CONST",
+          "topic_id": "GOV.CONCEPTS",
+          "name": "Forms of Government & Constitutions",
+          "objectives": [
+            "Compare presidential vs. parliamentary systems, unitary vs. federal states, and rigid vs. flexible constitutions"
+          ],
+          "jamb_weight": 0.16,
+          "prereqs": ["GOV.CONCEPTS.POWER_STATE"]
+        },
+        {
+          "id": "GOV.CONCEPTS.ORGANS_RIGHTS",
+          "topic_id": "GOV.CONCEPTS",
+          "name": "Organs of Government, Rule of Law & Elections",
+          "objectives": [
+            "Explain separation of powers, checks and balances, electoral systems, pressure groups, and civil service"
+          ],
+          "jamb_weight": 0.18,
+          "prereqs": ["GOV.CONCEPTS.SYSTEMS_CONST"]
+        }
+      ]
+    },
+    {
+      "id": "GOV.NIG",
+      "subject": "GOV",
+      "name": "Nigerian Government & Constitutional History",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "GOV.NIG.PRE_COLONIAL",
+          "topic_id": "GOV.NIG",
+          "name": "Pre-Colonial Systems & British Colonial Rule",
+          "objectives": [
+            "Compare Hausa/Fulani, Yoruba, and Igbo pre-colonial administration and British indirect rule"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": []
+        },
+        {
+          "id": "GOV.NIG.CONSTITUTIONS",
+          "topic_id": "GOV.NIG",
+          "name": "Colonial Constitutions (1922-1960) & Nationalism",
+          "objectives": [
+            "Trace Clifford (1922), Richards (1946), Macpherson (1951), Lyttelton (1954), and Independence (1960) milestones"
+          ],
+          "jamb_weight": 0.16,
+          "prereqs": ["GOV.NIG.PRE_COLONIAL"]
+        },
+        {
+          "id": "GOV.NIG.POST_INDEP",
+          "topic_id": "GOV.NIG",
+          "name": "Post-Independence Republics & Military Rule",
+          "objectives": [
+            "Analyze First to Fourth Republic crises, military interventions, state creation, and the 1999 Constitution"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["GOV.NIG.CONSTITUTIONS"]
+        }
+      ]
+    },
+    {
+      "id": "GOV.INTL",
+      "subject": "GOV",
+      "name": "Foreign Policy & International Organisations",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "GOV.INTL.ORGS",
+          "topic_id": "GOV.INTL",
+          "name": "Nigerian Foreign Policy, ECOWAS, AU, UN & OPEC",
+          "objectives": [
+            "Evaluate Africa as centerpiece of Nigeria's foreign policy and roles of ECOWAS, AU, UN, and Commonwealth"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["GOV.NIG.POST_INDEP"]
+        }
+      ]
+    }
+  ]
+}

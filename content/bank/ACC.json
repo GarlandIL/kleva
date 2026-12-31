@@ -1,0 +1,141 @@
+{
+  "subject": "ACC",
+  "passages": [],
+  "items": [
+    {
+      "id": "ACC-001",
+      "subject": "ACC",
+      "subtopic_id": "ACC.CORE.CONCEPTS_PRIME",
+      "stem": "Which accounting concept requires anticipating all possible losses (such as doubtful debts) while not recognising profits until realised?",
+      "options": { "A": "Going concern", "B": "Prudence (Conservatism)", "C": "Consistency", "D": "Entity concept" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Prudence prevents overstating assets or profit and requires providing for known liabilities/losses.",
+        "steps": ["Match 'anticipate losses, never anticipate unrealised profits' -> Prudence."],
+        "why_not": { "A": "Assumes business continues indefinitely.", "C": "Same methods year to year.", "D": "Separates owner from business." },
+        "speed_trick": "Cautious treatment of losses/provisions = Prudence."
+      }
+    },
+    {
+      "id": "ACC-002",
+      "subject": "ACC",
+      "subtopic_id": "ACC.CORE.LEDGER_RECON",
+      "stem": "When preparing a Bank Reconciliation Statement starting from the adjusted cash book balance, unpresented cheques are:",
+      "options": { "A": "Deducted", "B": "Added", "C": "Ignored", "D": "Transferred to sales ledger" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Unpresented cheques were already subtracted in the cash book, but the bank has not yet paid them, so the bank balance is higher.",
+        "steps": ["Cash book balance + Unpresented cheques - Uncredited lodgements = Bank statement balance."],
+        "why_not": { "A": "Uncredited lodgements are deducted.", "C": "They explain timing differences.", "D": "Unrelated." },
+        "speed_trick": "Starting from positive Cash Book: ADD unpresented cheques, SUBTRACT uncredited lodgements."
+      }
+    },
+    {
+      "id": "ACC-003",
+      "subject": "ACC",
+      "subtopic_id": "ACC.FINAL.DEPRECIATION_SOLE",
+      "stem": "A machine bought for N100,000 has a residual value of N10,000 and an estimated useful life of 5 years. Find annual straight-line depreciation.",
+      "options": { "A": "N18,000", "B": "N20,000", "C": "N22,000", "D": "N90,000" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Straight-line depreciation $= \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Useful Life}}$.",
+        "steps": ["$(100,000 - 10,000) / 5 = 90,000 / 5 = \\text{N}18,000$."],
+        "why_not": { "B": "Forgets to subtract N10,000 residual value.", "C": "Adds residual value.", "D": "Total depreciable cost, not annual." },
+        "speed_trick": "Always subtract scrap/residual value BEFORE dividing by years."
+      }
+    },
+    {
+      "id": "ACC-004",
+      "subject": "ACC",
+      "subtopic_id": "ACC.FINAL.PARTNER_NONPROFIT",
+      "stem": "In a partnership with no Partnership Agreement, how are profits and losses shared under the Partnership Act?",
+      "options": {
+        "A": "In the ratio of capital contributed",
+        "B": "Equally among all partners",
+        "C": "60% to the senior partner, 40% to others",
+        "D": "According to hours worked"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Without a deed, Section 24 of the Partnership Act mandates equal profit/loss sharing and 5% interest on partner loans.",
+        "steps": ["Recall default rules when no deed exists: share profits equally, no salaries, no interest on capital."],
+        "why_not": { "A": "Common trap! Capital ratio applies only if agreed.", "C": "Arbitrary.", "D": "False." },
+        "speed_trick": "No Partnership Deed = Equal profits, 0% interest on capital, 5% interest on partner's loan."
+      }
+    },
+    {
+      "id": "ACC-005",
+      "subject": "ACC",
+      "subtopic_id": "ACC.CORE.LEDGER_RECON",
+      "stem": "Which error causes a Trial Balance NOT to agree?",
+      "options": {
+        "A": "Error of omission",
+        "B": "Error of commission",
+        "C": "Single-entry error (posting debit without matching credit)",
+        "D": "Error of principle"
+      },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Errors affecting only one side of double entry throw off the Trial Balance and require a Suspense Account.",
+        "steps": ["Omission, commission, principle, and complete reversal still balance debits = credits."],
+        "why_not": { "A": "Both sides omitted.", "B": "Wrong personal account, same side.", "D": "Wrong class of account, same side." },
+        "speed_trick": "If BOTH debit and credit have the same amount, the Trial Balance still balances."
+      }
+    },
+    {
+      "id": "ACC-006",
+      "subject": "ACC",
+      "subtopic_id": "ACC.FINAL.PARTNER_NONPROFIT",
+      "stem": "In a manufacturing account, Prime Cost is the sum of:",
+      "options": {
+        "A": "Direct materials, direct labour, and direct expenses",
+        "B": "Factory rent, depreciation, and supervisor salaries",
+        "C": "Opening stock plus purchases minus closing stock",
+        "D": "Selling and distribution expenses"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Prime Cost = total of all DIRECT production costs; Factory Overheads = INDIRECT factory costs.",
+        "steps": ["Direct Materials + Direct Labour + Direct Expenses = Prime Cost."],
+        "why_not": { "B": "Factory overheads.", "C": "Cost of goods sold / materials consumed.", "D": "P&L operating expenses." },
+        "speed_trick": "Prime = DIRECT costs only; Factory Overheads = INDIRECT costs."
+      }
+    }
+  ]
+}

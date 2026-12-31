@@ -1,0 +1,86 @@
+{
+  "subject": "GEO",
+  "passages": [],
+  "items": [
+    {
+      "id": "GEO-001",
+      "subject": "GEO",
+      "subtopic_id": "GEO.PHYS.MAPS_LANDFORMS",
+      "stem": "On a map with a scale of 1:50,000, what actual ground distance does a 4 cm line represent?",
+      "options": { "A": "0.5 km", "B": "2.0 km", "C": "4.0 km", "D": "20.0 km" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "1:50,000 means 1 cm = 50,000 cm = 0.5 km (so 2 cm = 1 km).",
+        "steps": ["4 cm x 0.5 km/cm = 2.0 km."],
+        "why_not": { "A": "1 cm.", "C": "Uses 1:100,000.", "D": "Decimal slip." },
+        "speed_trick": "For 1:50,000 maps, just halve the map centimetres to get kilometres ($4/2 = 2\\text{ km}$)!"
+      }
+    },
+    {
+      "id": "GEO-002",
+      "subject": "GEO",
+      "subtopic_id": "GEO.PHYS.MAPS_LANDFORMS",
+      "stem": "Which rock type is formed when existing igneous or sedimentary rocks are altered by intense heat and pressure?",
+      "options": { "A": "Granite", "B": "Limestone", "C": "Metamorphic rock (e.g. marble)", "D": "Sandstone" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Metamorphic rocks form via heat and pressure transforming pre-existing rocks (e.g. limestone -> marble).",
+        "steps": ["Heat + pressure transformation = Metamorphic."],
+        "why_not": { "A": "Igneous.", "B": "Sedimentary.", "D": "Sedimentary." },
+        "speed_trick": "'Meta-' = change form under heat and pressure."
+      }
+    },
+    {
+      "id": "GEO-003",
+      "subject": "GEO",
+      "subtopic_id": "GEO.HUMAN.POP_NIGERIA",
+      "stem": "The Jos Plateau in Nigeria is historically famous for mining which mineral?",
+      "options": { "A": "Coal", "B": "Tin and Columbite", "C": "Crude oil", "D": "Limestone" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Jos Plateau = Tin & Columbite; Enugu = Coal; Niger Delta = Petroleum.",
+        "steps": ["Match Jos Plateau -> Tin and Columbite."],
+        "why_not": { "A": "Enugu.", "C": "Niger Delta.", "D": "Ewekoro / Gboko / Sokoto." },
+        "speed_trick": "Jos = Tin/Columbite; Enugu = Coal; Itakpe = Iron ore."
+      }
+    },
+    {
+      "id": "GEO-004",
+      "subject": "GEO",
+      "subtopic_id": "GEO.HUMAN.POP_NIGERIA",
+      "stem": "Which dry, dusty north-easterly trade wind blows across northern Nigeria from the Sahara between November and March?",
+      "options": { "A": "South-west monsoon", "B": "Harmattan", "C": "Sea breeze", "D": "Chinook" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The Tropical Continental (cT) air mass brings dry Harmattan from the NE; Tropical Maritime (mT) brings rain from the SW.",
+        "steps": ["NE Sahara dry wind = Harmattan."],
+        "why_not": { "A": "Brings rainy season.", "C": "Local coastal wind.", "D": "North American wind." },
+        "speed_trick": "NE = Dry Harmattan; SW = Wet Monsoon."
+      }
+    }
+  ]
+}

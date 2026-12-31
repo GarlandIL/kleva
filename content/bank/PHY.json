@@ -1,0 +1,266 @@
+{
+  "subject": "PHY",
+  "passages": [],
+  "items": [
+    {
+      "id": "PHY-001",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MECH.UNITS_VECTORS",
+      "stem": "Which of the following is a vector quantity?",
+      "options": { "A": "Speed", "B": "Work", "C": "Displacement", "D": "Temperature" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Vectors possess both magnitude and direction; scalars have magnitude only.",
+        "steps": ["Displacement specifies distance in a definite direction."],
+        "why_not": { "A": "Scalar.", "B": "Dot product of force and displacement (scalar).", "D": "Scalar." },
+        "speed_trick": "Pair scalars vs vectors: Distance/Speed (scalar) vs Displacement/Velocity (vector)."
+      }
+    },
+    {
+      "id": "PHY-002",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MECH.UNITS_VECTORS",
+      "stem": "Two perpendicular forces of $6\\text{ N}$ and $8\\text{ N}$ act at a point. Find their resultant.",
+      "options": { "A": "$2\\text{ N}$", "B": "$10\\text{ N}$", "C": "$14\\text{ N}$", "D": "$48\\text{ N}$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "For perpendicular vectors, $R = \\sqrt{F_1^2 + F_2^2}$.",
+        "steps": ["$R = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ N}$."],
+        "why_not": { "A": "Subtracts forces.", "C": "Adds linearly.", "D": "Multiplies forces." },
+        "speed_trick": "Spot the 6-8-10 right triangle (2x the 3-4-5 triple) instantly."
+      }
+    },
+    {
+      "id": "PHY-003",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MECH.MOTION",
+      "stem": "A car starts from rest and accelerates uniformly at $2\\text{ m s}^{-2}$ for $5\\text{ s}$. Calculate the distance covered.",
+      "options": { "A": "$10\\text{ m}$", "B": "$20\\text{ m}$", "C": "$25\\text{ m}$", "D": "$50\\text{ m}$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Apply $s = ut + \\frac{1}{2}at^2$ with $u = 0$.",
+        "steps": ["$s = \\frac{1}{2}(2)(5^2) = 25\\text{ m}$."],
+        "why_not": { "A": "Final speed $v = at$.", "B": "Forgets to square $t$.", "D": "Forgets the $\\frac{1}{2}$ factor." },
+        "speed_trick": "From rest, average speed is half of $v = at = 10$, so $5\\text{ m/s} \\times 5\\text{ s} = 25\\text{ m}$."
+      }
+    },
+    {
+      "id": "PHY-004",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MECH.FORCES_ENERGY",
+      "stem": "Calculate the work done in lifting a $10\\text{ kg}$ load vertically through $3\\text{ m}$ ($g = 10\\text{ m s}^{-2}$).",
+      "options": { "A": "$30\\text{ J}$", "B": "$100\\text{ J}$", "C": "$300\\text{ J}$", "D": "$3{,}000\\text{ J}$" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Work against gravity $= mgh$.",
+        "steps": ["$W = 10 \\times 10 \\times 3 = 300\\text{ J}$."],
+        "why_not": { "A": "Forgets $g = 10$.", "B": "Weight only.", "D": "Extra zero." },
+        "speed_trick": "Convert kg to Newtons ($\\times 10$) first: $100\\text{ N} \\times 3\\text{ m} = 300\\text{ J}$."
+      }
+    },
+    {
+      "id": "PHY-005",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MECH.MATTER_FLUIDS",
+      "stem": "A spring of force constant $200\\text{ N m}^{-1}$ extends by $0.05\\text{ m}$. Calculate the elastic potential energy stored.",
+      "options": { "A": "$0.25\\text{ J}$", "B": "$0.50\\text{ J}$", "C": "$5.0\\text{ J}$", "D": "$10.0\\text{ J}$" },
+      "answer": "A",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Elastic potential energy $E = \\frac{1}{2}ke^2$.",
+        "steps": ["$E = \\frac{1}{2}(200)(0.05)^2 = 100 \\times 0.0025 = 0.25\\text{ J}$."],
+        "why_not": { "B": "Drops the $\\frac{1}{2}$.", "C": "Forgets to square $0.05$.", "D": "Computes force $ke$ instead." },
+        "speed_trick": "Square $0.05 = \\frac{1}{20} \\implies \\frac{1}{400}$, then $\\frac{1}{2}(200)/400 = \\frac{1}{4} = 0.25\\text{ J}$."
+      }
+    },
+    {
+      "id": "PHY-006",
+      "subject": "PHY",
+      "subtopic_id": "PHY.THERM.HEAT_EXPANSION",
+      "stem": "How much heat raises the temperature of $2\\text{ kg}$ of water by $10\\text{ K}$? ($c = 4{,}200\\text{ J kg}^{-1}\\text{K}^{-1}$)",
+      "options": { "A": "$8.4\\text{ kJ}$", "B": "$42\\text{ kJ}$", "C": "$84\\text{ kJ}$", "D": "$840\\text{ kJ}$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Use $Q = mc\\Delta\\theta$.",
+        "steps": ["$Q = 2 \\times 4{,}200 \\times 10 = 84{,}000\\text{ J} = 84\\text{ kJ}$."],
+        "why_not": { "A": "Decimal shift.", "B": "Forgets $m=2$.", "D": "Extra zero." },
+        "speed_trick": "Notice $4{,}200\\text{ J} = 4.2\\text{ kJ}$, so $2 \\times 4.2 \\times 10 = 84\\text{ kJ}$ directly."
+      }
+    },
+    {
+      "id": "PHY-007",
+      "subject": "PHY",
+      "subtopic_id": "PHY.THERM.GAS_LAWS",
+      "stem": "At constant pressure, a fixed mass of gas occupies $300\\text{ cm}^3$ at $27^\\circ\\text{C}$. Find its volume at $127^\\circ\\text{C}$.",
+      "options": { "A": "$225\\text{ cm}^3$", "B": "$400\\text{ cm}^3$", "C": "$600\\text{ cm}^3$", "D": "$1{,}411\\text{ cm}^3$" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 45,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Always convert Celsius to Kelvin ($T = ^\\circ\\text{C} + 273$) before applying Charles' law $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$.",
+        "steps": ["$T_1 = 300\\text{ K}, T_2 = 400\\text{ K}$.", "$V_2 = 300 \\times \\frac{400}{300} = 400\\text{ cm}^3$."],
+        "why_not": { "A": "Inverts temperature ratio.", "C": "Arithmetic slip.", "D": "Uses Celsius instead of Kelvin." },
+        "speed_trick": "JAMB loves $27^\\circ\\text{C}$ ($300\\text{ K}$) and $127^\\circ\\text{C}$ ($400\\text{ K}$) because numbers cancel cleanly!"
+      }
+    },
+    {
+      "id": "PHY-008",
+      "subject": "PHY",
+      "subtopic_id": "PHY.WAVES.PROPERTIES",
+      "stem": "A wave of frequency $50\\text{ Hz}$ has a wavelength of $0.4\\text{ m}$. Calculate its speed.",
+      "options": { "A": "$12.5\\text{ m s}^{-1}$", "B": "$20\\text{ m s}^{-1}$", "C": "$50.4\\text{ m s}^{-1}$", "D": "$125\\text{ m s}^{-1}$" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Wave equation: $v = f\\lambda$.",
+        "steps": ["$v = 50 \\times 0.4 = 20\\text{ m s}^{-1}$."],
+        "why_not": { "A": "Division error.", "C": "Adds $50+0.4$.", "D": "Divides $50/0.4$." },
+        "speed_trick": "$50 \\times 0.4 = 5 \\times 4 = 20$."
+      }
+    },
+    {
+      "id": "PHY-009",
+      "subject": "PHY",
+      "subtopic_id": "PHY.WAVES.OPTICS",
+      "stem": "An object is placed $20\\text{ cm}$ in front of a converging lens of focal length $15\\text{ cm}$. Calculate the image distance.",
+      "options": { "A": "$8.6\\text{ cm}$", "B": "$30\\text{ cm}$", "C": "$60\\text{ cm}$", "D": "$300\\text{ cm}$" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 45,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Lens formula: $\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}$.",
+        "steps": ["$\\frac{1}{v} = \\frac{1}{15} - \\frac{1}{20} = \\frac{4 - 3}{60} = \\frac{1}{60} \\implies v = 60\\text{ cm}$."],
+        "why_not": { "A": "Adds $\\frac{1}{15} + \\frac{1}{20}$.", "B": "Arithmetic error.", "D": "Multiplies $15 \\times 20$." },
+        "speed_trick": "Shortcut for $v$: $v = \\frac{uf}{u - f} = \\frac{20 \\times 15}{20 - 15} = \\frac{300}{5} = 60\\text{ cm}$!"
+      }
+    },
+    {
+      "id": "PHY-010",
+      "subject": "PHY",
+      "subtopic_id": "PHY.ELEC.ELECTROSTATICS",
+      "stem": "Two capacitors of $3\\,\\mu\\text{F}$ and $6\\,\\mu\\text{F}$ are connected in series. Find their effective capacitance.",
+      "options": { "A": "$2\\,\\mu\\text{F}$", "B": "$4.5\\,\\mu\\text{F}$", "C": "$9\\,\\mu\\text{F}$", "D": "$18\\,\\mu\\text{F}$" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Capacitors in series combine like resistors in parallel: $\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$.",
+        "steps": ["$C = \\frac{3 \\times 6}{3 + 6} = \\frac{18}{9} = 2\\,\\mu\\text{F}$."],
+        "why_not": { "B": "Average.", "C": "Adds as if parallel.", "D": "Forgets to divide by 9." },
+        "speed_trick": "Product over sum ($\\frac{3 \\times 6}{3+6} = 2$): series capacitance is always less than the smallest capacitor!"
+      }
+    },
+    {
+      "id": "PHY-011",
+      "subject": "PHY",
+      "subtopic_id": "PHY.ELEC.CIRCUITS",
+      "stem": "Two $6\\,\\Omega$ resistors are connected in parallel. What is their combined resistance?",
+      "options": { "A": "$1.5\\,\\Omega$", "B": "$3\\,\\Omega$", "C": "$6\\,\\Omega$", "D": "$12\\,\\Omega$" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "For $n$ equal resistors in parallel, $R_{eq} = \\frac{R}{n}$.",
+        "steps": ["$R_{eq} = \\frac{6}{2} = 3\\,\\Omega$."],
+        "why_not": { "A": "Halved twice.", "C": "Unchanged.", "D": "Series total." },
+        "speed_trick": "Equal parallel resistors -> divide one resistor's value by how many branches ($6/2 = 3$)."
+      }
+    },
+    {
+      "id": "PHY-012",
+      "subject": "PHY",
+      "subtopic_id": "PHY.ELEC.MAGNETISM_AC",
+      "stem": "An ideal transformer has $200$ primary turns and $1{,}000$ secondary turns. If primary voltage is $120\\text{ V}$, find secondary voltage.",
+      "options": { "A": "$24\\text{ V}$", "B": "$240\\text{ V}$", "C": "$600\\text{ V}$", "D": "$1{,}200\\text{ V}$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Transformer ratio: $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$.",
+        "steps": ["$V_s = 120 \\times \\frac{1{,}000}{200} = 120 \\times 5 = 600\\text{ V}$."],
+        "why_not": { "A": "Divides by 5 (step-down).", "B": "Doubles only.", "D": "Multiplies by 10." },
+        "speed_trick": "$1{,}000$ is $5\\times$ $200$ (step-up), so multiply $120\\text{ V}$ by $5$ to get $600\\text{ V}$."
+      }
+    },
+    {
+      "id": "PHY-013",
+      "subject": "PHY",
+      "subtopic_id": "PHY.MOD.ATOMIC_NUCLEAR",
+      "stem": "A radioactive sample has a half-life of $4\\text{ days}$. What fraction remains undecayed after $12\\text{ days}$?",
+      "options": { "A": "$\\frac{1}{3}$", "B": "$\\frac{1}{4}$", "C": "$\\frac{1}{8}$", "D": "$\\frac{1}{16}$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Remaining fraction $= (\\frac{1}{2})^n$ where $n = \\frac{\\text{total time}}{T_{1/2}}$.",
+        "steps": ["$n = \\frac{12}{4} = 3$ half-lives.", "$(\\frac{1}{2})^3 = \\frac{1}{8}$."],
+        "why_not": { "A": "Divides $4/12$.", "B": "$2$ half-lives.", "D": "$4$ half-lives." },
+        "speed_trick": "Halve on your fingers: 4d ($1/2$), 8d ($1/4$), 12d ($1/8$)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "source": "JAMB IBASS Brochure & 2025/2026 Cut-Off Benchmarks",
+  "courses": [
+    {
+      "id": "MBBS",
+      "name": "Medicine & Surgery (MBBS)",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "PHY", "CHM", "BIO"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"],
+      "cutoff_min": 200,
+      "cutoff_competitive": 255,
+      "cutoff_premier": 280,
+      "notes": "Most competitive course in Nigeria. Premier federal schools (UI, UNILAG, UNN, OAU) typically require 270+ plus strong Post-UTME."
+    },
+    {
+      "id": "NURSING",
+      "name": "Nursing Science",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "PHY", "CHM", "BIO"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"],
+      "cutoff_min": 190,
+      "cutoff_competitive": 230,
+      "cutoff_premier": 255,
+      "notes": "Strict quota limits at teaching hospitals; all five science O'Level credits must usually be in one or two sittings."
+    },
+    {
+      "id": "PHARMACY",
+      "name": "Pharmacy (B.Pharm / Pharm.D)",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "PHY", "CHM", "BIO"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"],
+      "cutoff_min": 190,
+      "cutoff_competitive": 235,
+      "cutoff_premier": 260,
+      "notes": "Requires Physics, Chemistry, and Biology in UTME alongside strong O'Level Chemistry and Biology."
+    },
+    {
+      "id": "MLS",
+      "name": "Medical Laboratory Science",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "PHY", "CHM", "BIO"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"],
+      "cutoff_min": 180,
+      "cutoff_competitive": 220,
+      "cutoff_premier": 245,
+      "notes": "Uses the standard medical sciences UTME combination."
+    },
+    {
+      "id": "ENGR_GEN",
+      "name": "Engineering (Civil, Mechanical, Electrical, Chemical)",
+      "faculty": "Engineering & Technology",
+      "compulsory_subjects": ["ENG", "MTH", "PHY", "CHM"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Further Maths or Biology/Technical Drawing"],
+      "cutoff_min": 180,
+      "cutoff_competitive": 215,
+      "cutoff_premier": 245,
+      "notes": "Computer and Electrical Engineering often have higher cut-offs than Civil or Agricultural Engineering."
+    },
+    {
+      "id": "CSC",
+      "name": "Computer Science / Software Engineering",
+      "faculty": "Engineering & Technology",
+      "compulsory_subjects": ["ENG", "MTH", "PHY"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective (check school preference)",
+          "options": ["CHM", "BIO", "ECO", "CSC", "GEO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology or Economics"],
+      "cutoff_min": 180,
+      "cutoff_competitive": 220,
+      "cutoff_premier": 250,
+      "notes": "Most premier federal universities prefer Chemistry as the 3rd elective; check IBASS for Economics or Biology acceptance."
+    },
+    {
+      "id": "ARCH",
+      "name": "Architecture",
+      "faculty": "Agriculture & Environmental",
+      "compulsory_subjects": ["ENG", "MTH", "PHY"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective",
+          "options": ["CHM", "GEO", "ART", "BIO", "ECO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Fine Art, Geography, or Technical Drawing"],
+      "cutoff_min": 180,
+      "cutoff_competitive": 210,
+      "cutoff_premier": 235,
+      "notes": "Chemistry or Geography is most widely accepted across Nigerian universities."
+    },
+    {
+      "id": "MCB",
+      "name": "Microbiology",
+      "faculty": "Sciences",
+      "compulsory_subjects": ["ENG", "BIO", "CHM"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective",
+          "options": ["PHY", "MTH"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Biology", "Chemistry", "Physics"],
+      "cutoff_min": 170,
+      "cutoff_competitive": 200,
+      "cutoff_premier": 225,
+      "notes": "Physics is accepted everywhere; some schools accept Mathematics instead."
+    },
+    {
+      "id": "BCH",
+      "name": "Biochemistry",
+      "faculty": "Sciences",
+      "compulsory_subjects": ["ENG", "BIO", "CHM"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective",
+          "options": ["PHY", "MTH"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Biology", "Chemistry", "Physics"],
+      "cutoff_min": 170,
+      "cutoff_competitive": 200,
+      "cutoff_premier": 225,
+      "notes": "Physics is recommended for widest university eligibility."
+    },
+    {
+      "id": "IND_CHM",
+      "name": "Industrial Chemistry",
+      "faculty": "Sciences",
+      "compulsory_subjects": ["ENG", "CHM", "MTH"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective",
+          "options": ["PHY", "BIO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Chemistry", "Physics", "Biology"],
+      "cutoff_min": 165,
+      "cutoff_competitive": 190,
+      "cutoff_premier": 215,
+      "notes": "Physics is preferred by most universities of technology."
+    },
+    {
+      "id": "AGRIC",
+      "name": "Agriculture (B.Agric)",
+      "faculty": "Agriculture & Environmental",
+      "compulsory_subjects": ["ENG", "CHM"],
+      "elective_slots": [
+        {
+          "label": "Life Science",
+          "options": ["BIO", "AGR"]
+        },
+        {
+          "label": "Quantitative Science",
+          "options": ["PHY", "MTH"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Chemistry", "Biology or Agric Science", "Physics or Geography"],
+      "cutoff_min": 150,
+      "cutoff_competitive": 175,
+      "cutoff_premier": 200,
+      "notes": "Some institutions mandate Biology rather than Agricultural Science alone."
+    },
+    {
+      "id": "ACC",
+      "name": "Accounting",
+      "faculty": "Social & Management Sciences",
+      "compulsory_subjects": ["ENG", "MTH", "ECO"],
+      "elective_slots": [
+        {
+          "label": "3rd Management / Social Science",
+          "options": ["ACC", "COM", "GOV", "GEO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Economics", "Principles of Accounts or Commerce", "1 other Social Science"],
+      "cutoff_min": 175,
+      "cutoff_competitive": 215,
+      "cutoff_premier": 240,
+      "notes": "Mathematics and Economics are essential for top federal and private universities."
+    },
+    {
+      "id": "ECO",
+      "name": "Economics",
+      "faculty": "Social & Management Sciences",
+      "compulsory_subjects": ["ENG", "MTH", "ECO"],
+      "elective_slots": [
+        {
+          "label": "3rd Social Science",
+          "options": ["GOV", "GEO", "COM", "ACC", "HIS"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Economics", "Government or Geography", "1 other relevant credit"],
+      "cutoff_min": 175,
+      "cutoff_competitive": 215,
+      "cutoff_premier": 240,
+      "notes": "Credit in O'Level Mathematics is non-negotiable for Economics."
+    },
+    {
+      "id": "BUS_ADMIN",
+      "name": "Business Administration",
+      "faculty": "Social & Management Sciences",
+      "compulsory_subjects": ["ENG", "MTH", "ECO"],
+      "elective_slots": [
+        {
+          "label": "3rd Commercial / Social Science",
+          "options": ["COM", "GOV", "ACC", "GEO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Economics", "Commerce or Government", "1 other credit"],
+      "cutoff_min": 165,
+      "cutoff_competitive": 200,
+      "cutoff_premier": 225,
+      "notes": "Commerce or Government pairs cleanly with Maths and Economics."
+    },
+    {
+      "id": "LAW",
+      "name": "Law (LL.B)",
+      "faculty": "Arts & Law",
+      "compulsory_subjects": ["ENG", "LIT"],
+      "elective_slots": [
+        {
+          "label": "2nd Arts / Social Science",
+          "options": ["GOV", "HIS"]
+        },
+        {
+          "label": "3rd Arts / Social Science",
+          "options": ["CRS", "IRS", "ECO", "HIS"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Literature in English", "Government or History", "CRS/IRS or Economics", "Mathematics (pass/credit varies by school)"],
+      "cutoff_min": 200,
+      "cutoff_competitive": 240,
+      "cutoff_premier": 265,
+      "notes": "Literature-in-English is mandatory for Law at virtually all Nigerian universities."
+    },
+    {
+      "id": "MASS_COMM",
+      "name": "Mass Communication",
+      "faculty": "Arts & Law",
+      "compulsory_subjects": ["ENG", "LIT"],
+      "elective_slots": [
+        {
+          "label": "2nd Arts / Social Science",
+          "options": ["GOV", "ECO", "HIS"]
+        },
+        {
+          "label": "3rd Arts / Social Science",
+          "options": ["CRS", "IRS", "COM", "ECO", "GOV"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Literature in English", "Mathematics (check credit requirement)", "Government or Economics", "1 other Arts/Social Science"],
+      "cutoff_min": 175,
+      "cutoff_competitive": 215,
+      "cutoff_premier": 240,
+      "notes": "Some universities place Mass Comm under Social Sciences; Literature + Government gives broadest acceptance."
+    },
+    {
+      "id": "POL_SCI",
+      "name": "Political Science & International Relations",
+      "faculty": "Social & Management Sciences",
+      "compulsory_subjects": ["ENG"],
+      "elective_slots": [
+        {
+          "label": "Core Politics Subject",
+          "options": ["GOV", "HIS"]
+        },
+        {
+          "label": "2nd Social Science / Arts",
+          "options": ["ECO", "GEO", "LIT"]
+        },
+        {
+          "label": "3rd Social Science / Arts",
+          "options": ["CRS", "IRS", "HIS", "ECO", "GEO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Government or History", "Economics", "Mathematics (pass/credit)", "1 other Arts/Social Science"],
+      "cutoff_min": 165,
+      "cutoff_competitive": 200,
+      "cutoff_premier": 225,
+      "notes": "Government + Economics + CRS/Literature works for nearly all federal and state universities."
+    },
+    {
+      "id": "PSYCH",
+      "name": "Psychology",
+      "faculty": "Social & Management Sciences",
+      "compulsory_subjects": ["ENG"],
+      "elective_slots": [
+        {
+          "label": "1st Elective (UI/UNILAG often prefer Biology)",
+          "options": ["BIO", "GOV", "ECO"]
+        },
+        {
+          "label": "2nd Elective",
+          "options": ["ECO", "GOV", "LIT"]
+        },
+        {
+          "label": "3rd Elective",
+          "options": ["CRS", "IRS", "GEO", "HIS"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Biology (required by UI/UNILAG)", "2 Social Science or Arts subjects"],
+      "cutoff_min": 165,
+      "cutoff_competitive": 200,
+      "cutoff_premier": 225,
+      "notes": "Important IBASS nuance: UI and UNILAG often require Biology in UTME for Psychology."
+    },
+    {
+      "id": "ENGLISH_LIT",
+      "name": "English & Literary Studies",
+      "faculty": "Arts & Law",
+      "compulsory_subjects": ["ENG", "LIT"],
+      "elective_slots": [
+        {
+          "label": "2nd Arts Subject",
+          "options": ["GOV", "HIS", "CRS", "IRS"]
+        },
+        {
+          "label": "3rd Arts / Language Subject",
+          "options": ["CRS", "IRS", "FRE", "YOR", "IGB", "HAU", "GOV"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Literature in English", "3 other Arts or Social Science subjects"],
+      "cutoff_min": 160,
+      "cutoff_competitive": 190,
+      "cutoff_premier": 215,
+      "notes": "Literature-in-English is compulsory at both O'Level and UTME."
+    },
+    {
+      "id": "EDU_SCIENCE",
+      "name": "Science Education (Maths / Physics / Biology / Chemistry)",
+      "faculty": "Education",
+      "compulsory_subjects": ["ENG"],
+      "elective_slots": [
+        {
+          "label": "Teaching Subject",
+          "options": ["MTH", "BIO", "CHM", "PHY", "CSC"]
+        },
+        {
+          "label": "2nd Science Subject",
+          "options": ["CHM", "PHY", "BIO", "MTH"]
+        },
+        {
+          "label": "3rd Science / Related Subject",
+          "options": ["PHY", "BIO", "AGR", "GEO", "MTH"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Teaching Subject", "2 other Science credits"],
+      "cutoff_min": 150,
+      "cutoff_competitive": 175,
+      "cutoff_premier": 195,
+      "notes": "Pick the exact subject you intend to teach plus two supporting sciences."
+    }
+  ]
+}

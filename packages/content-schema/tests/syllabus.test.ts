@@ -2,17 +2,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { SubjectSyllabusSchema } from "../src/index.js";
+import {
+  ALL_SUBJECT_CODES,
+  CourseCatalogSchema,
+  SubjectSyllabusSchema,
+} from "../src/index.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const syllabusDir = resolve(__dirname, "../../../content/syllabus");
+const coursesFile = resolve(__dirname, "../../../content/courses/ibass.json");
 
-describe("syllabus JSON files", () => {
+describe("syllabus & IBASS course catalog JSON files", () => {
   const files = readdirSync(syllabusDir).filter((f) => f.endsWith(".json"));
 
-  it("contains ENG and MTH syllabus files", () => {
-    expect(files).toContain("ENG.json");
-    expect(files).toContain("MTH.json");
+  it("contains valid syllabus files for all 25 official JAMB UTME subjects", () => {
+    for (const code of ALL_SUBJECT_CODES) {
+      expect(files, `Missing syllabus file for ${code}`).toContain(`${code}.json`);
+    }
   });
 
   for (const file of files) {
@@ -38,4 +44,10 @@ describe("syllabus JSON files", () => {
       }
     });
   }
+
+  it("validates content/courses/ibass.json against CourseCatalogSchema", () => {
+    const raw = JSON.parse(readFileSync(coursesFile, "utf8"));
+    const parsed = CourseCatalogSchema.safeParse(raw);
+    expect(parsed.success, parsed.success ? "" : parsed.error.message).toBe(true);
+  });
 });

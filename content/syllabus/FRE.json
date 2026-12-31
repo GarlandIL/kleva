@@ -1,0 +1,26 @@
+{
+  "subject": "FRE",
+  "name": "French",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "FRE.LANG",
+      "subject": "FRE",
+      "name": "Comprehension, Grammar & Culture",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "FRE.LANG.GRAMMAR_COMP",
+          "topic_id": "FRE.LANG",
+          "name": "French Comprehension, Tenses, Pronouns & Francophone Culture",
+          "objectives": [
+            "Conjugate regular/irregular verbs across tenses, select correct pronouns, and interpret short passages"
+          ],
+          "jamb_weight": 1.0,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

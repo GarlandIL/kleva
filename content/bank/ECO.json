@@ -1,0 +1,186 @@
+{
+  "subject": "ECO",
+  "passages": [],
+  "items": [
+    {
+      "id": "ECO-001",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MICRO.SCARCITY",
+      "stem": "A student has N5,000 and must choose between buying a Maths textbook or a pair of shoes, both costing N5,000. If she buys the textbook, the pair of shoes represents:",
+      "options": { "A": "Total utility", "B": "Opportunity cost", "C": "Fixed cost", "D": "Effective demand" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Opportunity cost is the next best alternative forgone when a choice is made.",
+        "steps": ["Choosing the textbook meant giving up the shoes."],
+        "why_not": { "A": "Satisfaction derived.", "C": "Production cost.", "D": "Willingness backed by ability to pay." },
+        "speed_trick": "Whenever a question names the item sacrificed, the answer is opportunity cost."
+      }
+    },
+    {
+      "id": "ECO-002",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MICRO.DEMAND_SUPPLY",
+      "stem": "When the price of garri rises by 20% and quantity demanded falls by 10%, the price elasticity of demand is:",
+      "options": { "A": "0.5 (inelastic)", "B": "2.0 (elastic)", "C": "1.0 (unitary)", "D": "10.0 (perfectly elastic)" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "$E_d = \\frac{\\%\\Delta Q_d}{\\%\\Delta P}$.",
+        "steps": ["$E_d = 10\\% / 20\\% = 0.5 < 1$ (inelastic)."],
+        "why_not": { "B": "Inverts the fraction.", "C": "Requires equal % change.", "D": "Arithmetic error." },
+        "speed_trick": "Numerator is ALWAYS quantity (% change in Q over % change in P); 10/20 = 0.5."
+      }
+    },
+    {
+      "id": "ECO-003",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MICRO.PROD_COST",
+      "stem": "If total cost is N1,200 when output is 10 units and N1,350 when output is 11 units, what is the marginal cost of the 11th unit?",
+      "options": { "A": "N120", "B": "N122.70", "C": "N150", "D": "N1,350" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Marginal cost is the extra cost of producing one additional unit ($\\Delta TC / \\Delta Q$).",
+        "steps": ["$MC = 1,350 - 1,200 = \\text{N}150$."],
+        "why_not": { "A": "Average cost at 10 units.", "B": "Average cost at 11 units.", "D": "Total cost." },
+        "speed_trick": "For a 1-unit jump, just subtract the two total costs directly."
+      }
+    },
+    {
+      "id": "ECO-004",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MICRO.MARKETS",
+      "stem": "Which feature distinguishes a perfectly competitive firm from a monopoly?",
+      "options": {
+        "A": "A perfectly competitive firm is a price taker facing a horizontal demand curve",
+        "B": "A perfectly competitive firm faces high barriers to entry",
+        "C": "A monopoly has zero control over price or output",
+        "D": "A monopoly sells identical products alongside thousands of rivals"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "In perfect competition, many small firms sell homogeneous goods and accept market price (price takers).",
+        "steps": ["Horizontal demand ($P = AR = MR$) characterizes a price taker."],
+        "why_not": { "B": "Free entry and exit.", "C": "Monopoly is a price maker.", "D": "Describes perfect competition, not monopoly." },
+        "speed_trick": "Perfect competition = price taker (flat demand); Monopoly = price maker (downward sloping)."
+      }
+    },
+    {
+      "id": "ECO-005",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MACRO.NAT_INCOME",
+      "stem": "Which of the following equals Gross National Product (GNP)?",
+      "options": {
+        "A": "GDP minus depreciation",
+        "B": "GDP plus net factor income from abroad",
+        "C": "NNP minus indirect taxes",
+        "D": "Personal income minus direct taxes"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Domestic (D) becomes National (N) by adding net factor income from abroad.",
+        "steps": ["GNP = GDP + Net Property/Factor Income from Abroad."],
+        "why_not": { "A": "Gives NDP.", "C": "Factor-cost adjustment.", "D": "Gives disposable income." },
+        "speed_trick": "D -> N adds abroad income; Gross -> Net subtracts depreciation."
+      }
+    },
+    {
+      "id": "ECO-006",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MACRO.MONEY_BANKING",
+      "stem": "To curb demand-pull inflation, the Central Bank of Nigeria (CBN) is most likely to:",
+      "options": {
+        "A": "Lower the Monetary Policy Rate (MPR) and buy treasury bills",
+        "B": "Raise the Cash Reserve Ratio (CRR) and sell treasury bills",
+        "C": "Print more currency notes for commercial banks",
+        "D": "Abolish reserve requirements"
+      },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "To fight inflation, CBN uses contractionary monetary policy to mop up excess liquidity.",
+        "steps": ["Raising CRR locks more cash away; selling securities pulls cash out of circulation."],
+        "why_not": { "A": "Expansionary (increases money supply).", "C": "Worsens inflation.", "D": "Expands credit." },
+        "speed_trick": "Fighting inflation = mop up money (Raise rates, Sell bonds)."
+      }
+    },
+    {
+      "id": "ECO-007",
+      "subject": "ECO",
+      "subtopic_id": "ECO.MACRO.PUBLIC_FINANCE",
+      "stem": "Value Added Tax (VAT) in Nigeria is classified as an example of:",
+      "options": { "A": "A direct progressive tax", "B": "An indirect regressive tax", "C": "A capital gains tax", "D": "A poll tax" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "VAT is levied on consumption (indirect) and takes a larger percentage of a low earner's income (regressive).",
+        "steps": ["Tax incidence can be shifted to the consumer -> indirect; flat rate on spending -> regressive."],
+        "why_not": { "A": "PAYE income tax is direct progressive.", "C": "On asset disposal.", "D": "Flat lump-sum per head." },
+        "speed_trick": "Taxes on goods (VAT, excise) are indirect and regressive; PAYE income tax is direct and progressive."
+      }
+    },
+    {
+      "id": "ECO-008",
+      "subject": "ECO",
+      "subtopic_id": "ECO.INTL.TRADE_DEV",
+      "stem": "According to David Ricardo's law of comparative advantage, two countries gain from trade when each specialises in goods where it has:",
+      "options": {
+        "A": "The highest monetary wage",
+        "B": "The lowest opportunity cost",
+        "C": "Zero import tariffs only",
+        "D": "Equal exchange rates"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Comparative advantage means producing a good at a lower opportunity cost than trading partners.",
+        "steps": ["Specialising by lowest opportunity cost increases total joint output."],
+        "why_not": { "A": "Unrelated.", "C": "Trade policy, not Ricardo's principle.", "D": "Not required." },
+        "speed_trick": "Absolute advantage = fewer resources; Comparative advantage = lower opportunity cost."
+      }
+    }
+  ]
+}

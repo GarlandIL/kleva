@@ -1,0 +1,86 @@
+{
+  "subject": "HIS",
+  "passages": [],
+  "items": [
+    {
+      "id": "HIS-001",
+      "subject": "HIS",
+      "subtopic_id": "HIS.NIG.PRE_COLONIAL_19C",
+      "stem": "In the pre-colonial Old Oyo Empire, which council of seven kingmakers held constitutional power to check the Alaafin and even command his suicide (open a calabash)?",
+      "options": { "A": "Ekpo society", "B": "Oyomesi", "C": "Ogboni", "D": "Eso" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The Oyomesi (led by the Bashorun) acted as the constitutional check on the Alaafin, balanced in turn by the Ogboni.",
+        "steps": ["Match kingmakers of Old Oyo -> Oyomesi."],
+        "why_not": { "A": "Ibibio/Efik secret society.", "C": "Checked the Oyomesi.", "D": "Imperial cavalry." },
+        "speed_trick": "Oyo checks: Alaafin <- Oyomesi <- Ogboni."
+      }
+    },
+    {
+      "id": "HIS-002",
+      "subject": "HIS",
+      "subtopic_id": "HIS.NIG.COLONIAL_INDEP",
+      "stem": "Who was the first Governor-General of amalgamated Nigeria in 1914?",
+      "options": { "A": "Hugh Clifford", "B": "Frederick Lugard", "C": "Arthur Richards", "D": "John Macpherson" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Sir Frederick Lugard amalgamated the Northern and Southern Protectorates in 1914 and championed Indirect Rule.",
+        "steps": ["1914 Amalgamation = Lord Lugard."],
+        "why_not": { "A": "1922 Constitution.", "C": "1946 Constitution.", "D": "1951 Constitution." },
+        "speed_trick": "1914 Amalgamation + Indirect Rule = Lugard."
+      }
+    },
+    {
+      "id": "HIS-003",
+      "subject": "HIS",
+      "subtopic_id": "HIS.AFR_WORLD.PARTITION_UN",
+      "stem": "Which 1884-1885 conference formalised the European scramble and partition of Africa?",
+      "options": { "A": "Treaty of Versailles", "B": "Berlin Conference", "C": "Yalta Conference", "D": "Bandung Conference" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Otto von Bismarck convened the Berlin Conference (1884-1885) establishing 'effective occupation' rules for partitioning Africa.",
+        "steps": ["Match 1884-1885 partition of Africa -> Berlin Conference."],
+        "why_not": { "A": "Ended WWI (1919).", "C": "WWII (1945).", "D": "Non-Aligned Movement (1955)." },
+        "speed_trick": "Berlin 1884-85 = Partition of Africa."
+      }
+    },
+    {
+      "id": "HIS-004",
+      "subject": "HIS",
+      "subtopic_id": "HIS.AFR_WORLD.PARTITION_UN",
+      "stem": "In what year was the United Nations (UN) founded after World War II to replace the League of Nations?",
+      "options": { "A": "1919", "B": "1939", "C": "1945", "D": "1960" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The UN Charter took effect in October 1945 right after World War II.",
+        "steps": ["1919 = League of Nations; 1945 = United Nations."],
+        "why_not": { "A": "League of Nations.", "B": "Start of WWII.", "D": "Year Nigeria joined UN." },
+        "speed_trick": "UN founded at end of WWII = 1945."
+      }
+    }
+  ]
+}

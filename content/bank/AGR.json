@@ -1,0 +1,86 @@
+{
+  "subject": "AGR",
+  "passages": [],
+  "items": [
+    {
+      "id": "AGR-001",
+      "subject": "AGR",
+      "subtopic_id": "AGR.CROP.SOIL_AGRONOMY",
+      "stem": "Which soil type has the highest water-holding capacity and poorest drainage?",
+      "options": { "A": "Sandy soil", "B": "Clay soil", "C": "Loamy soil", "D": "Gravel" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Fine clay particles pack tightly, trapping water and preventing rapid drainage.",
+        "steps": ["Clay = smallest particles -> highest water retention."],
+        "why_not": { "A": "Drains fastest.", "C": "Balanced mixture ideal for crops.", "D": "Coarsest drainage." },
+        "speed_trick": "Smaller pore size = holds more water (Clay)."
+      }
+    },
+    {
+      "id": "AGR-002",
+      "subject": "AGR",
+      "subtopic_id": "AGR.CROP.SOIL_AGRONOMY",
+      "stem": "Yellowing of older leaves (chlorosis) and stunted shoot growth indicate a soil deficiency in:",
+      "options": { "A": "Nitrogen", "B": "Calcium", "C": "Boron", "D": "Zinc" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Nitrogen is essential for chlorophyll and leafy growth; deficiency causes chlorosis.",
+        "steps": ["Match yellow leaves + stunted leafy growth -> Nitrogen."],
+        "why_not": { "B": "Affects growing tips.", "C": "Trace element.", "D": "Trace element." },
+        "speed_trick": "N = Leaf greenness (chlorosis); P = Root/purpling; K = Flowering/fruit."
+      }
+    },
+    {
+      "id": "AGR-003",
+      "subject": "AGR",
+      "subtopic_id": "AGR.ANIM.LIVESTOCK",
+      "stem": "In a ruminant animal such as cattle, which stomach compartment is known as the 'true stomach' where gastric enzymes act?",
+      "options": { "A": "Rumen", "B": "Reticulum", "C": "Omasum", "D": "Abomasum" },
+      "answer": "D",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Food passes Rumen -> Reticulum -> Omasum -> Abomasum (the true glandular stomach).",
+        "steps": ["Abomasum secretes HCl and pepsin like a monogastric stomach."],
+        "why_not": { "A": "Fermentation vat.", "B": "Honeycomb compartment.", "C": "Water absorption." },
+        "speed_trick": "Remember order 'R-R-O-A': the 4th and final chamber (Abomasum) is the true stomach."
+      }
+    },
+    {
+      "id": "AGR-004",
+      "subject": "AGR",
+      "subtopic_id": "AGR.ECON.EXTENSION_TECH",
+      "stem": "Which agricultural factor of production is completely immobile geographically and fixed in total supply?",
+      "options": { "A": "Labour", "B": "Capital", "C": "Land", "D": "Management" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Land is geographically immobile and earns rent.",
+        "steps": ["Match geographic immobility + fixed supply -> Land."],
+        "why_not": { "A": "Mobile.", "B": "Can be moved/expanded.", "D": "Mobile." },
+        "speed_trick": "Geographically immobile = Land."
+      }
+    }
+  ]
+}

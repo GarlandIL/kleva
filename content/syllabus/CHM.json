@@ -1,0 +1,148 @@
+{
+  "subject": "CHM",
+  "name": "Chemistry",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "CHM.FOUND",
+      "subject": "CHM",
+      "name": "Separation, Stoichiometry & Gas Laws",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "CHM.FOUND.SEPARATION",
+          "topic_id": "CHM.FOUND",
+          "name": "Separation of Mixtures & Purification",
+          "objectives": [
+            "Select appropriate separation techniques such as distillation, chromatography, and crystallisation"
+          ],
+          "jamb_weight": 0.07,
+          "prereqs": []
+        },
+        {
+          "id": "CHM.STOICH.MOLES",
+          "topic_id": "CHM.FOUND",
+          "name": "Stoichiometry, Mole Concept & Chemical Equations",
+          "objectives": [
+            "Calculate moles, empirical/molecular formulas, reacting masses, and gas volumes at STP"
+          ],
+          "jamb_weight": 0.14,
+          "prereqs": ["CHM.FOUND.SEPARATION"]
+        },
+        {
+          "id": "CHM.GASES.LAWS",
+          "topic_id": "CHM.FOUND",
+          "name": "Kinetic Theory & Gas Laws",
+          "objectives": [
+            "Apply Boyle's, Charles', ideal gas, and Graham's diffusion laws"
+          ],
+          "jamb_weight": 0.09,
+          "prereqs": ["CHM.STOICH.MOLES"]
+        }
+      ]
+    },
+    {
+      "id": "CHM.ATOM",
+      "subject": "CHM",
+      "name": "Atomic Structure, Bonding & Periodicity",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "CHM.ATOM.STRUCTURE",
+          "topic_id": "CHM.ATOM",
+          "name": "Atomic Structure, Orbitals & Periodic Trends",
+          "objectives": [
+            "Determine electron configurations, quantum numbers, ionisation energy, and electronegativity trends"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "CHM.ATOM.BONDING",
+          "topic_id": "CHM.ATOM",
+          "name": "Chemical Bonding & Intermolecular Forces",
+          "objectives": [
+            "Compare ionic, covalent, coordinate, metallic, and hydrogen bonding with molecular shapes"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["CHM.ATOM.STRUCTURE"]
+        }
+      ]
+    },
+    {
+      "id": "CHM.PHYS",
+      "subject": "CHM",
+      "name": "Acids, Redox, Kinetics & Equilibrium",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "CHM.ACIDS.PH",
+          "topic_id": "CHM.PHYS",
+          "name": "Acids, Bases, Salts & pH Scale",
+          "objectives": [
+            "Calculate pH, pOH, titration concentrations, and classify normal, acidic, and basic salts"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["CHM.STOICH.MOLES"]
+        },
+        {
+          "id": "CHM.PHYS.REDOX_ELECTRO",
+          "topic_id": "CHM.PHYS",
+          "name": "Redox Reactions & Electrolysis",
+          "objectives": [
+            "Assign oxidation numbers, balance redox equations, and apply Faraday's laws of electrolysis"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["CHM.STOICH.MOLES"]
+        },
+        {
+          "id": "CHM.PHYS.KINETICS_EQUIL",
+          "topic_id": "CHM.PHYS",
+          "name": "Energetics, Rates & Chemical Equilibrium",
+          "objectives": [
+            "Apply Le Chatelier's principle, enthalpy changes, and factors affecting reaction rates"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["CHM.ACIDS.PH"]
+        }
+      ]
+    },
+    {
+      "id": "CHM.INORG",
+      "subject": "CHM",
+      "name": "Non-Metals & Metals",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "CHM.INORG.ELEMENTS",
+          "topic_id": "CHM.INORG",
+          "name": "Non-Metals, Metals & Industrial Processes",
+          "objectives": [
+            "Identify extraction methods and properties of iron, aluminium, sodium, nitrogen, sulphur, and halogens"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["CHM.PHYS.REDOX_ELECTRO"]
+        }
+      ]
+    },
+    {
+      "id": "CHM.ORG",
+      "subject": "CHM",
+      "name": "Organic Chemistry",
+      "order": 5,
+      "subtopics": [
+        {
+          "id": "CHM.ORG.HYDROCARBONS",
+          "topic_id": "CHM.ORG",
+          "name": "Hydrocarbons, Functional Groups & Isomerism",
+          "objectives": [
+            "Name IUPAC organic compounds, identify functional groups, isomerism, and key reactions of alkanols and alkanoates"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["CHM.ATOM.BONDING"]
+        }
+      ]
+    }
+  ]
+}

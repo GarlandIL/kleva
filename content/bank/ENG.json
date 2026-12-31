@@ -1,0 +1,1266 @@
+{
+  "subject": "ENG",
+  "passages": [
+    {
+      "id": "ENG-PASS-1",
+      "subject": "ENG",
+      "type": "comprehension",
+      "title": "Solar Cold Hubs in Rural Markets",
+      "text": "Across several farming belts in northern Nigeria, up to forty percent of perishable crops spoil before reaching urban markets. Poor feeder roads and erratic grid power make conventional diesel cold rooms too costly for small cooperatives. Recently, solar-powered cold hubs installed directly inside rural markets have begun cutting post-harvest losses sharply. Farmers pay a modest daily crate fee rather than buying equipment outright, preserving both tomato quality and household income."
+    },
+    {
+      "id": "ENG-PASS-2",
+      "subject": "ENG",
+      "type": "comprehension",
+      "title": "Urban Floods and Drainage Discipline",
+      "text": "Every rainy season, parts of Lagos and Port Harcourt experience flash flooding that paralyses commerce for hours. Although climate scientists note heavier downpours along the West African coast, urban planners insist that blocked canals and structures built across natural waterways turn manageable rainfall into emergencies. Where local councils enforce setback rules and clear silt before May, adjacent neighbourhoods stay passable even after intense storms."
+    }
+  ],
+  "items": [
+    {
+      "id": "ENG-COMP-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.MAIN_IDEA",
+      "stem": "According to the passage, why were conventional cold rooms difficult for small cooperatives to run?",
+      "options": {
+        "A": "Rural markets lacked enough tomatoes to fill them",
+        "B": "Diesel power and poor roads made running costs too high",
+        "C": "Urban buyers refused to purchase refrigerated crops",
+        "D": "Farmers preferred to sell crops at lower prices quickly"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 50,
+      "pool": "diagnostic",
+      "passage_id": "ENG-PASS-1",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Locate the stated cause directly in sentence 2 of the passage.",
+        "steps": ["Sentence 2 links poor feeder roads and erratic grid power to high diesel cold-room costs.", "Match that direct cause to option B."],
+        "why_not": { "A": "Crop volume is high, not lacking.", "C": "Urban buyer refusal is unstated.", "D": "Not mentioned in the text." },
+        "speed_trick": "Scan for cause words ('costly', 'because', 'due to') in the first two sentences instead of re-reading everything."
+      }
+    },
+    {
+      "id": "ENG-COMP-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.INFERENCE",
+      "stem": "What does the daily crate fee model imply about the solar cold hubs?",
+      "options": {
+        "A": "It lowers the upfront financial barrier for small farmers",
+        "B": "It forces cooperatives to buy solar panels individually",
+        "C": "It increases transport delays along feeder roads",
+        "D": "It restricts storage access to large commercial farms"
+      },
+      "answer": "A",
+      "difficulty": 4,
+      "avg_time_s": 55,
+      "pool": "practice",
+      "passage_id": "ENG-PASS-1",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Inference pairs a stated contrast ('rather than buying equipment outright') with its practical benefit.",
+        "steps": ["Paying per crate avoids heavy capital expenditure.", "Therefore small farmers gain affordable access."],
+        "why_not": { "B": "Directly contradicts 'rather than buying equipment outright'.", "C": "Hubs reduce post-harvest spoilage.", "D": "Designed for small cooperatives." },
+        "speed_trick": "Whenever a passage says 'X rather than Y', the correct inference usually explains why Y was a burden."
+      }
+    },
+    {
+      "id": "ENG-COMP-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.MAIN_IDEA",
+      "stem": "What is the central argument of the passage on urban floods?",
+      "options": {
+        "A": "Coastal downpours cannot be managed by any city government",
+        "B": "Blocked drains and illegal building turn heavy rain into severe floods",
+        "C": "Port Harcourt receives more rain than Lagos every May",
+        "D": "Clearing silt is ineffective once coastal storms begin"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 50,
+      "pool": "mock",
+      "passage_id": "ENG-PASS-2",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Contrast clauses introduced by 'Although' place the writer's true emphasis in the second half.",
+        "steps": ["Sentence 2 concedes heavier rain ('Although...') then states blocked canals and buildings cause emergencies."],
+        "why_not": { "A": "Sentence 3 shows clearing silt keeps streets passable.", "C": "No city comparison is made.", "D": "Directly contradicts sentence 3." },
+        "speed_trick": "In 'Although X, Y' sentences, JAMB almost always tests Y as the main argument."
+      }
+    },
+    {
+      "id": "ENG-COMP-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.INFERENCE",
+      "stem": "From the final sentence of the flood passage, it can be inferred that proactive maintenance:",
+      "options": {
+        "A": "Prevents rain from falling during May",
+        "B": "Significantly reduces flood disruption in urban neighbourhoods",
+        "C": "Eliminates the need for setback laws",
+        "D": "Only works in coastal towns outside Lagos"
+      },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 50,
+      "pool": "practice",
+      "passage_id": "ENG-PASS-2",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Link clearing silt before May and enforcing setbacks to keeping roads passable.",
+        "steps": ["Neighbourhoods stay passable even after intense storms when maintenance happens early."],
+        "why_not": { "A": "Maintenance manages water, not weather.", "C": "Setbacks are part of the solution.", "D": "No geographic restriction is stated." },
+        "speed_trick": "Eliminate extreme choices containing 'only', 'eliminates all', or physical impossibilities like stopping rain."
+      }
+    },
+    {
+      "id": "ENG-CLOZ-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.CLOZE_REGISTER",
+      "stem": "In banking register, choose the best word to fill the gap: Because the customer's account had insufficient funds, the cheque was _____.",
+      "options": { "A": "dishonoured", "B": "accredited", "C": "insured", "D": "remitted" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A cheque rejected due to insufficient funds is 'dishonoured' (bounced).",
+        "steps": ["Identify the banking cause: insufficient funds.", "Select the standard banking collocation: dishonoured cheque."],
+        "why_not": { "B": "Accredited refers to official recognition.", "C": "Insured refers to risk coverage.", "D": "Remitted means sent as payment." },
+        "speed_trick": "In register cloze questions, read the collocation pair ('cheque' + verb) rather than translating word by word."
+      }
+    },
+    {
+      "id": "ENG-CLOZ-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.CLOZE_REGISTER",
+      "stem": "In medical register: After examining the patient's symptoms, the doctor ordered a blood test to confirm the _____.",
+      "options": { "A": "prescription", "B": "diagnosis", "C": "dosage", "D": "inoculation" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Confirming what illness a patient has is the diagnosis.",
+        "steps": ["Tests come before treatment to confirm diagnosis."],
+        "why_not": { "A": "Prescription is the written medicine order.", "C": "Dosage is medicine quantity.", "D": "Inoculation is vaccination." },
+        "speed_trick": "Match sequence: Symptoms -> Test -> Diagnosis -> Prescription/Dosage."
+      }
+    },
+    {
+      "id": "ENG-CLOZ-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.CLOZE_REGISTER",
+      "stem": "In legal register: Once the prosecution closed its case, the defence counsel moved to _____ the key witness.",
+      "options": { "A": "arraign", "B": "cross-examine", "C": "acquit", "D": "adjourn" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Lawyers question the opposing side's witness via cross-examination.",
+        "steps": ["Subject is defence counsel; object is a witness.", "Only cross-examine applies to questioning a witness."],
+        "why_not": { "A": "Defendants are arraigned, not witnesses.", "C": "Judges acquit defendants.", "D": "Judges adjourn sittings." },
+        "speed_trick": "Check who performs the verb: counsel cross-examines; judge acquits or adjourns."
+      }
+    },
+    {
+      "id": "ENG-CLOZ-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.CLOZE_REGISTER",
+      "stem": "In agricultural register: Farmers plant leguminous cover crops mainly to replenish soil _____.",
+      "options": { "A": "erosion", "B": "nitrogen", "C": "salinity", "D": "leaching" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Legumes fix atmospheric nitrogen via root nodule bacteria.",
+        "steps": ["'Replenish' requires a beneficial nutrient.", "Nitrogen is the sole nutrient listed."],
+        "why_not": { "A": "Erosion is soil loss.", "C": "Salinity is excess salt.", "D": "Leaching is nutrient wash-out." },
+        "speed_trick": "Notice polarity: 'replenish' needs a positive noun; A, C, and D are all negative soil problems."
+      }
+    },
+    {
+      "id": "ENG-LEX-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"candid\": The committee praised Tunde for his \"candid\" assessment of the budget.",
+      "options": { "A": "frank", "B": "vague", "C": "hasty", "D": "secretive" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Candid means truthful, direct, and outspoken.",
+        "steps": ["'Frank' fits both the meaning and the positive tone ('praised')."],
+        "why_not": { "B": "Vague means unclear.", "C": "Hasty means rushed.", "D": "Secretive is the opposite." },
+        "speed_trick": "Check polarity first: 'praised' signals a positive quality; B, C, and D are negative."
+      }
+    },
+    {
+      "id": "ENG-LEX-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"mitigate\": Her clear summary helped \"mitigate\" confusion among the candidates.",
+      "options": { "A": "worsen", "B": "lessen", "C": "publish", "D": "ignore" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "To mitigate something negative is to reduce its severity.",
+        "steps": ["A clear summary reduces confusion, so 'lessen' fits."],
+        "why_not": { "A": "Antonym.", "C": "Unrelated.", "D": "Does not match 'helped'." },
+        "speed_trick": "Plug each word into the sentence to test sense: 'helped lessen confusion'."
+      }
+    },
+    {
+      "id": "ENG-LEX-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"ephemeral\": The social media fame proved \"ephemeral\", fading within two weeks.",
+      "options": { "A": "lasting", "B": "short-lived", "C": "controversial", "D": "profitable" },
+      "answer": "B",
+      "difficulty": 4,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Ephemeral means lasting for a very short time.",
+        "steps": ["The appositive clue 'fading within two weeks' directly defines the word."],
+        "why_not": { "A": "Opposite.", "C": "Unrelated to duration.", "D": "Unrelated to fading." },
+        "speed_trick": "JAMB often defines hard vocabulary right after a comma in the same sentence."
+      }
+    },
+    {
+      "id": "ENG-LEX-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"ubiquitous\": Mobile banking agents have become \"ubiquitous\" across Nigerian streets.",
+      "options": { "A": "rare", "B": "expensive", "C": "everywhere", "D": "unregulated" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Ubiquitous means present or found everywhere.",
+        "steps": ["POS agents on nearly every street corner are 'everywhere'."],
+        "why_not": { "A": "Opposite.", "B": "Refers to cost.", "D": "Refers to rules." },
+        "speed_trick": "Connect real-world context: POS agents across streets = everywhere."
+      }
+    },
+    {
+      "id": "ENG-LEX-005",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"austere\": Although the principal seemed \"austere\", he was actually very generous.",
+      "options": { "A": "strict", "B": "indulgent", "C": "distant", "D": "careful" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 40,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Austere describes someone severe or self-denying.",
+        "steps": ["'Although' contrasts severe appearance with permissive warmth (indulgent)."],
+        "why_not": { "A": "Synonym trap.", "C": "Aligns with austere.", "D": "Does not contrast severity." },
+        "speed_trick": "Always watch for synonym traps (option A) in antonym questions."
+      }
+    },
+    {
+      "id": "ENG-LEX-006",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"frugal\": Unlike his \"frugal\" elder sister, Bola spent his allowance impulsively.",
+      "options": { "A": "thrifty", "B": "extravagant", "C": "cautious", "D": "stingy" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Frugal means economical and careful with money.",
+        "steps": ["'Unlike' + 'spent impulsively' points directly to extravagant."],
+        "why_not": { "A": "Synonym of frugal.", "C": "Similar to careful.", "D": "Also avoids spending." },
+        "speed_trick": "'Unlike X, Y' gives you the antonym clue right inside the second half of the sentence."
+      }
+    },
+    {
+      "id": "ENG-LEX-007",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"meticulous\": A \"meticulous\" laboratory technician never leaves measurements to chance.",
+      "options": { "A": "thorough", "B": "careless", "C": "punctual", "D": "polite" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Meticulous means showing extreme care for details; its opposite is careless.",
+        "steps": ["Never leaving measurements to chance = thorough; opposite = careless."],
+        "why_not": { "A": "Synonym.", "C": "Time-related.", "D": "Manner-related." },
+        "speed_trick": "Double-check whether the prompt asks for NEAREST or OPPOSITE before tapping."
+      }
+    },
+    {
+      "id": "ENG-LEX-008",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"alleviate\": The new policy was meant to \"alleviate\" rural poverty, not _____ it.",
+      "options": { "A": "relieve", "B": "aggravate", "C": "measure", "D": "ignore" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Alleviate means make less severe; aggravate means make worse.",
+        "steps": ["'not _____ it' asks for the opposite of relieving poverty."],
+        "why_not": { "A": "Synonym.", "C": "Neutral.", "D": "Passive, not opposite." },
+        "speed_trick": "When a blank follows 'not', test the strongest direct opposite."
+      }
+    },
+    {
+      "id": "ENG-LEX-009",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+      "stem": "Interpret the sentence: Chidi decided to \"burn the midnight oil\" two weeks before his UTME.",
+      "options": {
+        "A": "Waste electricity at night",
+        "B": "Study late into the night",
+        "C": "Give up on his revision",
+        "D": "Sell his textbooks early"
+      },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Burn the midnight oil' means working or studying late at night.",
+        "steps": ["Originates from using oil lamps late at night."],
+        "why_not": { "A": "Literal trap.", "C": "Opposite sense.", "D": "Unrelated." },
+        "speed_trick": "Always eliminate literal translations first in idiom questions."
+      }
+    },
+    {
+      "id": "ENG-LEX-010",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+      "stem": "Interpret the sentence: The coach told the striker to \"keep his shirt on\" after the referee's controversial call.",
+      "options": {
+        "A": "Stay calm and avoid losing his temper",
+        "B": "Wear a warmer jersey",
+        "C": "Leave the pitch immediately",
+        "D": "Celebrate the goal loudly"
+      },
+      "answer": "A",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Keep your shirt on' means remain calm and patient.",
+        "steps": ["A controversial call normally triggers anger; the idiom urges calm."],
+        "why_not": { "B": "Literal trap.", "C": "Unrelated.", "D": "Opposite of calm." },
+        "speed_trick": "Reject literal clothing meanings immediately."
+      }
+    },
+    {
+      "id": "ENG-LEX-011",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+      "stem": "Interpret the sentence: By revealing the surprise prize too soon, Ada \"let the cat out of the bag\".",
+      "options": {
+        "A": "Freed a stray animal",
+        "B": "Accidentally disclosed a secret",
+        "C": "Cancelled the event",
+        "D": "Blamed someone else"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Let the cat out of the bag' means revealing a secret carelessly.",
+        "steps": ["'Revealing the surprise' confirms option B."],
+        "why_not": { "A": "Literal trap.", "C": "Not implied.", "D": "That would be 'pass the buck'." },
+        "speed_trick": "Match the context clue right before the idiom ('revealing the surprise')."
+      }
+    },
+    {
+      "id": "ENG-STR-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "stem": "Neither the class captain nor the prefects _____ present at the morning assembly.",
+      "options": { "A": "was", "B": "were", "C": "is", "D": "has been" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Proximity rule: with 'neither...nor', the verb agrees with the nearer noun.",
+        "steps": ["Nearer noun is 'the prefects' (plural).", "Choose plural verb 'were'."],
+        "why_not": { "A": "Singular.", "C": "Singular.", "D": "Singular." },
+        "speed_trick": "Notice A, C, and D are all singular while only B is plural. One odd-number option is almost always right in concord."
+      }
+    },
+    {
+      "id": "ENG-STR-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "stem": "The Vice-Chancellor, together with two deans, _____ inspecting the new laboratory.",
+      "options": { "A": "are", "B": "were", "C": "is", "D": "have been" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Together with', 'as well as', and 'along with' do not turn a singular subject plural.",
+        "steps": ["True subject is 'The Vice-Chancellor' (singular).", "Select 'is'."],
+        "why_not": { "A": "Plural.", "B": "Plural.", "D": "Plural." },
+        "speed_trick": "Odd-one-out shortcut: A, B, D are all plural; C is the only singular verb."
+      }
+    },
+    {
+      "id": "ENG-STR-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "stem": "Each of the final-year candidates _____ expected to submit a clearance form.",
+      "options": { "A": "are", "B": "were", "C": "is", "D": "have" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Each of...', 'Every one of...', and 'Neither of...' take a singular verb.",
+        "steps": ["Head word is 'Each' (singular), not 'candidates'."],
+        "why_not": { "A": "Plural.", "B": "Plural.", "D": "Plural." },
+        "speed_trick": "Cross out 'of...' prepositional phrases mentally before picking the verb."
+      }
+    },
+    {
+      "id": "ENG-STR-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "stem": "The jury _____ divided in their opinions over the evidence presented.",
+      "options": { "A": "was", "B": "were", "C": "is", "D": "has been" },
+      "answer": "B",
+      "difficulty": 4,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Collective nouns take a plural verb when members act individually or disagree ('their opinions').",
+        "steps": ["'Divided' and plural pronoun 'their' signal plural agreement.", "Select 'were'."],
+        "why_not": { "A": "Used when acting as one unit.", "C": "Singular.", "D": "Singular." },
+        "speed_trick": "Spot the pronoun clue ('their') later in the sentence; it reveals whether the collective noun is plural."
+      }
+    },
+    {
+      "id": "ENG-STR-005",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.TENSES_MODALS",
+      "stem": "By the time the train arrived at Ibadan, the passengers _____ for two hours.",
+      "options": { "A": "wait", "B": "are waiting", "C": "had been waiting", "D": "will wait" },
+      "answer": "C",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "An action continuing up to a past event ('arrived') requires past perfect continuous.",
+        "steps": ["'Arrived' is past.", "'For two hours' shows duration before that past point -> 'had been waiting'."],
+        "why_not": { "A": "Present simple.", "B": "Present continuous.", "D": "Future." },
+        "speed_trick": "Past verb + 'for [duration]' = look immediately for 'had been ...ing' or 'had + past participle'."
+      }
+    },
+    {
+      "id": "ENG-STR-006",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.TENSES_MODALS",
+      "stem": "It is high time the students _____ preparing seriously for the UTME.",
+      "options": { "A": "start", "B": "started", "C": "will start", "D": "have started" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'It is high time' takes the past subjunctive (simple past form) to express urgency.",
+        "steps": ["Pair 'It is (high) time + subject' with simple past 'started'."],
+        "why_not": { "A": "Present tense is ungrammatical here.", "C": "Future is wrong.", "D": "Present perfect is wrong." },
+        "speed_trick": "Fixed JAMB rule: 'It is high time' / 'I would rather you' + simple past verb."
+      }
+    },
+    {
+      "id": "ENG-STR-007",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.TENSES_MODALS",
+      "stem": "If Zainab had left home earlier, she _____ the morning bus.",
+      "options": { "A": "would catch", "B": "would have caught", "C": "will catch", "D": "catches" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Third conditional: 'If + past perfect' pairs with 'would have + past participle'.",
+        "steps": ["Spot 'had left' in the if-clause.", "Match with 'would have caught'."],
+        "why_not": { "A": "Pairs with 2nd conditional ('If she left').", "C": "1st conditional.", "D": "Zero conditional." },
+        "speed_trick": "Check the if-clause verb: had + V3 -> would have + V3."
+      }
+    },
+    {
+      "id": "ENG-STR-008",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "Hardly had the invigilator entered the hall _____ the bell rang.",
+      "options": { "A": "than", "B": "when", "C": "that", "D": "while" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Hardly' and 'scarcely' pair with 'when'; 'no sooner' pairs with 'than'.",
+        "steps": ["Identify 'Hardly had...' -> choose 'when'."],
+        "why_not": { "A": "Pairs only with 'no sooner'.", "C": "Ungrammatical.", "D": "Denotes duration." },
+        "speed_trick": "Memorize: No sooner -> than; Hardly/Scarcely -> when."
+      }
+    },
+    {
+      "id": "ENG-STR-009",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "She passed the interview, _____?",
+      "options": { "A": "did she", "B": "didn't she", "C": "isn't it", "D": "wasn't she" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Positive statement takes a negative question tag using the matching auxiliary ('did' -> 'didn't').",
+        "steps": ["Statement is positive past simple ('passed').", "Negative past auxiliary + pronoun = 'didn't she'."],
+        "why_not": { "A": "Same polarity.", "C": "Wrong auxiliary and pronoun.", "D": "'passed' has no 'was' auxiliary." },
+        "speed_trick": "Flip polarity (+ -> -) and match tense/pronoun in 5 seconds."
+      }
+    },
+    {
+      "id": "ENG-STR-010",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "The committee congratulated the laureate _____ her groundbreaking research.",
+      "options": { "A": "for", "B": "on", "C": "over", "D": "about" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Standard English collocation is 'congratulate someone ON' (not 'for').",
+        "steps": ["Verify preposition pairing: congratulate + object + on."],
+        "why_not": { "A": "Common Nigerian English interference trap.", "C": "Incorrect.", "D": "Incorrect." },
+        "speed_trick": "JAMB tests Nigerian-English preposition traps: 'congratulate on', 'comprise' (no 'of'), 'discuss' (no 'about')."
+      }
+    },
+    {
+      "id": "ENG-ORL-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.VOWELS_CONSONANTS",
+      "stem": "Choose the word with the SAME vowel sound as the underlined letters in \"b[ea]n\" (as in 'a bean seed').",
+      "options": { "A": "head", "B": "been", "C": "great", "D": "bear" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Bean' and strong-form 'been' share the long /i:/ vowel sound.",
+        "steps": ["bean = /bi:n/.", "been (standard citation form) = /bi:n/."],
+        "why_not": { "A": "head has /e/.", "C": "great has /eɪ/.", "D": "bear has /eə/." },
+        "speed_trick": "Say the word alongside 'see' (/i:/): 'see, bean, been' match."
+      }
+    },
+    {
+      "id": "ENG-ORL-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.VOWELS_CONSONANTS",
+      "stem": "Choose the word with the SAME consonant sound as the underlined letters in \"[ch]ef\".",
+      "options": { "A": "chair", "B": "machine", "C": "chemist", "D": "church" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Chef' begins with the soft /ʃ/ ('sh') sound, just like 'ch' in 'machine'.",
+        "steps": ["chef = /ʃef/.", "machine = /məˈʃiːn/."],
+        "why_not": { "A": "chair uses /tʃ/.", "C": "chemist uses /k/.", "D": "church uses /tʃ/." },
+        "speed_trick": "Spot French loanwords ('chef', 'machine', 'champagne') -> they use 'sh' (/ʃ/)."
+      }
+    },
+    {
+      "id": "ENG-ORL-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.VOWELS_CONSONANTS",
+      "stem": "Choose the word that contains a SILENT consonant matching the underlined letter in \"de[b]t\".",
+      "options": { "A": "habit", "B": "plumber", "C": "cable", "D": "robber" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Both 'debt' and 'plumber' have a silent 'b'.",
+        "steps": ["Pronounce 'plumber' -> /plʌmə/, 'b' is silent as in 'debt' /det/."],
+        "why_not": { "A": "b is pronounced.", "C": "b is pronounced.", "D": "b is pronounced." },
+        "speed_trick": "Words ending in '-mb' ('comb', 'bomb', 'plumber') or '-bt' ('debt', 'doubt') drop the 'b' sound."
+      }
+    },
+    {
+      "id": "ENG-ORL-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.STRESS_EMPHATIC",
+      "stem": "Identify the word with a DIFFERENT primary stress pattern from the others.",
+      "options": { "A": "CON-duct (noun)", "B": "EX-port (noun)", "C": "pro-DUCE (verb)", "D": "RE-cord (noun)" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Two-syllable nouns stress syllable 1; two-syllable verbs stress syllable 2.",
+        "steps": ["CON-duct, EX-port, RE-cord stress syllable 1; pro-DUCE stresses syllable 2."],
+        "why_not": { "A": "1st syllable.", "B": "1st syllable.", "D": "1st syllable." },
+        "speed_trick": "Grammar shortcut: 3 nouns + 1 verb -> the verb takes 2nd-syllable stress."
+      }
+    },
+    {
+      "id": "ENG-ORL-005",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.STRESS_EMPHATIC",
+      "stem": "Choose the word with correct primary stress: 'education'.",
+      "options": { "A": "ED-u-ca-tion", "B": "ed-U-ca-tion", "C": "ed-u-CA-tion", "D": "ed-u-ca-TION" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Words ending in '-tion' or '-sion' carry primary stress on the syllable directly BEFORE '-tion'.",
+        "steps": ["Count back one syllable from '-tion': ed-u-CA-tion."],
+        "why_not": { "A": "Wrong syllable.", "B": "Wrong syllable.", "D": "'-tion' itself is never stressed." },
+        "speed_trick": "Suffix rule: '-tion', '-sion', '-ic', '-ian' always pull stress to the syllable right before them."
+      }
+    },
+    {
+      "id": "ENG-ORL-006",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.STRESS_EMPHATIC",
+      "stem": "Emphatic stress: 'MY sister travelled to Abuja yesterday.' Which question does this statement answer?",
+      "options": {
+        "A": "Did your brother travel to Abuja yesterday?",
+        "B": "Did your sister travel to Lagos yesterday?",
+        "C": "Did your sister travel to Abuja last week?",
+        "D": "Did your sister fly to Abuja yesterday?"
+      },
+      "answer": "A",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Emphatic stress on 'MY' contrasts the person ('my sister' vs someone else like 'your brother').",
+        "steps": ["Look for the question that replaces or alters the stressed word while keeping 'Abuja' and 'yesterday' intact."],
+        "why_not": { "B": "Contrasts Abuja vs Lagos.", "C": "Contrasts yesterday vs last week.", "D": "Contrasts travelled vs fly." },
+        "speed_trick": "Instant rule: the correct question NEVER repeats the stressed word; it swaps it for an alternative."
+      }
+    },
+    {
+      "id": "ENG-NOV-001",
+      "subject": "ENG",
+      "subtopic_id": "ENG.NOVEL.PLOT_CHARACTERS",
+      "stem": "In Kabir Alabi Garba's 'The Lekki Headmaster', what is the name of the school where Mr. Adebepo Adewale (Bepo) serves as principal?",
+      "options": { "A": "Lekki Horizon College", "B": "Stardom Schools", "C": "Victoria Island Academy", "D": "Eko Model High" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Mr. Adebepo Adewale (Bepo) is the dedicated principal of Stardom Schools in Lekki.",
+        "steps": ["Recall the core setting of The Lekki Headmaster: Stardom Schools."],
+        "why_not": { "A": "Fictional distractor.", "C": "Fictional distractor.", "D": "Fictional distractor." },
+        "speed_trick": "Anchor Bepo directly to 'Stardom Schools' and the theme of integrity vs. 'Japa' migration."
+      }
+    },
+    {
+      "id": "ENG-NOV-002",
+      "subject": "ENG",
+      "subtopic_id": "ENG.NOVEL.PLOT_CHARACTERS",
+      "stem": "In 'The Lekki Headmaster', which central dilemma tests Bepo's commitment to his students and profession?",
+      "options": {
+        "A": "Joining his wife abroad ('Japa' pressure) versus staying to lead Stardom Schools",
+        "B": "Running for local council chairmanship",
+        "C": "Selling the school's library to build a stadium",
+        "D": "Switching from teaching English to teaching Agriculture"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Bepo faces strong family pressure to relocate abroad (the Japa syndrome) despite his deep dedication to Stardom Schools.",
+        "steps": ["Connect Bepo's family abroad (Seri) with the migration vs. service conflict."],
+        "why_not": { "B": "Unrelated to the plot.", "C": "Unrelated.", "D": "Unrelated." },
+        "speed_trick": "Remember the 3 pillars of The Lekki Headmaster: Stardom Schools, Bepo's integrity, and the Japa dilemma."
+      }
+    },
+    {
+      "id": "ENG-NOV-003",
+      "subject": "ENG",
+      "subtopic_id": "ENG.NOVEL.PLOT_CHARACTERS",
+      "stem": "Which contemporary Nigerian social issue is most prominently explored through Bepo's family conflict in 'The Lekki Headmaster'?",
+      "options": {
+        "A": "Brain drain and skilled professionals emigrating abroad",
+        "B": "Oil pipeline vandalism in rural creeks",
+        "C": "Pre-colonial succession disputes",
+        "D": "Cryptocurrency regulation"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The novel centres on the 'Japa' wave and the tension between seeking greener pastures abroad and building Nigeria's education sector.",
+        "steps": ["Identify 'brain drain / emigration' as the core socio-economic theme."],
+        "why_not": { "B": "Not in the novel.", "C": "Not in the novel.", "D": "Not in the novel." },
+        "speed_trick": "Spot socio-economic themes: education standards + brain drain ('Japa')."
+      }
+    },
+    {
+      "id": "ENG-LEX-012",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"pragmatic\": The governor proposed a \"pragmatic\" plan to fix rural power.",
+      "options": { "A": "practical", "B": "reckless", "C": "imaginary", "D": "hostile" },
+      "answer": "A",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Pragmatic means dealing with things sensibly and realistically (practical).",
+        "steps": ["Match pragmatic -> practical."],
+        "why_not": { "B": "Negative and opposite.", "C": "Opposite (idealistic/unrealistic).", "D": "Unrelated." },
+        "speed_trick": "Polarity check eliminates B, C, and D immediately."
+      }
+    },
+    {
+      "id": "ENG-LEX-013",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"lucid\": The lecturer's explanation was \"lucid\", unlike the textbook's _____ chapter.",
+      "options": { "A": "clear", "B": "obscure", "C": "brief", "D": "accurate" },
+      "answer": "B",
+      "difficulty": 4,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Lucid means clear and easy to understand; obscure means unclear or hard to follow.",
+        "steps": ["Contrast 'lucid' (clear) with 'obscure' (unclear)."],
+        "why_not": { "A": "Synonym.", "C": "Refers to length.", "D": "Positive." },
+        "speed_trick": "Notice A, C, D are all positive traits; only B is negative."
+      }
+    },
+    {
+      "id": "ENG-STR-011",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "Choose the grammatically correct sentence.",
+      "options": {
+        "A": "The panel comprises of five professors.",
+        "B": "The panel comprises five professors.",
+        "C": "The panel is comprised with five professors.",
+        "D": "The panel comprise of five professors."
+      },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Comprise' means 'consist of' and NEVER takes 'of' after it.",
+        "steps": ["Active form: 'The panel comprises five professors'."],
+        "why_not": { "A": "Superfluous 'of'.", "C": "Wrong preposition.", "D": "Singular subject + superfluous 'of'." },
+        "speed_trick": "Remember: 'consist of', 'be composed of', OR 'comprise' (NO 'of'!)."
+      }
+    },
+    {
+      "id": "ENG-STR-012",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.TENSES_MODALS",
+      "stem": "You _____ have submitted the registration form yesterday; the portal is now closed.",
+      "options": { "A": "ought to", "B": "may", "C": "can", "D": "shall" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Ought to have + past participle' expresses an unfulfilled past obligation.",
+        "steps": ["The closed portal signals a missed obligation yesterday -> 'ought to have submitted'."],
+        "why_not": { "B": "'may have' expresses possibility, not obligation.", "C": "Past ability uses 'could'.", "D": "Cannot precede 'have submitted' for past regret." },
+        "speed_trick": "Missed past duty = 'should have' or 'ought to have'."
+      }
+    },
+    {
+      "id": "ENG-LEX-014",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+      "stem": "Interpret the sentence: After failing twice, Emeka refused to \"throw in the towel\".",
+      "options": {
+        "A": "Clean his study table",
+        "B": "Admit defeat and quit",
+        "C": "Register for another course",
+        "D": "Argue with the examiner"
+      },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Throw in the towel' (from boxing) means to surrender or give up.",
+        "steps": ["'Refused to throw in the towel' = refused to quit."],
+        "why_not": { "A": "Literal trap.", "C": "Too specific.", "D": "Unrelated." },
+        "speed_trick": "Reject literal household actions immediately."
+      }
+    },
+    {
+      "id": "ENG-ORL-007",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.VOWELS_CONSONANTS",
+      "stem": "Choose the word that rhymes with \"height\".",
+      "options": { "A": "eight", "B": "weight", "C": "kite", "D": "wait" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Height' (/haɪt/) uses the /aɪ/ diphthong, rhyming with 'kite' (/kaɪt/).",
+        "steps": ["Pronounce 'height' -> matches 'bite / kite'."],
+        "why_not": { "A": "eight uses /eɪ/.", "B": "weight uses /eɪ/.", "D": "wait uses /eɪ/." },
+        "speed_trick": "Options A, B, D all rhyme with each other (/eɪt/), leaving C as the lone /aɪt/!"
+      }
+    },
+    {
+      "id": "ENG-STR-013",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "She asked me where _____ the textbook.",
+      "options": { "A": "did I buy", "B": "I had bought", "C": "have I bought", "D": "was I buying" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Reported questions use statement word order (subject before verb), not inverted question order.",
+        "steps": ["'asked me where...' is indirect speech -> 'I had bought' (no 'did I')."],
+        "why_not": { "A": "Inverted question order.", "C": "Inverted + wrong tense.", "D": "Inverted order." },
+        "speed_trick": "In reported questions ('asked where/what/how'), eliminate every option that puts 'did/was/have' before the subject."
+      }
+    },
+    {
+      "id": "ENG-LEX-015",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"resilient\": Small businesses in Aba proved remarkably \"resilient\" despite rising fuel prices.",
+      "options": { "A": "fragile", "B": "adaptable and tough", "C": "indifferent", "D": "chaotic" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Resilient means able to recover quickly from difficulties.",
+        "steps": ["'Despite rising fuel prices' signals strength and recovery."],
+        "why_not": { "A": "Antonym.", "C": "Means uncaring.", "D": "Negative." },
+        "speed_trick": "Match positive endurance against the negative obstacle ('despite rising fuel prices')."
+      }
+    },
+    {
+      "id": "ENG-STR-014",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "stem": "Mathematics, as well as Physics, _____ required for Engineering.",
+      "options": { "A": "are", "B": "were", "C": "is", "D": "have been" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Subject names ending in '-ics' (Mathematics, Physics, Economics) are singular, and 'as well as' keeps the singular subject.",
+        "steps": ["Head subject 'Mathematics' is singular -> 'is'."],
+        "why_not": { "A": "Plural.", "B": "Plural.", "D": "Plural." },
+        "speed_trick": "A, B, D are all plural; C is the single singular choice."
+      }
+    },
+    {
+      "id": "ENG-ORL-008",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.STRESS_EMPHATIC",
+      "stem": "Choose the word with primary stress on the FIRST syllable.",
+      "options": { "A": "de-CIDE", "B": "re-PORT", "C": "PIC-ture", "D": "be-GIN" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Nouns like 'PIC-ture' stress the 1st syllable; verbs with prefixes like 'de-', 're-', 'be-' stress the 2nd.",
+        "steps": ["PIC-ture = 1st syllable; de-CIDE, re-PORT (v), be-GIN = 2nd syllable."],
+        "why_not": { "A": "2nd syllable.", "B": "2nd syllable.", "D": "2nd syllable." },
+        "speed_trick": "3 verbs with prefixes + 1 noun -> pick the noun."
+      }
+    },
+    {
+      "id": "ENG-LEX-016",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.ANTONYMS",
+      "stem": "Choose the word most nearly opposite in meaning to \"benevolent\": The community celebrated the \"benevolent\" donor.",
+      "options": { "A": "kind", "B": "malevolent", "C": "wealthy", "D": "modest" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Latin root 'bene-' means good/kind; 'male-' means bad/ill-wishing.",
+        "steps": ["Opposite of benevolent (wishing good) is malevolent (wishing harm)."],
+        "why_not": { "A": "Synonym.", "C": "Unrelated to kindness.", "D": "Positive trait." },
+        "speed_trick": "Know Latin roots: bene- (good) vs. mal- (bad)."
+      }
+    },
+    {
+      "id": "ENG-CLOZ-005",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.CLOZE_REGISTER",
+      "stem": "In ICT register: Before installing the update, create a _____ of your files to avoid data loss.",
+      "options": { "A": "backup", "B": "firewall", "C": "cursor", "D": "modem" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A copy of data kept to prevent loss is a backup.",
+        "steps": ["Match 'avoid data loss' with 'backup'."],
+        "why_not": { "B": "Blocks unauthorized network access.", "C": "Screen pointer.", "D": "Network device." },
+        "speed_trick": "'Avoid data loss' -> 'backup' immediately."
+      }
+    },
+    {
+      "id": "ENG-STR-015",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.TENSES_MODALS",
+      "stem": "No sooner had the results been released _____ students began checking their portals.",
+      "options": { "A": "when", "B": "than", "C": "then", "D": "until" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'No sooner' always pairs with 'than' (comparative), never 'then' or 'when'.",
+        "steps": ["Spot 'No sooner' -> select 'than'."],
+        "why_not": { "A": "Pairs with hardly/scarcely.", "C": "Spelling/time adverb trap.", "D": "Wrong sense." },
+        "speed_trick": "'Sooner' ends in '-er' (comparative), and comparatives always take 'than'."
+      }
+    },
+    {
+      "id": "ENG-ORL-009",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.VOWELS_CONSONANTS",
+      "stem": "Choose the word with the SAME consonant sound as the underlined letter in \"[th]in\".",
+      "options": { "A": "this", "B": "that", "C": "bath", "D": "bathe" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Thin' and 'bath' (noun) share the voiceless /θ/ sound.",
+        "steps": ["Place fingers on throat: 'thin' and 'bath' do not vibrate (/θ/); 'this', 'that', 'bathe' vibrate (/ð/)."],
+        "why_not": { "A": "Voiced /ð/.", "B": "Voiced /ð/.", "D": "Voiced /ð/." },
+        "speed_trick": "Use the throat-vibration test silently in the exam hall: /θ/ has no buzz, /ð/ buzzes."
+      }
+    },
+    {
+      "id": "ENG-NOV-004",
+      "subject": "ENG",
+      "subtopic_id": "ENG.NOVEL.PLOT_CHARACTERS",
+      "stem": "In 'The Lekki Headmaster', how is Bepo's leadership style at Stardom Schools best described?",
+      "options": {
+        "A": "Corrupt and indifferent to academic standards",
+        "B": "Principled, empathetic, and committed to excellence",
+        "C": "Authoritarian without listening to staff",
+        "D": "Focused only on sports trophies"
+      },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Bepo models ethical, student-centred leadership even under personal financial pressure.",
+        "steps": ["Identify Bepo's defining trait: principled dedication."],
+        "why_not": { "A": "Opposite of his character.", "C": "He collaborates closely with staff.", "D": "Inaccurate." },
+        "speed_trick": "Bepo is the moral anchor of Stardom Schools."
+      }
+    },
+    {
+      "id": "ENG-LEX-017",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.IDIOMS_FIGURATIVE",
+      "stem": "Interpret the sentence: Paying extra for that outdated textbook is \"a drop in the ocean\" compared with his hostel fees.",
+      "options": {
+        "A": "A huge financial burden",
+        "B": "A tiny amount compared with the total",
+        "C": "A complete waste of water",
+        "D": "A dangerous mistake"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'A drop in the ocean' means an insignificant amount compared to what is needed or spent.",
+        "steps": ["One drop vs an entire ocean = tiny fraction."],
+        "why_not": { "A": "Opposite.", "C": "Literal trap.", "D": "Unrelated." },
+        "speed_trick": "Visualize the scale ratio: 1 drop vs 1 ocean = tiny fraction."
+      }
+    },
+    {
+      "id": "ENG-STR-016",
+      "subject": "ENG",
+      "subtopic_id": "ENG.STRUCT.PREPOSITIONS_CLAUSES",
+      "stem": "The hostel rules prohibit students _____ using electric cookers in the rooms.",
+      "options": { "A": "from", "B": "against", "C": "to", "D": "for" },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Prohibit' and 'prevent' collocate with 'from + -ing'.",
+        "steps": ["prohibit [someone] from [doing something]."],
+        "why_not": { "B": "Trap with 'warn against'.", "C": "Wrong.", "D": "Wrong." },
+        "speed_trick": "Pair 'prevent/prohibit/stop' -> always 'from + -ing'."
+      }
+    },
+    {
+      "id": "ENG-COMP-005",
+      "subject": "ENG",
+      "subtopic_id": "ENG.COMP.MAIN_IDEA",
+      "stem": "Which detail from the solar cold hub passage best explains why tomato farmers earn higher household income?",
+      "options": {
+        "A": "They can preserve crop quality inside the rural market without buying expensive equipment",
+        "B": "They receive free diesel generators from urban buyers",
+        "C": "They stopped selling tomatoes in urban markets",
+        "D": "Feeder roads were paved overnight"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 40,
+      "pool": "practice",
+      "passage_id": "ENG-PASS-1",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Connect the modest crate fee and reduced spoilage directly to preserved quality and income.",
+        "steps": ["Sentences 3 and 4 explain how hubs inside markets cut losses and avoid equipment purchase."],
+        "why_not": { "B": "Hubs are solar, not diesel.", "C": "Unstated.", "D": "Unstated." },
+        "speed_trick": "Match two keywords from the final sentence ('quality', 'equipment/crate fee') straight to A."
+      }
+    },
+    {
+      "id": "ENG-LEX-018",
+      "subject": "ENG",
+      "subtopic_id": "ENG.LEXIS.SYNONYMS",
+      "stem": "Choose the word nearest in meaning to \"astute\": Only an \"astute\" negotiator could secure that scholarship agreement.",
+      "options": { "A": "shrewd", "B": "clumsy", "C": "boastful", "D": "timid" },
+      "answer": "A",
+      "difficulty": 4,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Astute means sharp, perceptive, and shrewd.",
+        "steps": ["Securing a complex agreement needs someone sharp/shrewd."],
+        "why_not": { "B": "Negative.", "C": "Negative.", "D": "Negative." },
+        "speed_trick": "A is the only positive adjective in the options."
+      }
+    },
+    {
+      "id": "ENG-ORL-010",
+      "subject": "ENG",
+      "subtopic_id": "ENG.ORAL.STRESS_EMPHATIC",
+      "stem": "Emphatic stress: 'The dean signed the LETTER yesterday.' Which question does this answer?",
+      "options": {
+        "A": "Did the dean sign the receipt yesterday?",
+        "B": "Did the registrar sign the letter yesterday?",
+        "C": "Did the dean sign the letter last month?",
+        "D": "Did the dean tear the letter yesterday?"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Focus is on 'LETTER', so the question asks about a different document ('receipt').",
+        "steps": ["Verify 'dean', 'signed', and 'yesterday' stay unchanged in A."],
+        "why_not": { "B": "Changes dean.", "C": "Changes yesterday.", "D": "Changes signed." },
+        "speed_trick": "Check which word changed in each option; only A replaces 'letter'."
+      }
+    }
+  ]
+}

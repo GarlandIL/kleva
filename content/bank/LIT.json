@@ -1,0 +1,196 @@
+{
+  "subject": "LIT",
+  "passages": [],
+  "items": [
+    {
+      "id": "LIT-001",
+      "subject": "LIT",
+      "subtopic_id": "LIT.APPREC.DEVICES",
+      "stem": "Identify the figure of speech in: 'The pen is mightier than the sword.'",
+      "options": { "A": "Simile", "B": "Metonymy", "C": "Oxymoron", "D": "Onomatopoeia" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Metonymy substitutes an associated object ('pen' for writing/ideas, 'sword' for military force).",
+        "steps": ["Notice 'pen' and 'sword' are not parts of writing/army (synecdoche), but closely associated symbols."],
+        "why_not": { "A": "No 'like' or 'as'.", "C": "Not adjacent opposites.", "D": "Not a sound word." },
+        "speed_trick": "'Crown' for king, 'pen' for press, 'bench' for judges = Metonymy."
+      }
+    },
+    {
+      "id": "LIT-002",
+      "subject": "LIT",
+      "subtopic_id": "LIT.APPREC.DEVICES",
+      "stem": "Which literary device is used in 'deafening silence' and 'open secret'?",
+      "options": { "A": "Hyperbole", "B": "Oxymoron", "C": "Alliteration", "D": "Personification" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Oxymoron places two contradictory words directly side by side.",
+        "steps": ["'Deafening' (loud) + 'silence' (no sound) sit side by side."],
+        "why_not": { "A": "Exaggeration.", "C": "Repeated initial consonant.", "D": "Human traits on objects." },
+        "speed_trick": "Two opposite words side by side = Oxymoron; a full contradictory sentence = Paradox."
+      }
+    },
+    {
+      "id": "LIT-003",
+      "subject": "LIT",
+      "subtopic_id": "LIT.DRAMA.ANANSEWA",
+      "stem": "In Efua Sutherland's 'The Marriage of Anansewa', why does Ananse send photographs of his daughter to four different chiefs?",
+      "options": {
+        "A": "To recruit her into a royal army",
+        "B": "To play the suitors against one another for gifts and financial gain",
+        "C": "To hide her identity from her grandmother",
+        "D": "To teach her photography skills"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Ananse cunningly exploits competing suitors for money and gifts before staging Anansewa's fake death to choose Chief-Who-Is-Chief.",
+        "steps": ["Recall Ananse's trickster scheme to extract gifts from the four chiefs."],
+        "why_not": { "A": "False.", "C": "False.", "D": "False." },
+        "speed_trick": "Remember Ananse = Akan trickster figure; he stages Anansewa's 'death' to test true love vs. greed."
+      }
+    },
+    {
+      "id": "LIT-004",
+      "subject": "LIT",
+      "subtopic_id": "LIT.DRAMA.ANTONY_CLEOPATRA",
+      "stem": "In Shakespeare's 'Antony and Cleopatra', what political tension drives Antony's downfall?",
+      "options": {
+        "A": "Conflict between his Roman military duty and his passion for Cleopatra in Egypt",
+        "B": "A trade dispute with Athens",
+        "C": "His refusal to fight in any battle",
+        "D": "Cleopatra's alliance with Brutus"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The play contrasts austere Roman duty (Octavius Caesar) with sensual Egyptian passion (Cleopatra).",
+        "steps": ["Antony is torn between Rome and Alexandria, leading to defeat at Actium."],
+        "why_not": { "B": "Not central.", "C": "Antony is a famed general.", "D": "Anachronistic." },
+        "speed_trick": "Core binary in the play: Rome (duty/politics) vs. Egypt (passion/luxury)."
+      }
+    },
+    {
+      "id": "LIT-005",
+      "subject": "LIT",
+      "subtopic_id": "LIT.PROSE.AFRICAN",
+      "stem": "Which theme is central to Elma Shaw's 'Redemption Road'?",
+      "options": {
+        "A": "Healing from civil war trauma, justice, and reconciliation in post-war Liberia",
+        "B": "Space exploration in West Africa",
+        "C": "Colonial mining in South Africa",
+        "D": "Medieval European court politics"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "'Redemption Road' follows Bendu Lewis confronting memories of Liberia's civil war and seeking healing.",
+        "steps": ["Connect Elma Shaw -> Liberia -> civil war survival and reconciliation."],
+        "why_not": { "B": "Unrelated.", "C": "Wrong region/era.", "D": "Wrong genre." },
+        "speed_trick": "Redemption Road = Bendu Lewis + Liberian civil war healing; So the Path Does Not Die = Finaba + FGM/tradition."
+      }
+    },
+    {
+      "id": "LIT-006",
+      "subject": "LIT",
+      "subtopic_id": "LIT.PROSE.NON_AFRICAN",
+      "stem": "In Susanne Bellefeuille's 'Path of Lucas: The Journey He Endured', what major challenge shapes the narrative?",
+      "options": {
+        "A": "A family's perseverance through life-threatening illness, grief, and resilience",
+        "B": "A maritime pirate expedition",
+        "C": "A presidential impeachment trial",
+        "D": "An industrial coal strike"
+      },
+      "answer": "A",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The non-African prose text portrays courage, caregiving, and endurance through serious illness.",
+        "steps": ["Recall the central theme of resilience in 'Path of Lucas'."],
+        "why_not": { "B": "False.", "C": "False.", "D": "False." },
+        "speed_trick": "Link 'Journey He Endured' directly to illness, family love, and endurance."
+      }
+    },
+    {
+      "id": "LIT-007",
+      "subject": "LIT",
+      "subtopic_id": "LIT.POETRY.SELECTED",
+      "stem": "In Niyi Osundare's poem 'Not My Business', what happens to the speaker after watching neighbours disappear without speaking up?",
+      "options": {
+        "A": "He is promoted at work",
+        "B": "The oppressors eventually knock on his own door",
+        "C": "He emigrates safely abroad",
+        "D": "The community elects him leader"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "The poem warns against political apathy: ignoring tyranny against neighbours leaves nobody to defend you.",
+        "steps": ["Akanni, Danladi, and Chinwe are taken while the speaker stays silent; then the jeep stops at his door."],
+        "why_not": { "A": "Wrong.", "C": "Wrong.", "D": "Wrong." },
+        "speed_trick": "Irony of the refrain 'What business of mine is it?' -> the jeep comes for him at the end."
+      }
+    },
+    {
+      "id": "LIT-008",
+      "subject": "LIT",
+      "subtopic_id": "LIT.POETRY.SELECTED",
+      "stem": "In Gabriel Okara's 'Once Upon a Time', what does the persona ask his son to teach him?",
+      "options": {
+        "A": "How to build modern skyscrapers",
+        "B": "How to laugh genuinely from the heart again, free of adult hypocrisy",
+        "C": "How to speak European languages",
+        "D": "How to trade in the market"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Okara contrasts childhood sincerity with adult fake smiles ('laugh with their teeth').",
+        "steps": ["The father asks his son to show him how to regain innocent sincerity."],
+        "why_not": { "A": "Unrelated.", "C": "Unrelated.", "D": "Unrelated." },
+        "speed_trick": "'Laugh with their teeth' vs 'laugh with their hearts' = childhood innocence vs adult hypocrisy."
+      }
+    }
+  ]
+}

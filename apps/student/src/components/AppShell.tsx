@@ -5,6 +5,7 @@ import {
   BookCheck,
   CalendarCheck2,
   ClipboardList,
+  Compass,
   WifiOff,
 } from "lucide-react";
 import { useKlevaStore } from "../store/useKlevaStore";
@@ -18,8 +19,9 @@ interface AppShellProps {
 const NAV_ITEMS = [
   { to: "/today", label: "Today", icon: CalendarCheck2 },
   { to: "/diagnostic", label: "Checkup", icon: BookCheck },
-  { to: "/mock", label: "CBT Mock", icon: ClipboardList },
+  { to: "/mock", label: "Mock", icon: ClipboardList },
   { to: "/progress", label: "Report", icon: BarChart3 },
+  { to: "/setup", label: "Advisor", icon: Compass },
 ];
 
 export function AppShell({ children, hideNav = false }: AppShellProps) {
@@ -63,13 +65,13 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
             ))}
           </nav>
 
-          <div className="border-t border-[#DDD9CE] px-5 py-4 text-xs text-[#4B5563] space-y-1.5">
+          <div className="space-y-1.5 border-t border-[#DDD9CE] px-5 py-4 text-xs text-[#4B5563]">
             <p className="font-semibold text-[#111827] tabular-nums">
               {daysLeft} days to UTME
             </p>
             <p className="inline-flex items-center gap-1.5">
               <WifiOff className="h-3.5 w-3.5 text-[#064E3B]" aria-hidden="true" />
-              <span className="tabular-nums">{responses.length} local answers saved</span>
+              <span className="tabular-nums">{responses.length} saved offline</span>
             </p>
           </div>
         </aside>
@@ -78,7 +80,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
       <div className={!hideNav ? "md:pl-56" : ""}>
         {!hideNav && (
           <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#DDD9CE] bg-[#F6F5F0]/95 px-4 backdrop-blur-xs md:hidden">
-            <KlevaLogo size={28} />
+            <KlevaLogo size={26} />
             <div className="flex items-center gap-2 text-xs font-medium text-[#4B5563]">
               <span className="rounded-md bg-[#ECEAE3] px-2.5 py-1 text-[#111827] tabular-nums">
                 {daysLeft}d to UTME
@@ -100,7 +102,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
       {!hideNav && (
         <nav
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[#DDD9CE] bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#DDD9CE] bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
             <NavLink
@@ -109,7 +111,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
               className={({ isActive }) =>
                 `flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#064E3B] ${
                   isActive
-                    ? "text-[#064E3B] font-semibold"
+                    ? "font-semibold text-[#064E3B]"
                     : "text-[#4B5563] hover:text-[#111827]"
                 }`
               }

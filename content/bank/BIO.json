@@ -1,0 +1,231 @@
+{
+  "subject": "BIO",
+  "passages": [],
+  "items": [
+    {
+      "id": "BIO-001",
+      "subject": "BIO",
+      "subtopic_id": "BIO.CELL.CLASSIFICATION",
+      "stem": "Which kingdom consists exclusively of prokaryotic, unicellular organisms lacking a membrane-bound nucleus?",
+      "options": { "A": "Protista", "B": "Monera", "C": "Fungi", "D": "Plantae" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Monera (bacteria and blue-green algae) are the sole prokaryotic kingdom.",
+        "steps": ["Protista, Fungi, Plantae, and Animalia are all eukaryotic."],
+        "why_not": { "A": "Unicellular eukaryotes.", "C": "Eukaryotic heterotrophs.", "D": "Eukaryotic autotrophs." },
+        "speed_trick": "Monera = 'mono' / ancient bacteria = no true nucleus (prokaryote)."
+      }
+    },
+    {
+      "id": "BIO-002",
+      "subject": "BIO",
+      "subtopic_id": "BIO.CELL.ORGANELLES",
+      "stem": "Which organelle is the main site of aerobic respiration and ATP synthesis in eukaryotic cells?",
+      "options": { "A": "Ribosome", "B": "Golgi apparatus", "C": "Mitochondrion", "D": "Lysosome" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 25,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Mitochondria generate cellular ATP through the Krebs cycle and oxidative phosphorylation.",
+        "steps": ["Match ATP synthesis / aerobic respiration -> Mitochondrion."],
+        "why_not": { "A": "Protein synthesis.", "B": "Secretion/packaging.", "D": "Intracellular digestion." },
+        "speed_trick": "ATP / respiration = Mitochondrion; Protein = Ribosome."
+      }
+    },
+    {
+      "id": "BIO-003",
+      "subject": "BIO",
+      "subtopic_id": "BIO.CELL.OSMOSIS",
+      "stem": "What happens to a mammalian red blood cell placed in distilled water?",
+      "options": {
+        "A": "It shrinks and becomes crenated",
+        "B": "It swells and bursts (haemolysis)",
+        "C": "It undergoes plasmolysis",
+        "D": "It stays unchanged due to its cell wall"
+      },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Distilled water is hypotonic; water enters by osmosis and bursts the wall-less animal cell.",
+        "steps": ["Animal cells lack a rigid cell wall, leading to haemolysis."],
+        "why_not": { "A": "Happens in hypertonic solution.", "C": "Happens in plant cells in hypertonic solution.", "D": "Animal cells have no cell wall." },
+        "speed_trick": "Plant cells get turgid/plasmolysed; red blood cells burst (haemolysis) or shrink (crenation)."
+      }
+    },
+    {
+      "id": "BIO-004",
+      "subject": "BIO",
+      "subtopic_id": "BIO.PHYS.NUTRITION",
+      "stem": "Which reagent turns brick-red when heated with a reducing sugar such as glucose?",
+      "options": { "A": "Biuret reagent", "B": "Benedict's solution", "C": "Iodine solution", "D": "Sudan III" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Benedict's (or Fehling's) solution detects reducing sugars via brick-red precipitate on heating.",
+        "steps": ["Recall food tests: Benedict = reducing sugar; Biuret = protein; Iodine = starch; Sudan III = fats."],
+        "why_not": { "A": "Tests proteins (purple).", "C": "Tests starch (blue-black).", "D": "Tests lipids (red layer)." },
+        "speed_trick": "Mnemonics: Iodine -> Starch (blue-black); Biuret -> Protein; Benedict -> Sugar."
+      }
+    },
+    {
+      "id": "BIO-005",
+      "subject": "BIO",
+      "subtopic_id": "BIO.PHYS.RESP_EXCR",
+      "stem": "Which structure in the mammalian kidney is the primary site of ultrafiltration?",
+      "options": { "A": "Loop of Henle", "B": "Bowman's capsule and glomerulus", "C": "Collecting duct", "D": "Ureter" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "High blood pressure in the glomerulus forces water and small solutes into Bowman's capsule.",
+        "steps": ["Match ultrafiltration -> glomerulus / Bowman's capsule."],
+        "why_not": { "A": "Concentrates urine/water reabsorption.", "C": "Final water reabsorption (ADH).", "D": "Carries urine to bladder." },
+        "speed_trick": "Filtration = Glomerulus + Bowman's capsule; Reabsorption = Tubules & Loop of Henle."
+      }
+    },
+    {
+      "id": "BIO-006",
+      "subject": "BIO",
+      "subtopic_id": "BIO.PHYS.COORDINATION",
+      "stem": "Which eye defect is corrected using a concave (diverging) lens?",
+      "options": { "A": "Hypermetropia (long-sightedness)", "B": "Myopia (short-sightedness)", "C": "Astigmatism", "D": "Presbyopia" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "In myopia, light focuses in front of the retina; a diverging (concave) lens spreads rays back onto the retina.",
+        "steps": ["Short-sightedness = Myopia -> Concave lens."],
+        "why_not": { "A": "Needs convex lens.", "C": "Needs cylindrical lens.", "D": "Usually convex/bifocal." },
+        "speed_trick": "Short word ('Myopia') = Short-sighted -> conCAVE ('cave' pulls light outward)."
+      }
+    },
+    {
+      "id": "BIO-007",
+      "subject": "BIO",
+      "subtopic_id": "BIO.GEN.REPRODUCTION",
+      "stem": "In flowering plants, double fertilisation produces the zygote and the:",
+      "options": { "A": "Seed coat (testa)", "B": "Triploid endosperm", "C": "Pollen tube", "D": "Ovary wall" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "One male nucleus fuses with the egg (2n zygote); the second fuses with two polar nuclei (3n endosperm).",
+        "steps": ["Identify the second product of angiosperm double fertilisation: triploid ($3n$) endosperm."],
+        "why_not": { "A": "Develops from integuments.", "C": "Carries male gametes.", "D": "Becomes pericarp (fruit wall)." },
+        "speed_trick": "Double fertilisation = 2n zygote + 3n endosperm (food store)."
+      }
+    },
+    {
+      "id": "BIO-008",
+      "subject": "BIO",
+      "subtopic_id": "BIO.GEN.MENDEL",
+      "stem": "Crossing two heterozygous tall pea plants ($Tt \\times Tt$) gives a phenotypic ratio of:",
+      "options": { "A": "$1:1$", "B": "$2:1$", "C": "$3:1$", "D": "$1:2:1$" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Phenotype is observable appearance ($TT, Tt, Tt$ are tall; $tt$ is short -> $3:1$).",
+        "steps": ["Genotypes: $1\\,TT : 2\\,Tt : 1\\,tt$.", "Phenotypes: $3$ tall : $1$ short."],
+        "why_not": { "A": "Test cross ($Tt \\times tt$).", "B": "Lethal ratio.", "D": "Genotypic ratio trap!" },
+        "speed_trick": "Check the question word: Phenotypic = $3:1$; Genotypic = $1:2:1$."
+      }
+    },
+    {
+      "id": "BIO-009",
+      "subject": "BIO",
+      "subtopic_id": "BIO.GEN.MENDEL",
+      "stem": "A man with blood group AB marries a woman with blood group O. What blood groups can their biological children have?",
+      "options": { "A": "AB or O only", "B": "A or B only", "C": "A, B, or AB", "D": "A, B, AB, or O" },
+      "answer": "B",
+      "difficulty": 3,
+      "avg_time_s": 35,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Cross $I^A I^B \\times I^O I^O$ produces only $I^A I^O$ (Group A) and $I^B I^O$ (Group B).",
+        "steps": ["Every child inherits $I^O$ from mother and either $I^A$ or $I^B$ from father."],
+        "why_not": { "A": "Child cannot get both $A$ and $B$ from father, nor $O$ from father.", "C": "Cannot produce AB.", "D": "Cannot produce AB or O." },
+        "speed_trick": "AB x O NEVER produces AB or O children; only A or B!"
+      }
+    },
+    {
+      "id": "BIO-010",
+      "subject": "BIO",
+      "subtopic_id": "BIO.ECOL.ECOSYSTEMS",
+      "stem": "Which Nigerian biome is characterised by tall grasses, scattered fire-resistant trees (shea butter, baobab), and a distinct dry season?",
+      "options": { "A": "Mangrove swamp", "B": "Tropical rainforest", "C": "Guinea/Sudan savanna", "D": "Montane forest" },
+      "answer": "C",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Savanna biomes feature grassland with scattered drought- and fire-resistant trees like baobab and shea butter.",
+        "steps": ["Match tall grass + baobab/shea -> Savanna."],
+        "why_not": { "A": "Tidal stilt-rooted trees.", "B": "Dense multi-storey canopy.", "D": "High-altitude plateau vegetation." },
+        "speed_trick": "Baobab + tall grass + dry season = Savanna."
+      }
+    },
+    {
+      "id": "BIO-011",
+      "subject": "BIO",
+      "subtopic_id": "BIO.ECOL.ECOSYSTEMS",
+      "stem": "Which bacteria convert atmospheric nitrogen directly into nitrates inside legume root nodules?",
+      "options": { "A": "Denitrifying bacteria", "B": "Rhizobium", "C": "Nitrosomonas", "D": "Escherichia coli" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 30,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Rhizobium lives symbiotically in legume root nodules and fixes atmospheric nitrogen.",
+        "steps": ["Recall nitrogen cycle: Rhizobium (symbiotic fixation), Azotobacter (free-living), Nitrosomonas/Nitrobacter (nitrification)."],
+        "why_not": { "A": "Removes nitrates back to $N_2$.", "C": "Converts ammonia to nitrites.", "D": "Gut bacterium." },
+        "speed_trick": "'Rhizo-' means root -> Rhizobium lives in root nodules."
+      }
+    }
+  ]
+}

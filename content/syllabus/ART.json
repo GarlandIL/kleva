@@ -1,0 +1,26 @@
+{
+  "subject": "ART",
+  "name": "Fine Art",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ART.PRIN",
+      "subject": "ART",
+      "name": "Elements, Principles & Nigerian Art History",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "ART.PRIN.TRADITIONS_DESIGN",
+          "topic_id": "ART.PRIN",
+          "name": "Design Principles, Nok/Ife/Benin Traditions & Media",
+          "objectives": [
+            "Analyze line, colour, perspective, Nok terracotta, Ife bronze, Igbo-Ukwu, and modern Nigerian artists"
+          ],
+          "jamb_weight": 1.0,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

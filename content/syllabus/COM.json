@@ -1,0 +1,64 @@
+{
+  "subject": "COM",
+  "name": "Commerce",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "COM.TRADE",
+      "subject": "COM",
+      "name": "Scope, Occupation & Trade",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "COM.TRADE.HOME_FOREIGN",
+          "topic_id": "COM.TRADE",
+          "name": "Occupations, Home Trade & Foreign Trade Documents",
+          "objectives": [
+            "Distinguish wholesale, retail, entrepot trade, and trade documents (invoice, bill of lading, consular invoice)"
+          ],
+          "jamb_weight": 0.28,
+          "prereqs": []
+        },
+        {
+          "id": "COM.TRADE.AIDS",
+          "topic_id": "COM.TRADE",
+          "name": "Aids to Trade (Banking, Insurance, Transport, Warehousing)",
+          "objectives": [
+            "Apply insurance principles (utmost good faith, indemnity, subrogation), banking, and transport modes"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": ["COM.TRADE.HOME_FOREIGN"]
+        }
+      ]
+    },
+    {
+      "id": "COM.ORG",
+      "subject": "COM",
+      "name": "Business Units, Finance & Marketing",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "COM.ORG.UNITS_FINANCE",
+          "topic_id": "COM.ORG",
+          "name": "Business Organisations & Capital Market",
+          "objectives": [
+            "Compare sole trader, partnership, PLC, cooperatives, stock exchange, and business finance"
+          ],
+          "jamb_weight": 0.22,
+          "prereqs": ["COM.TRADE.HOME_FOREIGN"]
+        },
+        {
+          "id": "COM.ORG.MGMT_MKTG",
+          "topic_id": "COM.ORG",
+          "name": "Management, Marketing Mix & Consumer Protection",
+          "objectives": [
+            "Apply management functions, 4 Ps of marketing, privatisation, and ECOWAS integration"
+          ],
+          "jamb_weight": 0.2,
+          "prereqs": ["COM.ORG.UNITS_FINANCE"]
+        }
+      ]
+    }
+  ]
+}

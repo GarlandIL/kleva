@@ -1,0 +1,54 @@
+{
+  "subject": "HIS",
+  "name": "History",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "HIS.NIG",
+      "subject": "HIS",
+      "name": "Nigerian History",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "HIS.NIG.PRE_COLONIAL_19C",
+          "topic_id": "HIS.NIG",
+          "name": "Pre-Colonial States, 19th Century Jihad & Yoruba Wars",
+          "objectives": [
+            "Examine Kanem-Borno, Benin, Oyo, Igbo societies, Sokoto Jihad, and abolition of slave trade"
+          ],
+          "jamb_weight": 0.35,
+          "prereqs": []
+        },
+        {
+          "id": "HIS.NIG.COLONIAL_INDEP",
+          "topic_id": "HIS.NIG",
+          "name": "British Conquest, 1914 Amalgamation, Nationalism & Independence",
+          "objectives": [
+            "Trace colonial economic policies, nationalist movements, and post-independence governance"
+          ],
+          "jamb_weight": 0.35,
+          "prereqs": ["HIS.NIG.PRE_COLONIAL_19C"]
+        }
+      ]
+    },
+    {
+      "id": "HIS.AFR_WORLD",
+      "subject": "HIS",
+      "name": "African & World History",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "HIS.AFR_WORLD.PARTITION_UN",
+          "topic_id": "HIS.AFR_WORLD",
+          "name": "Scramble for Africa, World Wars & International Bodies",
+          "objectives": [
+            "Compare colonial systems in Africa, World Wars I & II impact, League of Nations, and UN"
+          ],
+          "jamb_weight": 0.3,
+          "prereqs": []
+        }
+      ]
+    }
+  ]
+}

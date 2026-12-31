@@ -1,0 +1,86 @@
+{
+  "subject": "CSC",
+  "passages": [],
+  "items": [
+    {
+      "id": "CSC-001",
+      "subject": "CSC",
+      "subtopic_id": "CSC.SYS.HARDWARE_LOGIC",
+      "stem": "Which logic gate outputs 1 ONLY when both inputs A and B are 1?",
+      "options": { "A": "OR gate", "B": "AND gate", "C": "NAND gate", "D": "XOR gate" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "AND outputs 1 only when all inputs are 1 (multiplication rule: $1 \\cdot 1 = 1$).",
+        "steps": ["Check truth table: A=1, B=1 -> 1; any 0 -> 0."],
+        "why_not": { "A": "Outputs 1 if either is 1.", "C": "Outputs 0 when both are 1.", "D": "Outputs 0 when both are equal." },
+        "speed_trick": "AND = Multiplication ($A \\times B$); OR = Addition."
+      }
+    },
+    {
+      "id": "CSC-002",
+      "subject": "CSC",
+      "subtopic_id": "CSC.SYS.HARDWARE_LOGIC",
+      "stem": "Which type of memory is volatile (loses its contents when power goes off) and stores active running programs?",
+      "options": { "A": "ROM", "B": "RAM", "C": "Hard disk drive", "D": "Optical disc" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "RAM (Random Access Memory) is fast, read/write, and volatile; ROM and secondary storage are non-volatile.",
+        "steps": ["Match volatile main memory -> RAM."],
+        "why_not": { "A": "Non-volatile firmware.", "C": "Non-volatile storage.", "D": "Non-volatile storage." },
+        "speed_trick": "Volatile = RAM; Permanent boot memory = ROM."
+      }
+    },
+    {
+      "id": "CSC-003",
+      "subject": "CSC",
+      "subtopic_id": "CSC.SYS.SOFTWARE_ICT",
+      "stem": "Which translator converts an entire high-level program into machine code at once before execution?",
+      "options": { "A": "Interpreter", "B": "Compiler", "C": "Debugger", "D": "Loader" },
+      "answer": "B",
+      "difficulty": 2,
+      "avg_time_s": 25,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "A compiler translates the whole source program into an object file; an interpreter executes line by line.",
+        "steps": ["Whole program at once -> Compiler."],
+        "why_not": { "A": "Line by line.", "C": "Finds bugs.", "D": "Loads executables into RAM." },
+        "speed_trick": "Compiler = Complete file at once; Interpreter = Line-by-line."
+      }
+    },
+    {
+      "id": "CSC-004",
+      "subject": "CSC",
+      "subtopic_id": "CSC.ALGO.FLOWCHARTS",
+      "stem": "Which flowchart symbol is used to represent a decision (YES/NO condition)?",
+      "options": { "A": "Rectangle", "B": "Diamond", "C": "Oval", "D": "Parallelogram" },
+      "answer": "B",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "mock",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Flowchart shapes: Oval (Start/Stop), Parallelogram (Input/Output), Rectangle (Process), Diamond (Decision).",
+        "steps": ["Match decision branching -> Diamond."],
+        "why_not": { "A": "Process.", "C": "Start/Stop.", "D": "Input/Output." },
+        "speed_trick": "Diamond has two side corners for YES and NO branches."
+      }
+    }
+  ]
+}

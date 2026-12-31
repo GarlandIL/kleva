@@ -1,0 +1,173 @@
+{
+  "subject": "PHY",
+  "name": "Physics",
+  "exam_question_count": 40,
+  "version": 1,
+  "topics": [
+    {
+      "id": "PHY.MECH",
+      "subject": "PHY",
+      "name": "Mechanics & Properties of Matter",
+      "order": 1,
+      "subtopics": [
+        {
+          "id": "PHY.MECH.UNITS_VECTORS",
+          "topic_id": "PHY.MECH",
+          "name": "Measurements, Dimensions & Vectors",
+          "objectives": [
+            "Derive dimensions of physical quantities and convert units",
+            "Resolve vectors into perpendicular components and find resultants"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": []
+        },
+        {
+          "id": "PHY.MECH.MOTION",
+          "topic_id": "PHY.MECH",
+          "name": "Linear, Projectile & Circular Motion",
+          "objectives": [
+            "Apply equations of uniformly accelerated motion and Newton's laws",
+            "Calculate range, time of flight, and maximum height of projectiles"
+          ],
+          "jamb_weight": 0.12,
+          "prereqs": ["PHY.MECH.UNITS_VECTORS"]
+        },
+        {
+          "id": "PHY.MECH.FORCES_ENERGY",
+          "topic_id": "PHY.MECH",
+          "name": "Equilibrium, Work, Energy & Power",
+          "objectives": [
+            "Apply moments, centre of gravity, and conservation of mechanical energy",
+            "Calculate efficiency and mechanical advantage of simple machines"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["PHY.MECH.MOTION"]
+        },
+        {
+          "id": "PHY.MECH.MATTER_FLUIDS",
+          "topic_id": "PHY.MECH",
+          "name": "Elasticity, Pressure & Fluid Mechanics",
+          "objectives": [
+            "Apply Hooke's law, Young's modulus, fluid pressure, and Archimedes' principle"
+          ],
+          "jamb_weight": 0.08,
+          "prereqs": ["PHY.MECH.FORCES_ENERGY"]
+        }
+      ]
+    },
+    {
+      "id": "PHY.THERM",
+      "subject": "PHY",
+      "name": "Heat & Thermodynamics",
+      "order": 2,
+      "subtopics": [
+        {
+          "id": "PHY.THERM.HEAT_EXPANSION",
+          "topic_id": "PHY.THERM",
+          "name": "Temperature, Thermal Expansion & Heat Capacity",
+          "objectives": [
+            "Convert temperature scales and compute linear, area, and volume expansivities",
+            "Solve calorimetry problems involving specific heat capacity and latent heat"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": []
+        },
+        {
+          "id": "PHY.THERM.GAS_LAWS",
+          "topic_id": "PHY.THERM",
+          "name": "Gas Laws & Heat Transfer",
+          "objectives": [
+            "Apply Boyle's, Charles', pressure, and general gas laws",
+            "Compare conduction, convection, and radiation"
+          ],
+          "jamb_weight": 0.07,
+          "prereqs": ["PHY.THERM.HEAT_EXPANSION"]
+        }
+      ]
+    },
+    {
+      "id": "PHY.WAVES",
+      "subject": "PHY",
+      "name": "Waves, Sound & Optics",
+      "order": 3,
+      "subtopics": [
+        {
+          "id": "PHY.WAVES.PROPERTIES",
+          "topic_id": "PHY.WAVES",
+          "name": "Wave Motion, Sound & Resonance",
+          "objectives": [
+            "Relate frequency, wavelength, and wave speed; solve vibration problems in pipes and strings"
+          ],
+          "jamb_weight": 0.09,
+          "prereqs": ["PHY.MECH.MOTION"]
+        },
+        {
+          "id": "PHY.WAVES.OPTICS",
+          "topic_id": "PHY.WAVES",
+          "name": "Reflection, Refraction, Lenses & Optical Instruments",
+          "objectives": [
+            "Apply Snell's law, mirror and lens formulas, and total internal reflection"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["PHY.WAVES.PROPERTIES"]
+        }
+      ]
+    },
+    {
+      "id": "PHY.ELEC",
+      "subject": "PHY",
+      "name": "Electricity & Magnetism",
+      "order": 4,
+      "subtopics": [
+        {
+          "id": "PHY.ELEC.ELECTROSTATICS",
+          "topic_id": "PHY.ELEC",
+          "name": "Electrostatics & Capacitors",
+          "objectives": [
+            "Apply Coulomb's law, electric field intensity, and series/parallel capacitance"
+          ],
+          "jamb_weight": 0.06,
+          "prereqs": ["PHY.MECH.UNITS_VECTORS"]
+        },
+        {
+          "id": "PHY.ELEC.CIRCUITS",
+          "topic_id": "PHY.ELEC",
+          "name": "Current Electricity & DC Circuits",
+          "objectives": [
+            "Apply Ohm's law, internal resistance, series/parallel resistors, and electrical power"
+          ],
+          "jamb_weight": 0.1,
+          "prereqs": ["PHY.ELEC.ELECTROSTATICS"]
+        },
+        {
+          "id": "PHY.ELEC.MAGNETISM_AC",
+          "topic_id": "PHY.ELEC",
+          "name": "Electromagnetism, Induction & AC Circuits",
+          "objectives": [
+            "Apply Faraday's law, transformer turns ratio, and RLC impedance"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["PHY.ELEC.CIRCUITS"]
+        }
+      ]
+    },
+    {
+      "id": "PHY.MOD",
+      "subject": "PHY",
+      "name": "Modern Physics",
+      "order": 5,
+      "subtopics": [
+        {
+          "id": "PHY.MOD.ATOMIC_NUCLEAR",
+          "topic_id": "PHY.MOD",
+          "name": "Atomic Physics, Radioactivity & Semiconductors",
+          "objectives": [
+            "Solve half-life decay, photoelectric effect, and basic diode/transistor questions"
+          ],
+          "jamb_weight": 0.05,
+          "prereqs": ["PHY.ELEC.CIRCUITS"]
+        }
+      ]
+    }
+  ]
+}

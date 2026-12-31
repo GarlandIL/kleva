@@ -1,0 +1,46 @@
+{
+  "subject": "YOR",
+  "passages": [],
+  "items": [
+    {
+      "id": "YOR-001",
+      "subject": "YOR",
+      "subtopic_id": "YOR.LANG.GRAMMAR_LIT",
+      "stem": "Tani o ko iwe itan aroso Yoruba akoko, 'Ogboju Ode Ninu Igbo Irunmale'?",
+      "options": { "A": "D.O. Fagunwa", "B": "Adebayo Faleti", "C": "Oladipo Yemitan", "D": "Akinwumi Isola" },
+      "answer": "A",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "diagnostic",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Chief D.O. Fagunwa authored 'Ogboju Ode Ninu Igbo Irunmale' (1938).",
+        "steps": ["Match Ogboju Ode -> D.O. Fagunwa."],
+        "why_not": { "B": "Wrote Omo Olokun Esin.", "C": "Yoruba poet/author.", "D": "Wrote Efunsetan Aniwura." },
+        "speed_trick": "Ogboju Ode = D.O. Fagunwa; Efunsetan Aniwura = Akinwumi Isola."
+      }
+    },
+    {
+      "id": "YOR-002",
+      "subject": "YOR",
+      "subtopic_id": "YOR.LANG.GRAMMAR_LIT",
+      "stem": "Ewo ni ami ohun oke (high tone) ninu ede Yoruba?",
+      "options": { "A": "Ami do (\\)", "B": "Ami re (ko ni ami)", "C": "Ami mi (/)", "D": "Ami faweli ranpe" },
+      "answer": "C",
+      "difficulty": 1,
+      "avg_time_s": 20,
+      "pool": "practice",
+      "source": "human_authored",
+      "status": "published",
+      "reviewed_by": "kleva-editorial",
+      "explanation": {
+        "key_idea": "Yoruba uses three tones: Do (low, \\), Re (mid, unmarked), and Mi (high, /).",
+        "steps": ["High tone = Mi (acute accent /)."],
+        "why_not": { "A": "Low tone (Do).", "B": "Mid tone (Re).", "D": "Nasalisation." },
+        "speed_trick": "Do (\\) goes down, Re (blank) stays flat, Mi (/) goes up."
+      }
+    }
+  ]
+}
