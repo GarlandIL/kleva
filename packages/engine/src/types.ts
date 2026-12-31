@@ -1,5 +1,6 @@
 import type {
   EngineConfig,
+  ItemPool,
   ResponseContext,
   SubjectCode,
   SubtopicId,
@@ -25,6 +26,8 @@ export interface SkillState {
 export interface SubtopicMeta {
   id: SubtopicId;
   subject: SubjectCode;
+  topic_id?: string;
+  name?: string;
   jamb_weight: number;
   prereqs: SubtopicId[];
 }
@@ -35,6 +38,8 @@ export interface ItemMeta {
   difficulty: 1 | 2 | 3 | 4 | 5;
   b?: number;
   avg_time_s: number;
+  pool?: ItemPool;
+  total_responses?: number;
 }
 
 export interface EngineResponse {

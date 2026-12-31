@@ -67,7 +67,7 @@ export function effectiveTheta(
   nowMs: number,
   config: EngineConfig = DEFAULT_ENGINE_CONFIG,
 ): number {
-  if (state.last_seen_ms === null) {
+  if (state.last_seen_ms === null || state.theta <= config.priorTheta) {
     return state.theta;
   }
   const deltaDays = Math.max(0, (nowMs - state.last_seen_ms) / MS_PER_DAY);

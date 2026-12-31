@@ -130,6 +130,18 @@ describe("mastery model", () => {
     expect(decayed).toBeLessThan(0.1);
     expect(masteryPercent(decayed)).toBeLessThan(55);
 
+    // Forgetting never pulls a negative theta upward toward priorTheta
+    const weakState: SkillState = {
+      subtopic_id: SUB_LOGS,
+      theta: -1.4,
+      n: 2,
+      last_seen_ms: day0,
+      stability_days: 2,
+      inferred: false,
+      needs_check: false,
+    };
+    expect(effectiveTheta(weakState, day10)).toBe(-1.4);
+
     // A correct answer after >= 1 day multiplies stability by 2.2
     const res = applyResponse(
       new Map([[SUB_LOGS, state]]),
