@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
+  AlertTriangle,
+  ArrowRight,
   Calculator,
   CheckCircle2,
   Clock,
@@ -12,8 +15,20 @@ import {
 import type { Item, OptionKey, SubjectCode } from "@kleva/content-schema";
 import { AppShell } from "../components/AppShell";
 import { MathText } from "../components/MathText";
-import { SUBJECT_NAME_MAP } from "../data/catalog";
+import { SUBJECT_NAME_MAP, getSubtopicMetaList } from "../data/catalog";
 import { useKlevaStore } from "../store/useKlevaStore";
+
+type MockPreset = "sprint" | "full";
+
+interface MockAutopsy {
+  preset: MockPreset;
+  total: number;
+  bySubject: Partial<Record<SubjectCode, number>>;
+  minutesBySubject: Partial<Record<SubjectCode, number>>;
+  rushedErrors: number;
+  timeSinks: number;
+  missedTopics: { subtopicId: string; name: string; misses: number }[];
+}
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
 
@@ -157,10 +172,7 @@ export function MockScreen() {
   const [showCalc, setShowCalc] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
-  const [lastResult, setLastResult] = useState<{
-    total: number;
-    bySubject: Partial<Record<SubjectCode, number>>;
-  } | null>(null);
+  const [lastResult, setLastResult] = useState<MockAutopsy | null>(null);
 
   const sessionIdRef = useRef<string>("");
   const itemEnteredAtRef = useRef<number>(Date.now());
@@ -180,13 +192,14 @@ export function MockScreen() {
     itemEnteredAtRef.current = Date.now();
   }
 
-  function startMock() {
+  function startMock(preset: MockPreset = "sprint") {
     const seed = Date.now();
     const drafted: Partial<Record<SubjectCode, Item[]>> = {};
     let totalQuestions = 0;
 
     selectedSubjects.forEach((subj, idx) => {
-      const targetCount = subj === "ENG" ? 25 : 15;
+      const targetCount =
+        preset === "sprint" ? 5 : subj === "ENG" ? 40 : 25;
       const picked = getShuffledItemsForSubject(subj, targetCount, seed + idx * 17);
       drafted[subj] = picked;
       totalQuestions += picked.length;
@@ -201,7 +214,7 @@ export function MockScreen() {
     setSecondsLeft(Math.max(300, totalQuestions * 40)); // 40s/question authentic JAMB pace
     setLastResult(null);
     setConfirmSubmit(false);
-    sessionIdRef.current = `mock-${seed}`;
+    sessionIdRef.current = `mock-${preset}-${seed}`;
     itemEnteredAtRef.current = Date.now();
     setInExam(true);
   }
@@ -214,36 +227,74 @@ export function MockScreen() {
     setShowPalette(false);
 
     const bySubject: Partial<Record<SubjectCode, number>> = {};
+    const minutesBySubject: Partial<Record<SubjectCode, number>> = {};
+    const subtopicNameById = new Map(
+      getSubtopicMetaList(selectedSubjects).map((m) => [m.id, m.name]),
+    );
+    const missesByTopic = new Map<string, number>();
     let totalScore = 0;
+    let rushedErrors = 0;
+    let timeSinks = 0;
 
     for (const s of selectedSubjects) {
       const items = examItemsBySubject[s] ?? [];
       let right = 0;
+      let subjMs = 0;
       for (const item of items) {
         const picked = answers[item.id] ?? null;
         const ok = picked === item.answer;
-        if (ok) right += 1;
+        const ms = timeSpentMs[item.id] ?? 35_000;
+        subjMs += ms;
+        if (ok) {
+          right += 1;
+        } else {
+          if (picked !== null && ms < 12_000) rushedErrors += 1;
+          missesByTopic.set(
+            item.subtopic_id,
+            (missesByTopic.get(item.subtopic_id) ?? 0) + 1,
+          );
+        }
+        if (ms > 65_000) timeSinks += 1;
+
         await recordResponse({
           item,
           choice: picked,
           correct: ok,
           idk: picked === null,
-          timeMs: timeSpentMs[item.id] ?? 35_000,
+          timeMs: ms,
           context: "mock",
           sessionId: sessionIdRef.current,
         });
       }
       const scaled = items.length > 0 ? Math.round((right / items.length) * 100) : 0;
       bySubject[s] = scaled;
+      minutesBySubject[s] = Math.max(1, Math.round(subjMs / 60_000));
       totalScore += scaled;
     }
+
+    const missedTopics = Array.from(missesByTopic.entries())
+      .map(([subtopicId, misses]) => ({
+        subtopicId,
+        name: subtopicNameById.get(subtopicId) ?? subtopicId,
+        misses,
+      }))
+      .sort((a, b) => b.misses - a.misses)
+      .slice(0, 4);
 
     recordMockAttempt({
       submitted_at: new Date().toISOString(),
       total_score: totalScore,
       subject_scores: bySubject,
     });
-    setLastResult({ total: totalScore, bySubject });
+    setLastResult({
+      preset: sessionIdRef.current.includes("-full-") ? "full" : "sprint",
+      total: totalScore,
+      bySubject,
+      minutesBySubject,
+      rushedErrors,
+      timeSinks,
+      missedTopics,
+    });
   }
 
   useEffect(() => {
@@ -556,10 +607,15 @@ export function MockScreen() {
         </div>
 
         {lastResult && (
-          <section className="space-y-3 rounded-xl border border-[#047857] bg-white p-5">
-            <div className="flex items-center gap-2 text-[#047857]">
-              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-bold">Latest Mock Score</h2>
+          <section className="space-y-4 rounded-xl border border-[#047857] bg-white p-5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[#047857]">
+                <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                <h2 className="text-base font-bold">Post-Mock Autopsy</h2>
+              </div>
+              <span className="rounded-md bg-[#E7F2EE] px-2.5 py-1 text-xs font-semibold text-[#064E3B]">
+                {lastResult.preset === "sprint" ? "Sprint Mock" : "Full CBT Mock"}
+              </span>
             </div>
             <p className="font-display text-3xl font-extrabold text-[#111827] tabular-nums">
               {lastResult.total} / 400
@@ -571,9 +627,52 @@ export function MockScreen() {
                   <p className="text-sm font-bold text-[#111827] tabular-nums">
                     {lastResult.bySubject[s] ?? 0} / 100
                   </p>
+                  <p className="text-[11px] text-[#4B5563] tabular-nums">
+                    ~{lastResult.minutesBySubject[s] ?? 1}m spent
+                  </p>
                 </div>
               ))}
             </div>
+
+            <div className="grid gap-2 border-t border-[#ECEAE3] pt-3 text-xs sm:grid-cols-2">
+              <div className="flex items-center gap-2 rounded-lg bg-[#FAF9F5] p-3">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                <span className="tabular-nums">
+                  <strong>{lastResult.rushedErrors}</strong> rushed error(s) (&lt; 12s)
+                </span>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg bg-[#FAF9F5] p-3">
+                <Clock className="h-4 w-4 shrink-0 text-[#064E3B]" aria-hidden="true" />
+                <span className="tabular-nums">
+                  <strong>{lastResult.timeSinks}</strong> question(s) took over 65s
+                </span>
+              </div>
+            </div>
+
+            {lastResult.missedTopics.length > 0 && (
+              <div className="space-y-2 border-t border-[#ECEAE3] pt-3">
+                <p className="text-xs font-bold text-[#111827]">
+                  Topics that cost you marks (fix next):
+                </p>
+                <div className="space-y-2">
+                  {lastResult.missedTopics.map((mt) => (
+                    <Link
+                      key={mt.subtopicId}
+                      to={`/practice?subtopic=${encodeURIComponent(mt.subtopicId)}`}
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-3 text-xs font-semibold text-[#111827] hover:border-[#064E3B]"
+                    >
+                      <span className="truncate">
+                        {mt.name} ({mt.misses} missed)
+                      </span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 text-[#064E3B]"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -587,14 +686,24 @@ export function MockScreen() {
               question pace, built-in calculator, 8-key shortcuts)
             </p>
           </div>
-          <button
-            type="button"
-            onClick={startMock}
-            className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[#064E3B] px-5 text-sm font-semibold text-white hover:bg-[#043B2D]"
-          >
-            <Play className="h-4 w-4 text-amber-300" aria-hidden="true" />
-            <span>Start Shuffled CBT Mock</span>
-          </button>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => startMock("sprint")}
+              className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#064E3B] px-5 text-sm font-semibold text-white hover:bg-[#043B2D]"
+            >
+              <Play className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              <span>Start Sprint Mock (~13 mins)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => startMock("full")}
+              className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#064E3B] bg-white px-5 text-sm font-semibold text-[#064E3B] hover:bg-[#EDF5F2]"
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              <span>Full CBT Simulation</span>
+            </button>
+          </div>
         </section>
 
         {mockAttempts.length > 0 && (

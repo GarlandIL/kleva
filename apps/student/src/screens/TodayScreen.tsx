@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   ClipboardList,
+  Clock,
   Flame,
   GraduationCap,
   Sparkles,
@@ -18,8 +19,9 @@ export function TodayScreen() {
     targetScore,
     diagnosedSubjects,
     selectedSubjects,
-    dailyMinutes,
     getTargetCourse,
+    getPrimaryRule,
+    getStudyPlan,
     getTodayMission,
     getPrediction,
     getStreakDays,
@@ -28,12 +30,16 @@ export function TodayScreen() {
   const mission = getTodayMission();
   const prediction = getPrediction();
   const course = getTargetCourse();
+  const primaryRule = getPrimaryRule();
+  const studyPlan = getStudyPlan();
   const streakDays = getStreakDays();
 
   const focusTopicNames = mission.focusSubtopics
     .map((id) => {
       const code = id.split(".")[0];
-      const pack = code ? useKlevaStore.getState().packs[code as keyof typeof SUBJECT_NAME_MAP] : undefined;
+      const pack = code
+        ? useKlevaStore.getState().packs[code as keyof typeof SUBJECT_NAME_MAP]
+        : undefined;
       return pack?.subtopics.find((s) => s.id === id)?.name ?? id;
     })
     .slice(0, 2);
@@ -51,7 +57,7 @@ export function TodayScreen() {
       key: "warmup",
       title: "Warm-up",
       detail: "Quick momentum items from stronger areas",
-      mins: Math.max(2, Math.round(mission.blocks.warmup.length * 1.2)),
+      mins: studyPlan.stageSplit.warmUp,
       count: mission.blocks.warmup.length,
       status: mission.blocks.warmup.length > 0 ? "active" : "done",
     },
@@ -61,8 +67,8 @@ export function TodayScreen() {
         focusTopicNames.length > 0
           ? `Main Focus: ${focusTopicNames[0]}`
           : "Main Focus",
-      detail: "Weak-topic remediation with speed tricks",
-      mins: Math.max(5, Math.round(mission.blocks.focus.length * 1.5)),
+      detail: "Weak-topic coaching with UTME speed tricks",
+      mins: studyPlan.stageSplit.mainFocus,
       count: mission.blocks.focus.length,
       priorityTag: "Prioritized Weakness",
       status: mission.blocks.warmup.length === 0 ? "active" : "upcoming",
@@ -71,15 +77,15 @@ export function TodayScreen() {
       key: "review",
       title: "Memory Review",
       detail: "Spaced repetition before recall fades",
-      mins: Math.max(3, Math.round(mission.blocks.review.length * 1.2)),
+      mins: studyPlan.stageSplit.memoryReview,
       count: mission.blocks.review.length,
       status: "upcoming",
     },
     {
       key: "stretch",
       title: "Stretch",
-      detail: "Exam-speed challenge questions",
-      mins: Math.max(3, Math.round(mission.blocks.stretch.length * 1.5)),
+      detail: "Timed 40s/question speed challenge",
+      mins: studyPlan.stageSplit.stretch,
       count: mission.blocks.stretch.length,
       status: "upcoming",
     },
@@ -91,19 +97,28 @@ export function TodayScreen() {
     <AppShell>
       <div className="space-y-6">
         <section className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DDD9CE] pb-5">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
               Today&apos;s Mission
             </h1>
             <p className="text-sm text-[#4B5563] tabular-nums">
-              {studentName ? `Hello, ${studentName}` : "UTME Study Plan"} (Target:{" "}
+              {studentName ? `Hello, ${studentName}` : "UTME Study Plan"} · Target:{" "}
               {targetScore}
-              {course ? ` for ${course.name}` : ""})
+              {course ? ` for ${course.name}` : ""}
+              {primaryRule ? ` at ${primaryRule.institution.short_name}` : ""}
             </p>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-[#B45309] tabular-nums">
-              <Flame className="h-3.5 w-3.5 text-[#D97706]" aria-hidden="true" />
-              <span>
-                {streakDays === 0 ? "Start day 1 today" : `${streakDays}-day study streak`}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-[#B45309] tabular-nums">
+                <Flame className="h-3.5 w-3.5 text-[#D97706]" aria-hidden="true" />
+                <span>
+                  {streakDays === 0 ? "Start day 1 today" : `${streakDays}-day study streak`}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#064E3B]/20 bg-[#E7F2EE] px-3 py-1 text-xs font-semibold text-[#064E3B] tabular-nums">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Needed daily: {studyPlan.minMinutesPerDay}-{studyPlan.maxMinutesPerDay} mins
+                </span>
               </span>
             </div>
           </div>
@@ -131,7 +146,8 @@ export function TodayScreen() {
                   Run your first subject checkup
                 </p>
                 <p className="text-xs text-[#4B5563]">
-                  Kleva pinpoints your weak topics best once you complete a quick checkup on{" "}
+                  Kleva pinpoints your weak topics and tailors your daily study minutes once
+                  you complete a quick checkup on{" "}
                   {selectedSubjects.map((s) => SUBJECT_NAME_MAP[s]).join(", ")}.
                 </p>
               </div>
@@ -223,7 +239,7 @@ export function TodayScreen() {
                 <p className="text-xs text-[#4B5563]">
                   {mission.suggestMock
                     ? "Recommended this week (8-key CBT)"
-                    : "Non-repeating 4-subject exam"}
+                    : "Sprint & Full 4-subject simulations"}
                 </p>
               </div>
             </div>
@@ -237,9 +253,9 @@ export function TodayScreen() {
             <div className="flex items-center gap-3">
               <GraduationCap className="h-5 w-5 text-[#064E3B]" aria-hidden="true" />
               <div>
-                <p className="text-sm font-bold text-[#111827]">Course &amp; Subjects</p>
+                <p className="text-sm font-bold text-[#111827]">Course &amp; University</p>
                 <p className="text-xs text-[#4B5563]">
-                  {selectedSubjects.join(", ")} ({dailyMinutes}m/day)
+                  {selectedSubjects.join(", ")} ({studyPlan.minMinutesPerDay}-{studyPlan.maxMinutesPerDay}m/day)
                 </p>
               </div>
             </div>

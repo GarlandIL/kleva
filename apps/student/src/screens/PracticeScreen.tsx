@@ -16,21 +16,166 @@ import {
 import type { Item, OptionKey } from "@kleva/content-schema";
 import { selectShuffledPoolItems } from "@kleva/engine";
 import { AppShell } from "../components/AppShell";
+import { MasteryBadge } from "../components/MasteryBadge";
 import { MathText } from "../components/MathText";
-import { SUBJECT_NAME_MAP, TOPIC_SUMMARIES } from "../data/catalog";
+import {
+  SUBJECT_NAME_MAP,
+  getConceptPrimerForSubtopic,
+  getSpeedTricksForSubject,
+} from "../data/catalog";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
 
 export function PracticeScreen() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const mode = searchParams.get("mode");
   const subtopicFilter = searchParams.get("subtopic");
+  const sessionParam = searchParams.get("session");
+  const inSession = Boolean(mode === "mission" || subtopicFilter || sessionParam === "free");
+
+  const { selectedSubjects, getWeaknesses } = useKlevaStore();
+  const [trickSubject, setTrickSubject] = useState(selectedSubjects[0] ?? "ENG");
+
+  if (!inSession) {
+    const weaknesses = getWeaknesses().slice(0, 4);
+    const speedTricks = getSpeedTricksForSubject(trickSubject).slice(0, 8);
+
+    return (
+      <AppShell>
+        <div className="min-w-0 max-w-full space-y-8 overflow-x-hidden">
+          <section className="space-y-2 border-b border-[#DDD9CE] pb-5">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#111827]">
+              Study &amp; UTME Speed Tricks
+            </h1>
+            <p className="text-sm text-[#4B5563]">
+              Fix weak topics with concept refreshers or sharpen exam speed shortcuts.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <Link
+                to="/practice?mode=mission"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#064E3B] px-4 text-xs font-semibold text-white hover:bg-[#043B2D]"
+              >
+                <span>Resume Today&apos;s Mission</span>
+                <ArrowRight className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/practice?session=free"
+                className="inline-flex min-h-11 items-center rounded-lg border border-[#DDD9CE] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#ECEAE3]"
+              >
+                Quick Shuffled Drill (10 Qs)
+              </Link>
+              <Link
+                to="/diagnostic"
+                className="inline-flex min-h-11 items-center rounded-lg border border-[#DDD9CE] bg-white px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#ECEAE3]"
+              >
+                Subject Checkup
+              </Link>
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-base font-bold text-[#111827]">
+              Priority Topics to Teach &amp; Practise
+            </h2>
+            <div className="grid min-w-0 gap-2.5 sm:grid-cols-2">
+              {weaknesses.map((w) => (
+                <Link
+                  key={w.subtopic_id}
+                  to={`/practice?subtopic=${encodeURIComponent(w.subtopic_id)}`}
+                  className="flex min-h-16 min-w-0 items-center justify-between gap-3 rounded-xl border border-[#DDD9CE] bg-white p-4 transition-colors hover:border-[#064E3B]"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <p className="truncate text-sm font-bold text-[#111827]">{w.name}</p>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
+                      <span>{SUBJECT_NAME_MAP[w.subject]}</span>
+                      <MasteryBadge band={w.band} />
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#064E3B]" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Zap className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
+                <h2 className="text-base font-bold text-[#111827]">
+                  UTME Speed Tricks Cheat Sheet
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedSubjects.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setTrickSubject(s)}
+                    className={`min-h-11 min-w-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold ${
+                      trickSubject === s
+                        ? "border-[#064E3B] bg-[#064E3B] text-white"
+                        : "border-[#DDD9CE] bg-white text-[#111827]"
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {speedTricks.length === 0 ? (
+              <p className="rounded-xl border border-[#DDD9CE] bg-white p-4 text-xs text-[#4B5563]">
+                Speed tricks for {SUBJECT_NAME_MAP[trickSubject]} appear inside worked
+                explanations as you drill items.
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {speedTricks.map((entry) => (
+                  <div
+                    key={entry.itemId}
+                    className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50/70 p-4"
+                  >
+                    <p className="text-xs font-bold text-[#B45309]">
+                      {entry.subtopicName}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#111827]">
+                      <MathText text={entry.trick} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      </AppShell>
+    );
+  }
+
+  const sessionKey = `${mode ?? ""}-${subtopicFilter ?? ""}-${sessionParam ?? ""}`;
+  return (
+    <PracticeSessionView
+      key={sessionKey}
+      mode={mode}
+      subtopicFilter={subtopicFilter}
+    />
+  );
+}
+
+function PracticeSessionView({
+  mode,
+  subtopicFilter,
+}: {
+  mode: string | null;
+  subtopicFilter: string | null;
+}) {
+  const navigate = useNavigate();
 
   const {
+    packs,
     responses,
     getTodayMission,
+    getWeaknesses,
     getAllItems,
     getPassageById,
     recordResponse,
@@ -38,17 +183,22 @@ export function PracticeScreen() {
   } = useKlevaStore();
 
   const [sessionQueue] = useState<{ item: Item; reason: string }[]>(() => {
-    const all = getAllItems();
+    const selectedAll = getAllItems();
+    const everyPackItem = Object.values(packs).flatMap((p) => p.items);
     const seenIds = new Set(responses.map((r) => r.item_id));
 
     if (subtopicFilter) {
-      const matching = all.filter(
+      const nonMock = everyPackItem.filter(
         (i) => i.subtopic_id === subtopicFilter && i.pool !== "mock",
       );
+      const pool =
+        nonMock.length > 0
+          ? nonMock
+          : everyPackItem.filter((i) => i.subtopic_id === subtopicFilter);
       const shuffled = selectShuffledPoolItems({
-        items: matching,
+        items: pool,
         seenItemIds: seenIds,
-        count: matching.length,
+        count: pool.length,
         seed: Date.now(),
       });
       return shuffled.map((item) => ({ item, reason: "Focused topic practice" }));
@@ -58,14 +208,14 @@ export function PracticeScreen() {
       const mission = getTodayMission();
       const mapped = mission.allItems
         .map((mi) => {
-          const full = all.find((x) => x.id === mi.item.id);
+          const full = selectedAll.find((x) => x.id === mi.item.id);
           return full ? { item: full, reason: mi.reason } : null;
         })
         .filter((x): x is { item: Item; reason: string } => x !== null);
       if (mapped.length > 0) return mapped;
     }
 
-    const nonMock = all.filter((i) => i.pool !== "mock");
+    const nonMock = selectedAll.filter((i) => i.pool !== "mock");
     return selectShuffledPoolItems({
       items: nonMock,
       seenItemIds: seenIds,
@@ -77,7 +227,12 @@ export function PracticeScreen() {
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<OptionKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [showSummary, setShowSummary] = useState(false);
+  const [showSummary, setShowSummary] = useState(() => {
+    const first = sessionQueue[0]?.item;
+    if (!first) return false;
+    const band = getWeaknesses().find((w) => w.subtopic_id === first.subtopic_id)?.band;
+    return !band || band === "weak" || band === "not_started";
+  });
   const [showReport, setShowReport] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -98,8 +253,8 @@ export function PracticeScreen() {
   }, [currentItem, submitted]);
 
   const summaryCard = useMemo(() => {
-    if (!currentItem) return undefined;
-    return TOPIC_SUMMARIES[currentItem.subtopic_id];
+    if (!currentItem) return null;
+    return getConceptPrimerForSubtopic(currentItem.subtopic_id, currentItem.subject);
   }, [currentItem]);
 
   const passage = useMemo(() => {

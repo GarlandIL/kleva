@@ -18,7 +18,7 @@ interface AppShellProps {
 
 const NAV_ITEMS = [
   { to: "/today", label: "Today", icon: CalendarCheck2 },
-  { to: "/diagnostic", label: "Checkup", icon: BookCheck },
+  { to: "/practice", label: "Study", icon: BookCheck },
   { to: "/mock", label: "Mock", icon: ClipboardList },
   { to: "/progress", label: "Report", icon: BarChart3 },
   { to: "/setup", label: "Advisor", icon: Compass },
@@ -32,7 +32,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F5F0] text-[#111827]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6F5F0] text-[#111827]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#064E3B] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -77,7 +77,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
         </aside>
       )}
 
-      <div className={!hideNav ? "md:pl-56" : ""}>
+      <div className={`min-w-0 max-w-full ${!hideNav ? "md:pl-56" : ""}`}>
         {!hideNav && (
           <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#DDD9CE] bg-[#F6F5F0]/95 px-4 backdrop-blur-xs md:hidden">
             <KlevaLogo size={26} />
@@ -91,7 +91,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
 
         <main
           id="main-content"
-          className={`mx-auto w-full ${
+          className={`mx-auto w-full min-w-0 max-w-full ${
             hideNav ? "max-w-5xl" : "max-w-3xl pb-24 md:pb-12"
           } px-4 py-6 sm:px-6`}
         >

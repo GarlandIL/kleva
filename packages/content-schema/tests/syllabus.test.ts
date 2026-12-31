@@ -5,12 +5,14 @@ import { describe, expect, it } from "vitest";
 import {
   ALL_SUBJECT_CODES,
   CourseCatalogSchema,
+  InstitutionCatalogSchema,
   SubjectSyllabusSchema,
 } from "../src/index.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const syllabusDir = resolve(__dirname, "../../../content/syllabus");
 const coursesFile = resolve(__dirname, "../../../content/courses/ibass.json");
+const institutionsFile = resolve(__dirname, "../../../content/courses/institutions.json");
 
 describe("syllabus & IBASS course catalog JSON files", () => {
   const files = readdirSync(syllabusDir).filter((f) => f.endsWith(".json"));
@@ -45,9 +47,28 @@ describe("syllabus & IBASS course catalog JSON files", () => {
     });
   }
 
-  it("validates content/courses/ibass.json against CourseCatalogSchema", () => {
-    const raw = JSON.parse(readFileSync(coursesFile, "utf8"));
-    const parsed = CourseCatalogSchema.safeParse(raw);
-    expect(parsed.success, parsed.success ? "" : parsed.error.message).toBe(true);
+  it("validates content/courses/ibass.json and institutions.json with referential integrity", () => {
+    const rawCourses = JSON.parse(readFileSync(coursesFile, "utf8"));
+    const parsedCourses = CourseCatalogSchema.safeParse(rawCourses);
+    expect(parsedCourses.success, parsedCourses.success ? "" : parsedCourses.error.message).toBe(true);
+    if (!parsedCourses.success) return;
+
+    const courseIds = new Set(parsedCourses.data.courses.map((c) => c.id));
+    const rawInst = JSON.parse(readFileSync(institutionsFile, "utf8"));
+    const parsedInst = InstitutionCatalogSchema.safeParse(rawInst);
+    expect(parsedInst.success, parsedInst.success ? "" : parsedInst.error.message).toBe(true);
+    if (!parsedInst.success) return;
+
+    for (const inst of parsedInst.data.institutions) {
+      for (const cid of inst.offers_course_ids) {
+        expect(courseIds.has(cid), `${inst.id} references unknown course ${cid}`).toBe(true);
+      }
+      for (const ov of inst.course_overrides) {
+        expect(
+          inst.offers_course_ids.includes(ov.course_id),
+          `${inst.id} override ${ov.course_id} missing from offers_course_ids`,
+        ).toBe(true);
+      }
+    }
   });
 });

@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 interface KlevaLogoProps {
   size?: number;
   showWordmark?: boolean;
@@ -11,9 +9,6 @@ export function KlevaLogo({
   showWordmark = true,
   className = "",
 }: KlevaLogoProps) {
-  const uid = useId().replace(/:/g, "");
-  const maskId = `kleva-cut-${uid}`;
-
   return (
     <div className={`inline-flex items-center gap-2 ${className}`} translate="no">
       <svg
@@ -25,27 +20,23 @@ export function KlevaLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        <defs>
-          <mask id={maskId}>
-            <rect x="0" y="0" width="36" height="36" fill="white" />
-            <path
-              d="M6.5 25.5L22.5 9.5"
-              stroke="black"
-              strokeWidth="6.4"
-              strokeLinecap="butt"
-            />
-          </mask>
-        </defs>
+        {/* Left emerald pillar, clipped cleanly above diagonal gap */}
+        <polygon points="5.5,6.5 11.5,6.5 11.5,16.5 5.5,22.5" fill="#065F46" />
+        <polygon points="5.5,6.5 11.5,6.5 11.5,16.5" fill="#044736" />
 
-        <g mask={`url(#${maskId})`}>
-          <path d="M8.5 8.5L14 6.2V29.5H8.5V8.5Z" fill="#064E3B" />
-          <path d="M15.2 19.6L19.4 16L28.2 29.5H21.8L15.2 19.6Z" fill="#064E3B" />
-        </g>
-
-        <path
-          d="M6.2 23.8L20.8 9.2L18.4 6.8L29.2 4.6L27 15.4L24.6 13L9.8 27.6L6.2 23.8Z"
-          fill="#D97706"
+        {/* Ascending amber arrow with two-tone spine bevel */}
+        <polygon
+          points="5.5,25.8 21.2,10.1 17.3,6.2 31.2,4.5 29.5,18.4 25.6,14.5 8.6,31.5 5.5,31.5"
+          fill="#E28308"
         />
+        <polygon
+          points="5.5,30.2 31.2,4.5 29.5,18.4 25.6,14.5 8.6,31.5 5.5,31.5"
+          fill="#B85D07"
+        />
+
+        {/* Lower-right emerald K leg, aligned flat on baseline */}
+        <polygon points="17,26.1 21.2,21.9 30.8,31.5 22.4,31.5" fill="#065F46" />
+        <polygon points="21.2,21.9 30.8,31.5 25.5,31.5" fill="#034433" />
       </svg>
 
       {showWordmark && (

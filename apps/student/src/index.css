@@ -38,6 +38,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-feature-settings: "cv02", "cv03", "cv04";
+  overflow-x: clip;
 }
 
 h1,

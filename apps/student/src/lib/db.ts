@@ -1,6 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import type {
   ContentPack,
+  NigerianState,
   ResponseEvent,
   SubjectCode,
 } from "@kleva/content-schema";
@@ -11,9 +12,12 @@ export interface LocalProfile {
   user_id: string | null;
   student_name?: string;
   target_course_id?: string | null;
+  target_institution_ids?: string[];
+  state_of_origin?: NigerianState | null;
   subjects: SubjectCode[];
   target_score: number;
   daily_minutes: number;
+  constrained_daily_minutes?: number | null;
   exam_date: string;
   olevel_grades?: OLevelGrade[];
   updated_at: string;

@@ -356,6 +356,85 @@
       "cutoff_competitive": 175,
       "cutoff_premier": 195,
       "notes": "Pick the exact subject you intend to teach plus two supporting sciences."
+    },
+    {
+      "id": "PET_ENGR",
+      "name": "Petroleum & Gas Engineering",
+      "faculty": "Engineering & Technology",
+      "compulsory_subjects": ["ENG", "MTH", "PHY", "CHM"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Further Maths or Biology/Technical Drawing"],
+      "cutoff_min": 185,
+      "cutoff_competitive": 225,
+      "cutoff_premier": 255,
+      "notes": "Offered only at select federal, Niger Delta, and specialized universities such as UNIPORT, FUTO, UI, UNILAG, UNIBEN, FUPRE, and Covenant."
+    },
+    {
+      "id": "DENTISTRY",
+      "name": "Dentistry & Dental Surgery (BDS)",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "PHY", "CHM", "BIO"],
+      "elective_slots": [],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"],
+      "cutoff_min": 200,
+      "cutoff_competitive": 250,
+      "cutoff_premier": 270,
+      "notes": "Accredited only at select teaching-hospital universities (UI, UNILAG, OAU, UNIBEN, UNN, UNIPORT, UNICAL, BUK, LASU, UNIMAID, UNIJOS)."
+    },
+    {
+      "id": "CYBER_SEC",
+      "name": "Cybersecurity & Data Science",
+      "faculty": "Engineering & Technology",
+      "compulsory_subjects": ["ENG", "MTH", "PHY"],
+      "elective_slots": [
+        {
+          "label": "3rd Elective",
+          "options": ["CHM", "CSC", "BIO", "ECO", "GEO"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics", "Chemistry", "1 other Science or Computing credit"],
+      "cutoff_min": 180,
+      "cutoff_competitive": 215,
+      "cutoff_premier": 245,
+      "notes": "Strongly established at universities of technology and modern federal/private hubs (FUTA, FUTO, FUTMINNA, ABU, UNILORIN, BUK, BABCOCK, COVENANT)."
+    },
+    {
+      "id": "PUBLIC_HEALTH",
+      "name": "Public Health",
+      "faculty": "Health Sciences",
+      "compulsory_subjects": ["ENG", "BIO", "CHM"],
+      "elective_slots": [
+        {
+          "label": "3rd Health Science",
+          "options": ["PHY", "MTH"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Biology", "Chemistry", "Physics"],
+      "cutoff_min": 175,
+      "cutoff_competitive": 210,
+      "cutoff_premier": 235,
+      "notes": "A practical health-sciences pathway offered at FUTO, UNICAL, UNIUYO, DELSU, BABCOCK, ABUAD, UNILORIN, and UNIPORT."
+    },
+    {
+      "id": "STATISTICS",
+      "name": "Statistics & Quantitative Analytics",
+      "faculty": "Sciences",
+      "compulsory_subjects": ["ENG", "MTH"],
+      "elective_slots": [
+        {
+          "label": "2nd Quantitative Subject",
+          "options": ["PHY", "ECO", "CHM", "CSC"]
+        },
+        {
+          "label": "3rd Analytical Subject",
+          "options": ["CHM", "GEO", "BIO", "ECO", "GOV"]
+        }
+      ],
+      "olevel_requirements": ["English Language", "Mathematics", "Physics or Economics", "2 other Science or Social Science credits"],
+      "cutoff_min": 165,
+      "cutoff_competitive": 195,
+      "cutoff_premier": 220,
+      "notes": "Smart quantitative alternative to Computer Science and Economics with lower cut-off competition and flexible Physics or Economics combinations."
     }
   ]
 }

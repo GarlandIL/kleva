@@ -1,10 +1,12 @@
 import {
   CourseCatalogSchema,
+  InstitutionCatalogSchema,
   SUBJECT_CATALOG,
   SUBJECT_NAME_MAP,
   SubjectSyllabusSchema,
   type ContentPack,
   type CourseRequirement,
+  type Institution,
   type Item,
   type Passage,
   type SubjectCode,
@@ -13,6 +15,7 @@ import {
 } from "@kleva/content-schema";
 import type { SubtopicMeta } from "@kleva/engine";
 import ibassRaw from "../../../../content/courses/ibass.json";
+import institutionsRaw from "../../../../content/courses/institutions.json";
 
 export interface TopicSummaryCard {
   subtopic_id: SubtopicId;
@@ -41,6 +44,9 @@ const bankModules = import.meta.glob<BankJsonFile>(
 
 export const IBASS_COURSES: readonly CourseRequirement[] =
   CourseCatalogSchema.parse(ibassRaw).courses;
+
+export const NIGERIAN_INSTITUTIONS: readonly Institution[] =
+  InstitutionCatalogSchema.parse(institutionsRaw).institutions;
 
 export const SYLLABI_BY_SUBJECT: Record<SubjectCode, SubjectSyllabus> = (() => {
   const map = {} as Record<SubjectCode, SubjectSyllabus>;
@@ -167,6 +173,61 @@ export function getSubtopicMetaList(subjects: readonly SubjectCode[]): SubtopicM
       prereqs: s.prereqs,
     })),
   );
+}
+
+export interface SpeedTrickEntry {
+  itemId: string;
+  subtopicId: SubtopicId;
+  subtopicName: string;
+  trick: string;
+  promptSnippet: string;
+}
+
+export function getSpeedTricksForSubject(subject: SubjectCode): SpeedTrickEntry[] {
+  const pack = PACKS_BY_SUBJECT[subject];
+  const subNameById = new Map(pack.subtopics.map((s) => [s.id, s.name]));
+  const entries: SpeedTrickEntry[] = [];
+  for (const item of pack.items) {
+    if (item.explanation.speed_trick) {
+      entries.push({
+        itemId: item.id,
+        subtopicId: item.subtopic_id,
+        subtopicName: subNameById.get(item.subtopic_id) ?? item.subtopic_id,
+        trick: item.explanation.speed_trick,
+        promptSnippet: item.stem.slice(0, 120),
+      });
+    }
+  }
+  return entries;
+}
+
+export function getConceptPrimerForSubtopic(
+  subtopicId: SubtopicId,
+  subject: SubjectCode,
+): TopicSummaryCard | null {
+  if (TOPIC_SUMMARIES[subtopicId]) {
+    return TOPIC_SUMMARIES[subtopicId];
+  }
+  const pack = PACKS_BY_SUBJECT[subject];
+  const sub = pack.subtopics.find((s) => s.id === subtopicId);
+  const sample = pack.items.find((i) => i.subtopic_id === subtopicId);
+  if (!sub || !sample) return null;
+
+  return {
+    subtopic_id: subtopicId,
+    title: sub.name,
+    whatItIs: `Core JAMB syllabus area under ${sub.topic_name} (${Math.round(sub.jamb_weight * 100)}% subject weight).`,
+    keyRule:
+      sample.explanation.speed_trick ??
+      sample.explanation.key_idea ??
+      sample.explanation.steps[0] ??
+      "",
+    workedExample: `${sample.stem} Correct option ${sample.answer}: ${sample.options[sample.answer]}`,
+    commonTraps: Object.entries(sample.explanation.why_not)
+      .filter(([opt, reason]) => opt !== sample.answer && Boolean(reason))
+      .map(([opt, reason]) => `Option ${opt} trap: ${reason}`)
+      .slice(0, 2),
+  };
 }
 
 export { SUBJECT_CATALOG, SUBJECT_NAME_MAP };

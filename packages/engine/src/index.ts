@@ -6,3 +6,5 @@ export * from "./diagnostic.js";
 export * from "./mission.js";
 export * from "./pool.js";
 export * from "./courses.js";
+export * from "./advisor.js";
+export * from "./studyPlan.js";

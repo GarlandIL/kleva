@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { ALL_SUBJECT_CODES, ContentPackSchema } from "@kleva/content-schema";
 import { predictUtmeScore, type SubjectCode, type SubtopicMeta } from "@kleva/engine";
-import { IBASS_COURSES, PACKS_BY_SUBJECT } from "../src/data/catalog.js";
+import {
+  IBASS_COURSES,
+  NIGERIAN_INSTITUTIONS,
+  PACKS_BY_SUBJECT,
+  getSpeedTricksForSubject,
+} from "../src/data/catalog.js";
+import { useKlevaStore } from "../src/store/useKlevaStore.js";
 
 describe("student catalog, all 25 packs & engine integration", () => {
   it("loads and validates packs for all 25 official JAMB UTME subjects", () => {
@@ -15,9 +21,29 @@ describe("student catalog, all 25 packs & engine integration", () => {
     expect(PACKS_BY_SUBJECT.MTH.items.length).toBeGreaterThanOrEqual(40);
   });
 
-  it("loads IBASS course combinations", () => {
-    expect(IBASS_COURSES.length).toBeGreaterThanOrEqual(15);
+  it("loads IBASS courses, Nigerian institutions, and speed tricks", () => {
+    expect(IBASS_COURSES.length).toBeGreaterThanOrEqual(20);
     expect(IBASS_COURSES.some((c) => c.id === "MBBS")).toBe(true);
+    expect(NIGERIAN_INSTITUTIONS.length).toBeGreaterThanOrEqual(25);
+    expect(getSpeedTricksForSubject("MTH").length).toBeGreaterThan(0);
+  });
+
+  it("prescribes daily study range and evaluates university quota fits via store", async () => {
+    await useKlevaStore.getState().saveSetup({
+      studentName: "Chidi",
+      targetCourseId: "CSC",
+      targetInstitutionIds: ["UNILAG", "LASU"],
+      stateOfOrigin: "Lagos",
+      subjects: ["ENG", "MTH", "PHY", "CHM"],
+      targetScore: 250,
+      weeksToExam: 8,
+    });
+    const plan = useKlevaStore.getState().getStudyPlan();
+    const fits = useKlevaStore.getState().getUniversityFits();
+    expect(plan.minMinutesPerDay).toBeGreaterThanOrEqual(20);
+    expect(plan.maxMinutesPerDay).toBeGreaterThan(plan.minMinutesPerDay);
+    expect(fits).toHaveLength(2);
+    expect(fits[0]?.rule.quotaBracket).toBe("catchment");
   });
 
   it("computes baseline prediction for 4 subjects", () => {
