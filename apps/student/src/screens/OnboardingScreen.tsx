@@ -4,6 +4,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Compass,
   GraduationCap,
@@ -11,7 +12,6 @@ import {
   Lock,
   Search,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   NIGERIAN_STATES,
@@ -37,9 +37,12 @@ import {
 } from "@kleva/engine";
 import { KlevaLogo } from "../components/KlevaLogo";
 import {
+  SubjectStreamPicker,
+  type ElectiveStream,
+} from "../components/SubjectStreamPicker";
+import {
   IBASS_COURSES,
   NIGERIAN_INSTITUTIONS,
-  SUBJECT_CATALOG,
   SUBJECT_NAME_MAP,
 } from "../data/catalog";
 import {
@@ -48,14 +51,25 @@ import {
 } from "../lib/aiAdvisor";
 import { useKlevaStore } from "../store/useKlevaStore";
 
+type SetupPath = "course" | "discover" | "subjects";
+
 type SetupStep =
   | "intent"
   | "course"
   | "universities"
-  | "discover_input"
+  | "discover_career"
+  | "discover_subjects"
+  | "discover_school_fit"
   | "discover_results"
   | "subjects"
   | "plan";
+
+function inferInitialStream(areas: readonly CareerAreaId[]): ElectiveStream {
+  const primary = areas[0];
+  if (primary === "business") return "commercial";
+  if (primary === "law_media" || primary === "education") return "arts";
+  return "science";
+}
 
 const FACULTY_CHIPS: readonly ("All" | CourseFaculty)[] = [
   "All",
@@ -88,6 +102,7 @@ export function OnboardingScreen() {
   } = useKlevaStore();
 
   const [step, setStep] = useState<SetupStep>("intent");
+  const [activePath, setActivePath] = useState<SetupPath>("course");
   const [navDir, setNavDir] = useState<"forward" | "back">("forward");
   const [name, setName] = useState(storedName);
   const [courseQuery, setCourseQuery] = useState("");
@@ -104,7 +119,7 @@ export function OnboardingScreen() {
 
   // Discovery Wizard state
   const [careerAreas, setCareerAreas] = useState<CareerAreaId[]>(["tech"]);
-  const [strongSubjects, setStrongSubjects] = useState<SubjectCode[]>([
+  const [strongSubjects, setStrongSubjects] = useState<Exclude<SubjectCode, "ENG">[]>([
     "MTH",
     "PHY",
     "CHM",
@@ -119,6 +134,9 @@ export function OnboardingScreen() {
   function goToStep(next: SetupStep, direction: "forward" | "back" = "forward") {
     setNavDir(direction);
     setStep(next);
+    if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
   }
 
   // Plan confirmation state
@@ -135,7 +153,12 @@ export function OnboardingScreen() {
   );
 
   const selectedInstitutions = useMemo(
-    () => NIGERIAN_INSTITUTIONS.filter((i) => selectedInstIds.includes(i.id)),
+    () =>
+      selectedInstIds
+        .map((id) => NIGERIAN_INSTITUTIONS.find((i) => i.id === id))
+        .filter(
+          (inst): inst is (typeof NIGERIAN_INSTITUTIONS)[number] => Boolean(inst),
+        ),
     [selectedInstIds],
   );
 
@@ -308,9 +331,15 @@ export function OnboardingScreen() {
 
   function toggleStrongSubject(code: Exclude<SubjectCode, "ENG">) {
     setStrongSubjects((prev) => {
-      if (prev.includes(code)) return prev.filter((c) => c !== code);
-      if (prev.length >= 3) return [...prev.slice(1), code];
-      return [...prev, code];
+      const next = prev.includes(code)
+        ? prev.filter((c) => c !== code)
+        : prev.length >= 3
+          ? [...prev.slice(1), code]
+          : [...prev, code];
+      if (next.includes("MTH")) {
+        setOlevelMathsOk(true);
+      }
+      return next;
     });
   }
 
@@ -340,26 +369,59 @@ export function OnboardingScreen() {
     navigate(destination);
   }
 
-  const stepNumber =
-    step === "intent"
-      ? 1
-      : step === "course" || step === "discover_input" || step === "subjects"
-        ? 1
-        : step === "universities" || step === "discover_results"
-          ? 2
-          : 3;
+  const stepProgress: { current: number; total: number } | null = (() => {
+    if (step === "intent") return null;
+    if (activePath === "discover") {
+      const map: Partial<Record<SetupStep, number>> = {
+        discover_career: 1,
+        discover_subjects: 2,
+        discover_school_fit: 3,
+        discover_results: 4,
+        plan: 5,
+      };
+      return { current: map[step] ?? 1, total: 5 };
+    }
+    if (activePath === "subjects") {
+      return { current: step === "plan" ? 2 : 1, total: 2 };
+    }
+    const courseMap: Partial<Record<SetupStep, number>> = {
+      course: 1,
+      universities: 2,
+      plan: 3,
+    };
+    return { current: courseMap[step] ?? 1, total: 3 };
+  })();
 
   function goBack() {
-    if (step === "course" || step === "discover_input" || step === "subjects") {
+    if (step === "course" || step === "discover_career" || step === "subjects") {
       goToStep("intent", "back");
     } else if (step === "universities") {
-      goToStep("course", "back");
+      goToStep(activePath === "subjects" ? "subjects" : "course", "back");
+    } else if (step === "discover_subjects") {
+      goToStep("discover_career", "back");
+    } else if (step === "discover_school_fit") {
+      goToStep("discover_subjects", "back");
     } else if (step === "discover_results") {
-      goToStep("discover_input", "back");
+      goToStep("discover_school_fit", "back");
     } else if (step === "plan") {
-      goToStep(selectedCourseId ? "universities" : "subjects", "back");
+      if (activePath === "discover") {
+        goToStep("discover_results", "back");
+      } else if (activePath === "subjects") {
+        goToStep("subjects", "back");
+      } else {
+        goToStep("universities", "back");
+      }
     }
   }
+
+  const electiveSubjects = useMemo(
+    () =>
+      subjects.filter(
+        (code): code is Exclude<SubjectCode, "ENG"> => code !== "ENG",
+      ),
+    [subjects],
+  );
+  const inferredDiscoveryStream = inferInitialStream(careerAreas);
 
   const firstSubject = subjects[0] ?? "ENG";
   const visibleUniversities =
@@ -388,9 +450,11 @@ export function OnboardingScreen() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-[#E7F2EE] px-2.5 py-1 text-xs font-semibold text-[#064E3B] tabular-nums">
-              Step {stepNumber} of 3
-            </span>
+            {stepProgress && (
+              <span className="rounded-md bg-[#E7F2EE] px-2.5 py-1 text-xs font-semibold text-[#064E3B] tabular-nums">
+                Step {stepProgress.current} of {stepProgress.total}
+              </span>
+            )}
             {hasCompletedSetup && (
               <Link
                 to="/today"
@@ -401,12 +465,16 @@ export function OnboardingScreen() {
             )}
           </div>
         </div>
-        <div className="h-1 w-full bg-[#ECEAE3]" aria-hidden="true">
-          <div
-            className="h-full bg-[#064E3B] transition-[width] duration-300 ease-out"
-            style={{ width: `${(stepNumber / 3) * 100}%` }}
-          />
-        </div>
+        {stepProgress && (
+          <div className="h-1 w-full bg-[#ECEAE3]" aria-hidden="true">
+            <div
+              className="h-full bg-[#064E3B] transition-[width] duration-300 ease-out"
+              style={{
+                width: `${(stepProgress.current / stepProgress.total) * 100}%`,
+              }}
+            />
+          </div>
+        )}
       </header>
 
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
@@ -445,7 +513,10 @@ export function OnboardingScreen() {
 
               <button
                 type="button"
-                onClick={() => goToStep("course", "forward")}
+                onClick={() => {
+                  setActivePath("course");
+                  goToStep("course", "forward");
+                }}
                 className="flex min-h-20 w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#DDD9CE] bg-white p-5 text-left transition-colors hover:border-[#064E3B]"
               >
                 <div className="space-y-1">
@@ -466,17 +537,20 @@ export function OnboardingScreen() {
 
               <button
                 type="button"
-                onClick={() => goToStep("discover_input", "forward")}
+                onClick={() => {
+                  setActivePath("discover");
+                  goToStep("discover_career", "forward");
+                }}
                 className="flex min-h-20 w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#DDD9CE] bg-white p-5 text-left transition-colors hover:border-[#064E3B]"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-base font-bold text-[#111827]">
-                    <Sparkles className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
-                    <span>Recommend courses and schools for me</span>
+                    <Compass className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
+                    <span>Recommend courses and universities for me</span>
                   </div>
                   <p className="text-xs leading-relaxed text-[#4B5563]">
-                    Share your strongest subjects, interests, and priorities, and Kleva will
-                    suggest realistic course and university matches.
+                    Walk through 3 quick choices (interests, strongest subjects, and school
+                    fit) to see realistic course and university matches.
                   </p>
                 </div>
                 <ArrowRight className="h-5 w-5 shrink-0 text-[#064E3B]" aria-hidden="true" />
@@ -486,10 +560,13 @@ export function OnboardingScreen() {
             <div className="pt-2 text-center">
               <button
                 type="button"
-                onClick={() => goToStep("subjects", "forward")}
+                onClick={() => {
+                  setActivePath("subjects");
+                  goToStep("subjects", "forward");
+                }}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#064E3B] hover:underline"
               >
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Already registered my 4 JAMB subjects</span>
               </button>
             </div>
@@ -569,7 +646,10 @@ export function OnboardingScreen() {
                   use Kleva&apos;s{" "}
                   <button
                     type="button"
-                    onClick={() => goToStep("discover_input", "forward")}
+                    onClick={() => {
+                      setActivePath("discover");
+                      goToStep("discover_career", "forward");
+                    }}
                     className="font-semibold text-[#064E3B] underline"
                   >
                     course recommender
@@ -795,103 +875,143 @@ export function OnboardingScreen() {
           </section>
         )}
 
-        {step === "discover_input" && (
-          <section className="space-y-7">
+        {step === "discover_career" && (
+          <section className="space-y-6">
             <div className="space-y-2">
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-                Let&apos;s find courses and universities that fit you.
+                Which career areas interest you?
               </h1>
               <p className="text-sm text-[#4B5563]">
-                Pick your areas of interest and up to 3 school subjects you handle best.
+                Pick 1 or 2 directions so Kleva narrows down degrees that fit your goals.
               </p>
             </div>
 
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold text-[#111827]">
-                1. Which career areas interest you? (Pick 1 or 2)
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {CAREER_AREAS.map((area) => {
-                  const active = careerAreas.includes(area.id);
-                  return (
-                    <button
-                      key={area.id}
-                      type="button"
-                      onClick={() => toggleCareerArea(area.id)}
-                      className={`min-h-14 cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
-                        active
-                          ? "border-[#064E3B] bg-[#EDF5F2]"
-                          : "border-[#DDD9CE] bg-white hover:border-[#064E3B]/50"
-                      }`}
-                    >
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {CAREER_AREAS.map((area) => {
+                const active = careerAreas.includes(area.id);
+                return (
+                  <button
+                    key={area.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleCareerArea(area.id)}
+                    className={`flex min-h-18 cursor-pointer items-start justify-between gap-3 rounded-xl border p-4 text-left transition-colors ${
+                      active
+                        ? "border-[#064E3B] bg-[#EDF5F2]"
+                        : "border-[#DDD9CE] bg-white hover:border-[#064E3B]/50"
+                    }`}
+                  >
+                    <div className="space-y-0.5">
                       <p className="text-sm font-bold text-[#111827]">{area.label}</p>
-                      <p className="text-xs text-[#4B5563]">{area.keywordHint}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold text-[#111827]">
-                2. Your 3 strongest subjects (besides Use of English)
-              </p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {SUBJECT_CATALOG.filter((s) => s.code !== "ENG").map((subj) => {
-                  const code = subj.code as Exclude<SubjectCode, "ENG">;
-                  const picked = strongSubjects.includes(code);
-                  return (
-                    <button
-                      key={subj.code}
-                      type="button"
-                      onClick={() => toggleStrongSubject(code)}
-                      className={`min-h-11 cursor-pointer rounded-lg border px-3 text-left text-xs font-semibold transition-colors ${
-                        picked
+                      <p className="text-xs leading-relaxed text-[#4B5563]">
+                        {area.keywordHint}
+                      </p>
+                    </div>
+                    <span
+                      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                        active
                           ? "border-[#064E3B] bg-[#064E3B] text-white"
-                          : "border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3]"
+                          : "border-[#DDD9CE] bg-white text-transparent"
                       }`}
                     >
-                      {subj.name}
-                    </button>
-                  );
-                })}
-              </div>
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="grid gap-4 rounded-xl border border-[#DDD9CE] bg-white p-4 sm:grid-cols-2">
-              <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => goToStep("discover_subjects", "forward")}
+              className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white hover:bg-[#043B2D]"
+            >
+              <span>Continue to Strongest Subjects</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </section>
+        )}
+
+        {step === "discover_subjects" && (
+          <section className="space-y-6">
+            <div className="space-y-2">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+                Which 3 school subjects are you strongest in?
+              </h1>
+              <p className="text-sm text-[#4B5563]">
+                Besides Use of English, pick up to 3 subjects you handle best. Switch tabs
+                or search across all 24 UTME electives.
+              </p>
+            </div>
+
+            <SubjectStreamPicker
+              key={inferredDiscoveryStream}
+              initialStream={inferredDiscoveryStream}
+              selected={strongSubjects}
+              onToggle={toggleStrongSubject}
+              maxSelection={3}
+              emptyHint="Pick at least 1 strong subject (up to 3)."
+            />
+
+            {!strongSubjects.includes("MTH") && (
+              <div className="space-y-2 rounded-xl border border-[#DDD9CE] bg-white p-4">
                 <p className="text-xs font-bold text-[#111827]">
-                  Comfort with Mathematics (for WAEC &amp; UTME)
+                  Comfort with Mathematics (for O&apos;Level &amp; degree rules)
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setOlevelMathsOk(true)}
-                    className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                    className={`min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold ${
                       olevelMathsOk
                         ? "border-[#064E3B] bg-[#064E3B] text-white"
                         : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
                     }`}
                   >
-                    Strong / Preparing Credit
+                    Preparing Maths Credit
                   </button>
                   <button
                     type="button"
                     onClick={() => setOlevelMathsOk(false)}
-                    className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                    className={`min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold ${
                       !olevelMathsOk
                         ? "border-[#064E3B] bg-[#064E3B] text-white"
                         : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
                     }`}
                   >
-                    Prefer Non-Maths
+                    Prefer Non-Maths Paths
                   </button>
                 </div>
               </div>
+            )}
 
+            <button
+              type="button"
+              disabled={strongSubjects.length === 0}
+              onClick={() => goToStep("discover_school_fit", "forward")}
+              className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white hover:bg-[#043B2D] disabled:opacity-40"
+            >
+              <span>Continue to University Fit</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </section>
+        )}
+
+        {step === "discover_school_fit" && (
+          <section className="space-y-6">
+            <div className="space-y-2">
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+                What kind of university fits you best?
+              </h1>
+              <p className="text-sm text-[#4B5563]">
+                Used to check your catchment or ELDS quota and rank realistic schools.
+              </p>
+            </div>
+
+            <div className="space-y-5 rounded-xl border border-[#DDD9CE] bg-white p-5">
               <label className="block space-y-1.5">
                 <span className="text-xs font-bold text-[#111827]">
-                  State of Origin (for Catchment &amp; ELDS)
+                  State of Origin (for Catchment &amp; ELDS quota)
                 </span>
                 <select
                   value={stateOfOrigin ?? ""}
@@ -900,7 +1020,7 @@ export function OnboardingScreen() {
                       e.target.value ? (e.target.value as NigerianState) : null,
                     )
                   }
-                  className="min-h-11 w-full rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-3 text-xs font-semibold text-[#111827]"
+                  className="min-h-11 w-full rounded-lg border border-[#DDD9CE] bg-[#FAF9F5] px-3 text-sm font-medium text-[#111827]"
                 >
                   <option value="">Any / Prefer not to say</option>
                   {NIGERIAN_STATES.map((st) => (
@@ -910,18 +1030,16 @@ export function OnboardingScreen() {
                   ))}
                 </select>
               </label>
-            </div>
 
-            <div className="space-y-4 rounded-xl border border-[#DDD9CE] bg-white p-4">
-              <div className="space-y-2">
+              <div className="space-y-2 border-t border-[#ECEAE3] pt-4">
                 <p className="text-xs font-bold text-[#111827]">Tuition Budget Comfort</p>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {(
                     [
                       { id: "any", label: "Any Budget" },
-                      { id: "federal_low", label: "Federal (Lowest fees)" },
+                      { id: "federal_low", label: "Federal (Lowest)" },
                       { id: "state_moderate", label: "Federal or State" },
-                      { id: "private", label: "Private Open Merit" },
+                      { id: "private", label: "Private Merit" },
                     ] as const
                   ).map((opt) => (
                     <button
@@ -933,7 +1051,7 @@ export function OnboardingScreen() {
                         else if (opt.id === "private") setPreferredTier("Private");
                         else setPreferredTier("Any");
                       }}
-                      className={`min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold ${
+                      className={`min-h-11 cursor-pointer rounded-lg border px-2.5 text-xs font-semibold ${
                         budgetTier === opt.id
                           ? "border-[#064E3B] bg-[#064E3B] text-white"
                           : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
@@ -945,7 +1063,7 @@ export function OnboardingScreen() {
                 </div>
               </div>
 
-              <div className="grid gap-4 border-t border-[#ECEAE3] pt-3 sm:grid-cols-2">
+              <div className="grid gap-4 border-t border-[#ECEAE3] pt-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <p className="text-xs font-bold text-[#111827]">
                     Academic Calendar Priority
@@ -1125,40 +1243,21 @@ export function OnboardingScreen() {
           <section className="space-y-6">
             <div className="space-y-2">
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-                Select your 4 registered UTME subjects
+                Select your 3 UTME electives
               </h1>
               <p className="text-sm text-[#4B5563]">
-                Use of English is compulsory nationwide. Pick 3 electives across all 24
-                remaining subjects to see which courses you qualify for.
+                Use of English is compulsory nationwide. Browse by stream or search to
+                pick your 3 remaining subjects.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div className="flex min-h-11 items-center justify-between rounded-lg border border-[#064E3B] bg-[#EDF5F2] px-3 text-xs font-semibold text-[#064E3B]">
-                <span>Use of English</span>
-                <span>Required</span>
-              </div>
-
-              {SUBJECT_CATALOG.filter((s) => s.code !== "ENG").map((subj) => {
-                const code = subj.code as Exclude<SubjectCode, "ENG">;
-                const checked = subjects.includes(code);
-                return (
-                  <button
-                    key={subj.code}
-                    type="button"
-                    onClick={() => toggleCustomSubject(code)}
-                    className={`flex min-h-11 cursor-pointer items-center justify-between rounded-lg border px-3 text-left text-xs font-semibold transition-colors ${
-                      checked
-                        ? "border-[#064E3B] bg-[#064E3B] text-white"
-                        : "border-[#DDD9CE] bg-white text-[#111827] hover:bg-[#ECEAE3]"
-                    }`}
-                  >
-                    <span>{subj.name}</span>
-                    {checked && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                  </button>
-                );
-              })}
-            </div>
+            <SubjectStreamPicker
+              selected={electiveSubjects}
+              onToggle={toggleCustomSubject}
+              maxSelection={3}
+              showCompulsoryEnglish
+              emptyHint="Pick 3 electives below to see matching degree courses."
+            />
 
             <div className="space-y-2 rounded-xl border border-[#DDD9CE] bg-white p-4">
               <p className="text-xs font-bold text-[#111827] tabular-nums">
@@ -1173,6 +1272,7 @@ export function OnboardingScreen() {
                     onClick={() => {
                       setSelectedCourseId(c.id);
                       setTargetScore(c.cutoff_competitive);
+                      setActivePath("course");
                       goToStep("universities", "forward");
                     }}
                     className="min-h-11 cursor-pointer rounded-md border border-[#DDD9CE] bg-[#FAF9F5] px-2.5 text-xs font-medium text-[#111827] hover:border-[#064E3B]"
@@ -1216,12 +1316,15 @@ export function OnboardingScreen() {
               <p className="text-sm text-[#4B5563]">
                 {selectedCourse ? selectedCourse.name : "Custom UTME Track"}
                 {primaryRule
-                  ? ` at ${primaryRule.institution.short_name} (${primaryRule.quotaLabel})`
+                  ? ` at ${primaryRule.institution.short_name}, ${primaryRule.quotaLabel}`
                   : ""}
                 .{" "}
                 <button
                   type="button"
-                  onClick={() => goToStep("course", "back")}
+                  onClick={() => {
+                    setActivePath("course");
+                    goToStep("course", "back");
+                  }}
                   className="cursor-pointer font-semibold text-[#064E3B] underline"
                 >
                   Change course or school
