@@ -13,9 +13,10 @@ import {
   XCircle,
   Zap,
 } from "lucide-react";
-import type { Item, OptionKey } from "@kleva/content-schema";
+import type { InteractiveLesson, Item, OptionKey } from "@kleva/content-schema";
 import { selectShuffledPoolItems } from "@kleva/engine";
 import { AppShell } from "../components/AppShell";
+import { InteractiveLessonDeck } from "../components/InteractiveLessonDeck";
 import { MasteryBadge } from "../components/MasteryBadge";
 import { MathText } from "../components/MathText";
 import {
@@ -23,6 +24,10 @@ import {
   getConceptPrimerForSubtopic,
   getSpeedTricksForSubject,
 } from "../data/catalog";
+import {
+  generateDynamicAiLesson,
+  getLocalInteractiveLesson,
+} from "../lib/lessons";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
@@ -32,6 +37,7 @@ export function PracticeScreen() {
   const mode = searchParams.get("mode");
   const subtopicFilter = searchParams.get("subtopic");
   const sessionParam = searchParams.get("session");
+  const learnParam = searchParams.get("learn") === "1";
   const inSession = Boolean(mode === "mission" || subtopicFilter || sessionParam === "free");
 
   const { selectedSubjects, getWeaknesses } = useKlevaStore();
@@ -152,12 +158,13 @@ export function PracticeScreen() {
     );
   }
 
-  const sessionKey = `${mode ?? ""}-${subtopicFilter ?? ""}-${sessionParam ?? ""}`;
+  const sessionKey = `${mode ?? ""}-${subtopicFilter ?? ""}-${sessionParam ?? ""}-${learnParam ? "1" : "0"}`;
   return (
     <PracticeSessionView
       key={sessionKey}
       mode={mode}
       subtopicFilter={subtopicFilter}
+      forceLearn={learnParam}
     />
   );
 }
@@ -165,9 +172,11 @@ export function PracticeScreen() {
 function PracticeSessionView({
   mode,
   subtopicFilter,
+  forceLearn,
 }: {
   mode: string | null;
   subtopicFilter: string | null;
+  forceLearn: boolean;
 }) {
   const navigate = useNavigate();
 
@@ -227,12 +236,17 @@ function PracticeSessionView({
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<OptionKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [showSummary, setShowSummary] = useState(() => {
+  const [showLessonClass, setShowLessonClass] = useState(() => {
+    if (forceLearn) return true;
+    if (!subtopicFilter) return false;
     const first = sessionQueue[0]?.item;
     if (!first) return false;
     const band = getWeaknesses().find((w) => w.subtopic_id === first.subtopic_id)?.band;
     return !band || band === "weak" || band === "not_started";
   });
+  const [aiLessonOverride, setAiLessonOverride] = useState<InteractiveLesson | null>(null);
+  const [refreshingAiLesson, setRefreshingAiLesson] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
   const [showReport, setShowReport] = useState(false);
   const [reportSaved, setReportSaved] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -245,12 +259,33 @@ function PracticeSessionView({
   const currentItem = currentEntry?.item;
 
   useEffect(() => {
-    if (!currentItem || submitted) return;
+    if (!currentItem || submitted || showLessonClass) return;
     const id = window.setInterval(() => {
       setItemSeconds((s) => s + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [currentItem, submitted]);
+  }, [currentItem, submitted, showLessonClass]);
+
+  const activeLesson = useMemo(() => {
+    if (!currentItem) return null;
+    if (aiLessonOverride && aiLessonOverride.subtopic_id === currentItem.subtopic_id) {
+      return aiLessonOverride;
+    }
+    return getLocalInteractiveLesson(currentItem.subtopic_id, currentItem.subject);
+  }, [currentItem, aiLessonOverride]);
+
+  async function handleRefreshAiLesson() {
+    if (!currentItem) return;
+    setRefreshingAiLesson(true);
+    const fresh = await generateDynamicAiLesson({
+      subject: currentItem.subject,
+      subtopicId: currentItem.subtopic_id,
+    });
+    if (fresh) {
+      setAiLessonOverride(fresh);
+    }
+    setRefreshingAiLesson(false);
+  }
 
   const summaryCard = useMemo(() => {
     if (!currentItem) return null;
@@ -369,6 +404,38 @@ function PracticeSessionView({
 
   const isCorrect = submitted && chosen === currentItem.answer;
 
+  if (showLessonClass && activeLesson) {
+    return (
+      <AppShell hideNav>
+        <div className="mx-auto max-w-3xl space-y-5">
+          <div className="flex items-center justify-between gap-3 border-b border-[#DDD9CE] pb-4">
+            <Link
+              to="/practice"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#4B5563] hover:text-[#111827]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Back to Study</span>
+            </Link>
+            <span className="text-xs font-semibold text-[#4B5563]">
+              {SUBJECT_NAME_MAP[currentItem.subject]} Mini-Class
+            </span>
+          </div>
+
+          <InteractiveLessonDeck
+            lesson={activeLesson}
+            onStartPractice={() => {
+              setShowLessonClass(false);
+              setItemSeconds(0);
+              startRef.current = Date.now();
+            }}
+            onRefreshAi={handleRefreshAiLesson}
+            refreshingAi={refreshingAiLesson}
+          />
+        </div>
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell hideNav>
       <div className="mx-auto max-w-3xl space-y-5">
@@ -388,16 +455,26 @@ function PracticeSessionView({
             </p>
           </div>
 
-          <span
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums ${
-              itemSeconds > 40
-                ? "bg-amber-50 text-[#B45309]"
-                : "bg-[#ECEAE3] text-[#111827]"
-            }`}
-          >
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            {itemSeconds}s
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowLessonClass(true)}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-[#DDD9CE] bg-white px-3 text-xs font-semibold text-[#064E3B] hover:bg-[#EDF5F2]"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Class</span>
+            </button>
+            <span
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums ${
+                itemSeconds > 40
+                  ? "bg-amber-50 text-[#B45309]"
+                  : "bg-[#ECEAE3] text-[#111827]"
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              {itemSeconds}s
+            </span>
+          </div>
         </div>
 
         {summaryCard && (

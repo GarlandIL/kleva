@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "subtopic_id": "MTH.NUM.INDICES",
+      "subject": "MTH",
+      "title": "Laws of Indices & Exponential Equations",
+      "intuition": "An exponent tells you how many times a base multiplies itself. Nearly every JAMB indices question collapses quickly once you rewrite composite numbers like $8, 9, 27, 32,$ or $125$ in prime bases ($2, 3, 5$).",
+      "core_rule": "$a^m \\times a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$, $a^{-n} = \\frac{1}{a^n}$, and $a^{p/q} = (\\sqrt[q]{a})^p$.",
+      "guided_example": {
+        "prompt": "Solve for $x$: $2^{2x-1} = 8^{x-2}$.",
+        "steps": [
+          {
+            "title": "Match both sides to the same prime base",
+            "explanation": "Rewrite $8$ as $2^3$, giving $2^{2x-1} = (2^3)^{x-2}$.",
+            "check_prompt": "What is $(2^3)^{x-2}$ when you multiply exponents?",
+            "check_answer": "$2^{3x-6}$"
+          },
+          {
+            "title": "Equate the exponents cleanly",
+            "explanation": "Since bases match ($2$), set $2x - 1 = 3x - 6$.",
+            "check_prompt": "What value of $x$ balances $2x - 1 = 3x - 6$?",
+            "check_answer": "$x = 5$"
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "Evaluate $27^{-2/3}$ without a calculator.",
+        "options": {
+          "A": "$-9$",
+          "B": "$\\frac{1}{9}$",
+          "C": "$9$",
+          "D": "$-\\frac{1}{9}$"
+        },
+        "answer": "B",
+        "hint": "A negative exponent means reciprocal (flip the fraction), NOT a negative number!"
+      },
+      "speed_trick": "Never raise to the top power before taking the root. Take the cube root of $27$ first ($3$), square it ($9$), then flip for the minus sign ($1/9$).",
+      "common_traps": [
+        "Thinking $27^{-2/3}$ produces a negative answer (minus exponent only means $1 / a^n$).",
+        "Forgetting to multiply BOTH terms when expanding $(2^3)^{x-2}$."
+      ]
+    },
+    {
+      "subtopic_id": "ENG.STRUCT.CONCORD",
+      "subject": "ENG",
+      "title": "Concord & Subject-Verb Agreement",
+      "intuition": "JAMB hides the real subject of a sentence by inserting distracting prepositional phrases like 'along with', 'in addition to', or 'of the students' right before the verb.",
+      "core_rule": "Phrases joined by 'as well as', 'together with', or 'accompanied by' follow the FIRST subject; 'neither...nor' and 'either...or' follow the CLOSER subject.",
+      "guided_example": {
+        "prompt": "Choose the right verb: The principal, together with all the prefects, ___ at the gate.",
+        "steps": [
+          {
+            "title": "Cross out the parenthetical phrase",
+            "explanation": "Treat ', together with all the prefects,' as an aside. Only 'The principal' controls the verb.",
+            "check_prompt": "Is 'The principal' singular or plural?",
+            "check_answer": "Singular (takes 'is' or 'was', never 'are' or 'were')"
+          },
+          {
+            "title": "Check proximity rule contrast",
+            "explanation": "If it read 'Neither the principal nor the prefects ___', then 'the prefects' sits closest to the blank, so plural 'are' wins."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "Neither the coach nor his players ___ ready for the rain.",
+        "options": {
+          "A": "was",
+          "B": "is",
+          "C": "were",
+          "D": "has been"
+        },
+        "answer": "C",
+        "hint": "With 'neither ... nor', match the verb to the noun directly before the gap ('players')."
+      },
+      "speed_trick": "Mentally bracket out anything between two commas ('..., together with ...,') before reading the verb; the right answer pops out in 3 seconds.",
+      "common_traps": [
+        "Agreement with 'each of the boys' (subject is 'each' -> always singular).",
+        "Treating 'news', 'mathematics', or 'measles' as plural."
+      ]
+    },
+    {
+      "subtopic_id": "ENG.ORAL.STRESS",
+      "subject": "ENG",
+      "title": "Emphatic & Syllabic Word Stress",
+      "intuition": "JAMB tests word stress in two predictable ways: suffix rules (like '-tion' and '-ic') and two-syllable noun-versus-verb pairs ('IM-port' vs 'im-PORT').",
+      "core_rule": "Words ending in '-tion', '-sion', '-ic', and '-ian' place primary stress on the syllable directly BEFORE that ending; two-syllable nouns stress syllable 1, verbs stress syllable 2.",
+      "guided_example": {
+        "prompt": "Find the stressed syllable in 'ed-u-CA-tion' vs 'pro-DUCE' (verb).",
+        "steps": [
+          {
+            "title": "Spot the suffix anchor",
+            "explanation": "Count back 1 syllable from '-tion': ed-u-CA-tion has '-CA-' right before '-tion'.",
+            "check_prompt": "Where does stress land in 'de-mo-CRA-tic'?",
+            "check_answer": "On '-CRA-' (1 syllable before '-tic')"
+          },
+          {
+            "title": "Check noun vs verb pairs",
+            "explanation": "'PRE-sent' is a noun; 'pre-SENT' is a verb. Look at surrounding words ('a PRE-sent' vs 'to pre-SENT')."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "Which option shows the correct stress pattern for 'pho-to-GRAPH-ic'?",
+        "options": {
+          "A": "PHO-to-graph-ic",
+          "B": "pho-TO-graph-ic",
+          "C": "pho-to-GRAPH-ic",
+          "D": "pho-to-graph-IC"
+        },
+        "answer": "C",
+        "hint": "Find the '-ic' ending and step one syllable left."
+      },
+      "speed_trick": "'-tion / -ic / -ian' -> 1 back; '-ate / -phy / -logy / -ise' -> 2 back from the end. Memorizing those two offsets solves 80% of JAMB stress questions.",
+      "common_traps": [
+        "Judging stress by how fast a word is spoken casually in Nigerian English rather than suffix rules.",
+        "Missing emphatic stress questions (choose the statement that contradicts the CAPITALIZED word)."
+      ]
+    },
+    {
+      "subtopic_id": "ENG.NOVEL.LEKKI",
+      "subject": "ENG",
+      "title": "The Lekki Headmaster (Prescribed UTME Novel)",
+      "intuition": "JAMB tests character motives, key conflicts around Stardom Schools, and specific events in Kabir Alabi Garba's 'The Lekki Headmaster' (Mr Bepo Adewale's integrity dilemma and relocation pressures).",
+      "core_rule": "Keep the central characters clear: Principal Bepo Adewale (moral anchor torn between loyalty to Nigeria/Stardom and family pressure in London), Mrs Ibidun Adewale (in the UK), and Alhaja (Stardom Schools proprietor).",
+      "guided_example": {
+        "prompt": "Why does Mr Bepo struggle to leave Stardom Schools even after securing a UK relocation route?",
+        "steps": [
+          {
+            "title": "Identify the moral and personal tension",
+            "explanation": "Bepo spent over two decades building academic discipline at Stardom Schools despite tempting offers and family pressure.",
+            "check_prompt": "Who founded and owns Stardom Schools?",
+            "check_answer": "Alhaja (the proprietress)"
+          },
+          {
+            "title": "Connect key themes",
+            "explanation": "Watch for themes of brain drain ('japa'), integrity under pressure, and quiet institutional stewardship."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "What broad social theme runs centrally through 'The Lekki Headmaster'?",
+        "options": {
+          "A": "Colonial military rule in 1966",
+          "B": "Educational leadership amid emigration ('japa') pressures",
+          "C": "Rural oil spillage protests",
+          "D": "Pre-colonial trade routes"
+        },
+        "answer": "B",
+        "hint": "Think about the pull between Mr Bepo's family abroad and his school mission in Lekki."
+      },
+      "speed_trick": "Before reading long novel questions, scan character names in the stem first; JAMB rarely changes character roles between sittings.",
+      "common_traps": [
+        "Mixing up characters from older retired JAMB novels ('The Life Changer') with 'The Lekki Headmaster'."
+      ]
+    },
+    {
+      "subtopic_id": "CHM.STOICH.MOLES",
+      "subject": "CHM",
+      "title": "Stoichiometry, Mole Concept & Chemical Equations",
+      "intuition": "Every Chemistry calculation follows one master bridge: convert given mass, gas volume, or molarity into MOLES first, apply the balanced equation ratio, then convert back to the target unit.",
+      "core_rule": "$n = \\frac{\\text{mass}}{M_r}$, $n = C \\times V(\\text{dm}^3)$, $n_{\\text{gas at STP}} = \\frac{V}{22.4\\text{ dm}^3}$, and $C_a V_a / C_b V_b = n_a / n_b$.",
+      "guided_example": {
+        "prompt": "How many moles of $H_2SO_4$ neutralize $25\\text{ cm}^3$ of $0.2\\text{ M}$ $NaOH$?",
+        "steps": [
+          {
+            "title": "Write the balanced acid-base ratio",
+            "explanation": "$H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O$. Acid-to-base ratio is $1 : 2$.",
+            "check_prompt": "Convert $25\\text{ cm}^3$ to $\\text{dm}^3$ (divide by 1000).",
+            "check_answer": "$0.025\\text{ dm}^3$"
+          },
+          {
+            "title": "Find moles of $NaOH$, then divide by 2",
+            "explanation": "$n(\\text{NaOH}) = 0.2 \\times 0.025 = 0.005\\text{ mol}$. So $n(H_2SO_4) = 0.005 / 2 = 0.0025\\text{ mol}$."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "What volume does $0.5\\text{ mol}$ of oxygen gas occupy at STP (molar volume $= 22.4\\text{ dm}^3$)?",
+        "options": {
+          "A": "$5.6\\text{ dm}^3$",
+          "B": "$11.2\\text{ dm}^3$",
+          "C": "$22.4\\text{ dm}^3$",
+          "D": "$44.8\\text{ dm}^3$"
+        },
+        "answer": "B",
+        "hint": "Multiply moles ($0.5$) by $22.4\\text{ dm}^3$."
+      },
+      "speed_trick": "In titration problems ($H_2SO_4$ vs $NaOH$), check the $1:2$ coefficient FIRST before touching the calculator; half the distractors come from using $1:1$.",
+      "common_traps": [
+        "Forgetting to convert $\\text{cm}^3$ to $\\text{dm}^3$ (divide by 1000).",
+        "Using $1:1$ mole ratio for diprotic acids like $H_2SO_4$ reacting with $NaOH$."
+      ]
+    },
+    {
+      "subtopic_id": "GOV.NIG.CONSTITUTIONS",
+      "subject": "GOV",
+      "title": "Nigerian Colonial Constitutions (1922 to 1960)",
+      "intuition": "Memorize the 4 colonial milestones as an ascending ladder of Nigerian self-rule: Elections (1922) -> Regions (1946) -> Ministers/Consultation (1951) -> Federalism (1954).",
+      "core_rule": "Clifford 1922 (introduced elective principle in Lagos and Calabar), Richards 1946 (created 3 regions), Macpherson 1951 (broad consultation, quasi-federal), Lyttelton 1954 (true federalism).",
+      "guided_example": {
+        "prompt": "Which constitution first allowed Nigerians in Lagos and Calabar to vote for Legislative Council seats?",
+        "steps": [
+          {
+            "title": "Match milestone to governor",
+            "explanation": "1922 Clifford Constitution introduced the elective principle (4 seats: 3 Lagos, 1 Calabar) and sparked Herbert Macaulay's NNDP.",
+            "check_prompt": "Which constitution came next in 1946 to split Nigeria into North, West, and East?",
+            "check_answer": "Richards Constitution (1946)"
+          },
+          {
+            "title": "Separate 1951 from 1954",
+            "explanation": "Macpherson (1951) broke down over the Kano riots and eastern crisis; Lyttelton (1954) established true federalism with Premiers."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "True federalism in Nigeria was legally established by which colonial constitution?",
+        "options": {
+          "A": "Clifford Constitution of 1922",
+          "B": "Richards Constitution of 1946",
+          "C": "Macpherson Constitution of 1951",
+          "D": "Lyttelton Constitution of 1954"
+        },
+        "answer": "D",
+        "hint": "Think of the 1954 London/Lagos conferences that separated federal and regional powers."
+      },
+      "speed_trick": "Use the 4-word ladder 'E-R-M-F': Elective (Clifford 1922), Regionalism (Richards 1946), Ministers (Macpherson 1951), Federalism (Lyttelton 1954).",
+      "common_traps": [
+        "Confusing Richards 1946 (regional councils under unitary center) with Lyttelton 1954 (true federalism).",
+        "Confusing Lugard's 1914 Amalgamation with a constitution."
+      ]
+    },
+    {
+      "subtopic_id": "PHY.MECH.MOTION",
+      "subject": "PHY",
+      "title": "Equations of Uniformly Accelerated Motion",
+      "intuition": "Every SUVAT problem gives you 3 out of 5 variables ($s, u, v, a, t$) and asks for a 4th. Pick the one equation that avoids the variable you do not have or need.",
+      "core_rule": "$v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$, and $s = \\frac{u+v}{2}t$. Under gravity downwards, $a = +g \\approx 10\\text{ m/s}^2$; upwards, $a = -g$.",
+      "guided_example": {
+        "prompt": "A stone starts from rest and falls freely for $3\\text{ s}$ ($g = 10\\text{ m/s}^2$). Find distance fallen.",
+        "steps": [
+          {
+            "title": "List knowns from wording clues",
+            "explanation": "'From rest' means $u = 0$. Knowns: $u = 0, t = 3\\text{ s}, a = 10\\text{ m/s}^2$. Need $s$ (no $v$).",
+            "check_prompt": "Which equation connects $s, u, a,$ and $t$ without $v$?",
+            "check_answer": "$s = ut + \\frac{1}{2}at^2$"
+          },
+          {
+            "title": "Substitute cleanly",
+            "explanation": "$s = 0 + \\frac{1}{2}(10)(3^2) = 5 \\times 9 = 45\\text{ m}$."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "A ball is thrown straight up at $20\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). What maximum height does it reach?",
+        "options": {
+          "A": "$10\\text{ m}$",
+          "B": "$20\\text{ m}$",
+          "C": "$40\\text{ m}$",
+          "D": "$200\\text{ m}$"
+        },
+        "answer": "B",
+        "hint": "At maximum height, final velocity $v = 0$. Use $v^2 = u^2 - 2gh$."
+      },
+      "speed_trick": "For free fall from rest ($g = 10$), height after $t$ seconds is always simply $5t^2$ ($5\\text{m}, 20\\text{m}, 45\\text{m}, 80\\text{m}$ for $t = 1, 2, 3, 4\\text{s}$).",
+      "common_traps": [
+        "Forgetting to set $u = 0$ ('from rest') or $v = 0$ ('comes to stop' / 'maximum height').",
+        "Forgetting to square $t$ in $\\frac{1}{2}at^2$."
+      ]
+    },
+    {
+      "subtopic_id": "BIO.CELL.DIFFUSION_OSMOSIS",
+      "subject": "BIO",
+      "title": "Diffusion, Osmosis & Active Transport",
+      "intuition": "All passive movement runs DOWN a concentration gradient without ATP; ONLY active transport uses ATP to pump substances UP a gradient against nature.",
+      "core_rule": "Osmosis moves WATER molecules across a semi-permeable membrane from high water potential (dilute/hypotonic) to low water potential (concentrated/hypertonic).",
+      "guided_example": {
+        "prompt": "What happens to a red blood cell placed in distilled water vs concentrated salt solution?",
+        "steps": [
+          {
+            "title": "Compare water concentration inside vs outside",
+            "explanation": "Distilled water has MORE water molecules (hypotonic) than cell cytoplasm, so water enters by osmosis.",
+            "check_prompt": "Because animal cells lack a rigid cell wall, what happens when too much water enters?",
+            "check_answer": "Haemolysis (bursting)"
+          },
+          {
+            "title": "Check concentrated solution contrast",
+            "explanation": "In concentrated salt solution (hypertonic), water leaves the cell -> animal cell shrivels (crenation); plant cell membrane pulls away from wall (plasmolysis)."
+          }
+        ]
+      },
+      "checkpoint": {
+        "question": "Which process explains how plant roots absorb mineral salts when soil concentration is LOWER than inside the root cell?",
+        "options": {
+          "A": "Osmosis",
+          "B": "Diffusion",
+          "C": "Active transport",
+          "D": "Plasmolysis"
+        },
+        "answer": "C",
+        "hint": "Moving mineral ions FROM low concentration TO high concentration requires energy (ATP)."
+      },
+      "speed_trick": "Picture 'Water chases Salt/Sugar': water ALWAYS crosses the membrane toward whichever side is more salty or sugary.",
+      "common_traps": [
+        "Confusing crenation (animal cell shrinking) with plasmolysis (plant cell shrinking inside its rigid cell wall).",
+        "Thinking mineral ions move by osmosis (osmosis is strictly for solvent/water molecules)."
+      ]
+    }
+  ]
+}

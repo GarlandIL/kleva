@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   AlertCircle,
@@ -10,6 +10,7 @@ import {
   Info,
   Lock,
   Search,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -30,6 +31,8 @@ import {
   recommendPathsFromProfile,
   resolveInstitutionCourseRule,
   validateSubjectCombination,
+  type BudgetTierPreference,
+  type CalendarPriority,
   type CareerAreaId,
 } from "@kleva/engine";
 import { KlevaLogo } from "../components/KlevaLogo";
@@ -39,6 +42,10 @@ import {
   SUBJECT_CATALOG,
   SUBJECT_NAME_MAP,
 } from "../data/catalog";
+import {
+  fetchGroundedAdvisorNotes,
+  type GroundedAdviceResponse,
+} from "../lib/aiAdvisor";
 import { useKlevaStore } from "../store/useKlevaStore";
 
 type SetupStep =
@@ -81,6 +88,7 @@ export function OnboardingScreen() {
   } = useKlevaStore();
 
   const [step, setStep] = useState<SetupStep>("intent");
+  const [navDir, setNavDir] = useState<"forward" | "back">("forward");
   const [name, setName] = useState(storedName);
   const [courseQuery, setCourseQuery] = useState("");
   const [facultyFilter, setFacultyFilter] = useState<"All" | CourseFaculty>("All");
@@ -103,6 +111,15 @@ export function OnboardingScreen() {
   ]);
   const [olevelMathsOk, setOlevelMathsOk] = useState(true);
   const [preferredTier, setPreferredTier] = useState<InstitutionType | "Any">("Any");
+  const [budgetTier, setBudgetTier] = useState<BudgetTierPreference>("any");
+  const [calendarPriority, setCalendarPriority] = useState<CalendarPriority>("any");
+  const [relocateOk, setRelocateOk] = useState(true);
+  const [aiAdvice, setAiAdvice] = useState<GroundedAdviceResponse | null>(null);
+
+  function goToStep(next: SetupStep, direction: "forward" | "back" = "forward") {
+    setNavDir(direction);
+    setStep(next);
+  }
 
   // Plan confirmation state
   const [subjects, setSubjects] = useState<SubjectCode[]>(
@@ -173,12 +190,50 @@ export function OnboardingScreen() {
         strongSubjects,
         olevelMathsOk,
         preferredTier,
+        budgetTier,
+        calendarPriority,
+        relocateOk,
         stateOfOrigin,
         courses: IBASS_COURSES,
         institutions: NIGERIAN_INSTITUTIONS,
       }),
-    [careerAreas, strongSubjects, olevelMathsOk, preferredTier, stateOfOrigin],
+    [
+      careerAreas,
+      strongSubjects,
+      olevelMathsOk,
+      preferredTier,
+      budgetTier,
+      calendarPriority,
+      relocateOk,
+      stateOfOrigin,
+    ],
   );
+
+  useEffect(() => {
+    if (step !== "discover_results" || recommendations.length === 0) return;
+    let active = true;
+    void fetchGroundedAdvisorNotes({
+      studentName: name,
+      stateOfOrigin,
+      budgetTier,
+      calendarPriority,
+      strongSubjects,
+      recommendations,
+    }).then((res) => {
+      if (active) setAiAdvice(res);
+    });
+    return () => {
+      active = false;
+    };
+  }, [
+    step,
+    name,
+    stateOfOrigin,
+    budgetTier,
+    calendarPriority,
+    strongSubjects,
+    recommendations,
+  ]);
 
   const comboCheck = useMemo(() => {
     if (!effectiveCourse) return null;
@@ -197,7 +252,7 @@ export function OnboardingScreen() {
     setTargetScore(course.cutoff_competitive);
     setInstQuery("");
     setShowAllUnis(false);
-    setStep("universities");
+    goToStep("universities", "forward");
   }
 
   function toggleInstitution(instId: string) {
@@ -296,13 +351,13 @@ export function OnboardingScreen() {
 
   function goBack() {
     if (step === "course" || step === "discover_input" || step === "subjects") {
-      setStep("intent");
+      goToStep("intent", "back");
     } else if (step === "universities") {
-      setStep("course");
+      goToStep("course", "back");
     } else if (step === "discover_results") {
-      setStep("discover_input");
+      goToStep("discover_input", "back");
     } else if (step === "plan") {
-      setStep(selectedCourseId ? "universities" : "subjects");
+      goToStep(selectedCourseId ? "universities" : "subjects", "back");
     }
   }
 
@@ -311,9 +366,11 @@ export function OnboardingScreen() {
     showAllUnis || instQuery.trim().length > 0
       ? universitySearch.offering
       : universitySearch.offering.slice(0, 6);
+  const animClass =
+    navDir === "back" ? "animate-kleva-back" : "animate-kleva-forward";
 
   return (
-    <div className="min-h-screen bg-[#F6F5F0] text-[#111827]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F6F5F0] text-[#111827]">
       <header className="border-b border-[#DDD9CE]">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
@@ -344,9 +401,16 @@ export function OnboardingScreen() {
             )}
           </div>
         </div>
+        <div className="h-1 w-full bg-[#ECEAE3]" aria-hidden="true">
+          <div
+            className="h-full bg-[#064E3B] transition-[width] duration-300 ease-out"
+            style={{ width: `${(stepNumber / 3) * 100}%` }}
+          />
+        </div>
       </header>
 
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+        <div key={step} className={animClass}>
         {step === "intent" && (
           <section className="space-y-8">
             <div className="space-y-3">
@@ -381,7 +445,7 @@ export function OnboardingScreen() {
 
               <button
                 type="button"
-                onClick={() => setStep("course")}
+                onClick={() => goToStep("course", "forward")}
                 className="flex min-h-20 w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#DDD9CE] bg-white p-5 text-left transition-colors hover:border-[#064E3B]"
               >
                 <div className="space-y-1">
@@ -402,7 +466,7 @@ export function OnboardingScreen() {
 
               <button
                 type="button"
-                onClick={() => setStep("discover_input")}
+                onClick={() => goToStep("discover_input", "forward")}
                 className="flex min-h-20 w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#DDD9CE] bg-white p-5 text-left transition-colors hover:border-[#064E3B]"
               >
                 <div className="space-y-1">
@@ -411,8 +475,8 @@ export function OnboardingScreen() {
                     <span>Recommend courses and schools for me</span>
                   </div>
                   <p className="text-xs leading-relaxed text-[#4B5563]">
-                    Share your strongest subjects and interests, and Kleva will suggest
-                    realistic course and university matches.
+                    Share your strongest subjects, interests, and priorities, and Kleva will
+                    suggest realistic course and university matches.
                   </p>
                 </div>
                 <ArrowRight className="h-5 w-5 shrink-0 text-[#064E3B]" aria-hidden="true" />
@@ -422,7 +486,7 @@ export function OnboardingScreen() {
             <div className="pt-2 text-center">
               <button
                 type="button"
-                onClick={() => setStep("subjects")}
+                onClick={() => goToStep("subjects", "forward")}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#064E3B] hover:underline"
               >
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -505,7 +569,7 @@ export function OnboardingScreen() {
                   use Kleva&apos;s{" "}
                   <button
                     type="button"
-                    onClick={() => setStep("discover_input")}
+                    onClick={() => goToStep("discover_input", "forward")}
                     className="font-semibold text-[#064E3B] underline"
                   >
                     course recommender
@@ -520,6 +584,10 @@ export function OnboardingScreen() {
         {step === "universities" && selectedCourse && (
           <section className="space-y-6">
             <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 rounded-md bg-[#E7F2EE] px-2.5 py-1 text-[11px] font-semibold text-[#064E3B]">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Verified 2025/2026 JAMB IBASS &amp; Quota Matrix</span>
+              </div>
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
                 Which universities are you considering for {selectedCourse.name}?
               </h1>
@@ -712,7 +780,7 @@ export function OnboardingScreen() {
                   setTargetScore(
                     primaryRule?.targetCutoff ?? selectedCourse.cutoff_competitive,
                   );
-                  setStep("plan");
+                  goToStep("plan", "forward");
                 }}
                 className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white hover:bg-[#043B2D]"
               >
@@ -793,24 +861,24 @@ export function OnboardingScreen() {
             <div className="grid gap-4 rounded-xl border border-[#DDD9CE] bg-white p-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-xs font-bold text-[#111827]">
-                  O&apos;Level Mathematics Credit
+                  Comfort with Mathematics (for WAEC &amp; UTME)
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setOlevelMathsOk(true)}
-                    className={`min-h-11 cursor-pointer rounded-lg border text-xs font-semibold ${
+                    className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
                       olevelMathsOk
                         ? "border-[#064E3B] bg-[#064E3B] text-white"
                         : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
                     }`}
                   >
-                    Yes / Expect Credit
+                    Strong / Preparing Credit
                   </button>
                   <button
                     type="button"
                     onClick={() => setOlevelMathsOk(false)}
-                    className={`min-h-11 cursor-pointer rounded-lg border text-xs font-semibold ${
+                    className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
                       !olevelMathsOk
                         ? "border-[#064E3B] bg-[#064E3B] text-white"
                         : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
@@ -823,7 +891,7 @@ export function OnboardingScreen() {
 
               <label className="block space-y-1.5">
                 <span className="text-xs font-bold text-[#111827]">
-                  State of Origin (for Catchment schools)
+                  State of Origin (for Catchment &amp; ELDS)
                 </span>
                 <select
                   value={stateOfOrigin ?? ""}
@@ -844,29 +912,103 @@ export function OnboardingScreen() {
               </label>
             </div>
 
-            <div className="space-y-2">
-              <p className="text-xs font-bold text-[#111827]">Preferred University Tier</p>
-              <div className="flex flex-wrap gap-2">
-                {(["Any", "Federal", "State", "Private"] as const).map((tier) => (
-                  <button
-                    key={tier}
-                    type="button"
-                    onClick={() => setPreferredTier(tier)}
-                    className={`min-h-11 cursor-pointer rounded-lg border px-4 text-xs font-semibold ${
-                      preferredTier === tier
-                        ? "border-[#064E3B] bg-[#064E3B] text-white"
-                        : "border-[#DDD9CE] bg-white text-[#111827]"
-                    }`}
-                  >
-                    {tier === "Any" ? "Any Good Fit" : `${tier} Universities`}
-                  </button>
-                ))}
+            <div className="space-y-4 rounded-xl border border-[#DDD9CE] bg-white p-4">
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-[#111827]">Tuition Budget Comfort</p>
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      { id: "any", label: "Any Budget" },
+                      { id: "federal_low", label: "Federal (Lowest fees)" },
+                      { id: "state_moderate", label: "Federal or State" },
+                      { id: "private", label: "Private Open Merit" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setBudgetTier(opt.id);
+                        if (opt.id === "federal_low") setPreferredTier("Federal");
+                        else if (opt.id === "private") setPreferredTier("Private");
+                        else setPreferredTier("Any");
+                      }}
+                      className={`min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold ${
+                        budgetTier === opt.id
+                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4 border-t border-[#ECEAE3] pt-3 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-[#111827]">
+                    Academic Calendar Priority
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCalendarPriority("any")}
+                      className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                        calendarPriority === "any"
+                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
+                      }`}
+                    >
+                      Balanced
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCalendarPriority("steady")}
+                      className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                        calendarPriority === "steady"
+                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
+                      }`}
+                    >
+                      Steady Calendar
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-[#111827]">Location Preference</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setRelocateOk(true)}
+                      className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                        relocateOk
+                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
+                      }`}
+                    >
+                      Anywhere in Nigeria
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRelocateOk(false)}
+                      className={`min-h-11 cursor-pointer rounded-lg border px-2 text-xs font-semibold ${
+                        !relocateOk
+                          ? "border-[#064E3B] bg-[#064E3B] text-white"
+                          : "border-[#DDD9CE] bg-[#FAF9F5] text-[#111827]"
+                      }`}
+                    >
+                      My Zone / Catchment
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() => setStep("discover_results")}
+              onClick={() => goToStep("discover_results", "forward")}
               className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white hover:bg-[#043B2D]"
             >
               <span>Show Recommended Paths</span>
@@ -878,17 +1020,29 @@ export function OnboardingScreen() {
         {step === "discover_results" && (
           <section className="space-y-6">
             <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 rounded-md bg-[#E7F2EE] px-2.5 py-1 text-[11px] font-semibold text-[#064E3B]">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {aiAdvice?.source === "ai_grounded"
+                    ? "AI Advisor + Verified 2025/2026 IBASS Rules"
+                    : "Verified 2025/2026 JAMB IBASS & Quota Matrix"}
+                </span>
+              </div>
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
                 Recommended courses and universities for you
               </h1>
               <p className="text-sm text-[#4B5563]">
-                Ranked by your subject strengths, O&apos;Level status, and{" "}
-                {stateOfOrigin ? `${stateOfOrigin} quota eligibility` : "merit competition"}.
+                {aiAdvice?.summary ??
+                  `Ranked by your subject strengths, budget, and ${
+                    stateOfOrigin ? `${stateOfOrigin} quota eligibility` : "merit competition"
+                  }.`}
               </p>
             </div>
 
             <div className="space-y-4">
-              {recommendations.map((rec) => (
+              {recommendations.map((rec) => {
+                const aiCourseNote = aiAdvice?.courseNotes[rec.course.name];
+                return (
                 <div
                   key={rec.course.id}
                   className="space-y-3 rounded-xl border border-[#DDD9CE] bg-white p-5"
@@ -915,7 +1069,9 @@ export function OnboardingScreen() {
                     </span>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-[#4B5563]">{rec.reason}</p>
+                  <p className="text-xs leading-relaxed text-[#4B5563]">
+                    {aiCourseNote ? `${rec.reason} ${aiCourseNote}` : rec.reason}
+                  </p>
 
                   <div className="flex flex-wrap gap-1.5 text-xs">
                     {rec.suggestedSubjects.map((code) => (
@@ -951,7 +1107,7 @@ export function OnboardingScreen() {
                         rec.topInstitutions[0]?.targetCutoff ??
                           rec.course.cutoff_competitive,
                       );
-                      setStep("plan");
+                      goToStep("plan", "forward");
                     }}
                     className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#064E3B] px-4 text-xs font-semibold text-white hover:bg-[#043B2D]"
                   >
@@ -959,7 +1115,8 @@ export function OnboardingScreen() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
@@ -1016,7 +1173,7 @@ export function OnboardingScreen() {
                     onClick={() => {
                       setSelectedCourseId(c.id);
                       setTargetScore(c.cutoff_competitive);
-                      setStep("universities");
+                      goToStep("universities", "forward");
                     }}
                     className="min-h-11 cursor-pointer rounded-md border border-[#DDD9CE] bg-[#FAF9F5] px-2.5 text-xs font-medium text-[#111827] hover:border-[#064E3B]"
                   >
@@ -1040,7 +1197,7 @@ export function OnboardingScreen() {
                   setSelectedCourseId(topEligible.id);
                   setTargetScore(topEligible.cutoff_competitive);
                 }
-                setStep("plan");
+                goToStep("plan", "forward");
               }}
               className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white hover:bg-[#043B2D] disabled:opacity-40"
             >
@@ -1064,7 +1221,7 @@ export function OnboardingScreen() {
                 .{" "}
                 <button
                   type="button"
-                  onClick={() => setStep("course")}
+                  onClick={() => goToStep("course", "back")}
                   className="cursor-pointer font-semibold text-[#064E3B] underline"
                 >
                   Change course or school
@@ -1241,6 +1398,7 @@ export function OnboardingScreen() {
             </div>
           </section>
         )}
+        </div>
       </main>
     </div>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_SUBJECT_CODES, ContentPackSchema } from "@kleva/content-schema";
+import { ALL_SUBJECT_CODES, ContentPackSchema, InteractiveLessonSchema } from "@kleva/content-schema";
 import { predictUtmeScore, type SubjectCode, type SubtopicMeta } from "@kleva/engine";
 import {
   IBASS_COURSES,
@@ -7,6 +7,7 @@ import {
   PACKS_BY_SUBJECT,
   getSpeedTricksForSubject,
 } from "../src/data/catalog.js";
+import { getLocalInteractiveLesson } from "../src/lib/lessons.js";
 import { useKlevaStore } from "../src/store/useKlevaStore.js";
 
 describe("student catalog, all 25 packs & engine integration", () => {
@@ -57,5 +58,15 @@ describe("student catalog, all 25 packs & engine integration", () => {
     const pred = predictUtmeScore(subjects, map, new Map(), [], 260, Date.now());
     expect(pred.subjects).toHaveLength(4);
     expect(pred.total_mid).toBe(240);
+  });
+
+  it("provides valid interactive lessons for authored and synthesized subtopics", () => {
+    const authored = getLocalInteractiveLesson("MTH.NUM.INDICES", "MTH");
+    expect(InteractiveLessonSchema.safeParse(authored).success).toBe(true);
+
+    const yorSub = PACKS_BY_SUBJECT.YOR.subtopics[0]!.id;
+    const synthesized = getLocalInteractiveLesson(yorSub, "YOR");
+    expect(InteractiveLessonSchema.safeParse(synthesized).success).toBe(true);
+    expect(synthesized.guided_example.steps.length).toBeGreaterThanOrEqual(2);
   });
 });

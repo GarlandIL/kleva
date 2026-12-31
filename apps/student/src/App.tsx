@@ -1,12 +1,30 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { DiagnosticScreen } from "./screens/DiagnosticScreen";
-import { MockScreen } from "./screens/MockScreen";
-import { OnboardingScreen } from "./screens/OnboardingScreen";
-import { PracticeScreen } from "./screens/PracticeScreen";
-import { ProgressScreen } from "./screens/ProgressScreen";
-import { TodayScreen } from "./screens/TodayScreen";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { KlevaLoader } from "./components/KlevaLoader";
 import { useKlevaStore } from "./store/useKlevaStore";
+
+const OnboardingScreen = lazy(() =>
+  import("./screens/OnboardingScreen").then((m) => ({ default: m.OnboardingScreen })),
+);
+const TodayScreen = lazy(() =>
+  import("./screens/TodayScreen").then((m) => ({ default: m.TodayScreen })),
+);
+const DiagnosticScreen = lazy(() =>
+  import("./screens/DiagnosticScreen").then((m) => ({ default: m.DiagnosticScreen })),
+);
+const PracticeScreen = lazy(() =>
+  import("./screens/PracticeScreen").then((m) => ({ default: m.PracticeScreen })),
+);
+const MockScreen = lazy(() =>
+  import("./screens/MockScreen").then((m) => ({ default: m.MockScreen })),
+);
+const ProgressScreen = lazy(() =>
+  import("./screens/ProgressScreen").then((m) => ({ default: m.ProgressScreen })),
+);
+const NotFoundScreen = lazy(() =>
+  import("./screens/NotFoundScreen").then((m) => ({ default: m.NotFoundScreen })),
+);
 
 function RootRouter() {
   const { initialized, hasCompletedSetup, initialize } = useKlevaStore();
@@ -16,35 +34,35 @@ function RootRouter() {
   }, [initialize]);
 
   if (!initialized) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F5F0] text-sm font-medium text-[#4B5563]">
-        Loading your study plan…
-      </div>
-    );
+    return <KlevaLoader fullScreen label="Loading your study plan..." />;
   }
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={<Navigate to={hasCompletedSetup ? "/today" : "/setup"} replace />}
-      />
-      <Route path="/setup" element={<OnboardingScreen />} />
-      <Route path="/today" element={<TodayScreen />} />
-      <Route path="/diagnostic" element={<DiagnosticScreen />} />
-      <Route path="/practice" element={<PracticeScreen />} />
-      <Route path="/mock" element={<MockScreen />} />
-      <Route path="/progress" element={<ProgressScreen />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<KlevaLoader fullScreen label="Opening view..." />}>
+      <Routes>
+        <Route
+          path="/"
+          element={<Navigate to={hasCompletedSetup ? "/today" : "/setup"} replace />}
+        />
+        <Route path="/setup" element={<OnboardingScreen />} />
+        <Route path="/today" element={<TodayScreen />} />
+        <Route path="/diagnostic" element={<DiagnosticScreen />} />
+        <Route path="/practice" element={<PracticeScreen />} />
+        <Route path="/mock" element={<MockScreen />} />
+        <Route path="/progress" element={<ProgressScreen />} />
+        <Route path="*" element={<NotFoundScreen />} />
+      </Routes>
+    </Suspense>
   );
 }
 
 export function App() {
   return (
-    <BrowserRouter>
-      <RootRouter />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <RootRouter />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

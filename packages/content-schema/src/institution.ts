@@ -114,6 +114,7 @@ export const InstitutionSchema = z.object({
   catchment_states: z.array(NigerianStateSchema),
   national_catchment: z.boolean().optional(),
   screening_type: ScreeningTypeSchema,
+  calendar_stability: z.enum(["high", "standard"]).default("standard"),
   merit_offset: z.number().int().min(-30).max(40).default(0),
   offers_course_ids: z.array(z.string().min(2)).min(1),
   course_overrides: z.array(CourseOverrideSchema).default([]),
@@ -124,6 +125,7 @@ export type Institution = z.infer<typeof InstitutionSchema>;
 export const InstitutionCatalogSchema = z.object({
   version: z.number().int().positive(),
   source: z.string().min(3),
+  last_verified: z.string().default("2025/2026 JAMB IBASS Brochure"),
   institutions: z.array(InstitutionSchema).min(1),
 });
 export type InstitutionCatalog = z.infer<typeof InstitutionCatalogSchema>;

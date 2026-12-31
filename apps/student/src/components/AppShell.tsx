@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import {
   BarChart3,
@@ -6,6 +6,7 @@ import {
   CalendarCheck2,
   ClipboardList,
   Compass,
+  Wifi,
   WifiOff,
 } from "lucide-react";
 import { useKlevaStore } from "../store/useKlevaStore";
@@ -26,6 +27,25 @@ const NAV_ITEMS = [
 
 export function AppShell({ children, hideNav = false }: AppShellProps) {
   const { examDate, responses } = useKlevaStore();
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator !== "undefined" ? navigator.onLine : true,
+  );
+
+  useEffect(() => {
+    function onUp() {
+      setIsOnline(true);
+    }
+    function onDown() {
+      setIsOnline(false);
+    }
+    window.addEventListener("online", onUp);
+    window.addEventListener("offline", onDown);
+    return () => {
+      window.removeEventListener("online", onUp);
+      window.removeEventListener("offline", onDown);
+    };
+  }, []);
+
   const daysLeft = Math.max(
     0,
     Math.ceil((Date.parse(examDate) - Date.now()) / 86_400_000),
@@ -70,8 +90,14 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
               {daysLeft} days to UTME
             </p>
             <p className="inline-flex items-center gap-1.5">
-              <WifiOff className="h-3.5 w-3.5 text-[#064E3B]" aria-hidden="true" />
-              <span className="tabular-nums">{responses.length} saved offline</span>
+              {isOnline ? (
+                <Wifi className="h-3.5 w-3.5 text-[#064E3B]" aria-hidden="true" />
+              ) : (
+                <WifiOff className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+              )}
+              <span className="tabular-nums">
+                {isOnline ? "Online" : "Offline"} · {responses.length} saved locally
+              </span>
             </p>
           </div>
         </aside>
@@ -91,7 +117,7 @@ export function AppShell({ children, hideNav = false }: AppShellProps) {
 
         <main
           id="main-content"
-          className={`mx-auto w-full min-w-0 max-w-full ${
+          className={`animate-kleva-fade-up mx-auto w-full min-w-0 max-w-full ${
             hideNav ? "max-w-5xl" : "max-w-3xl pb-24 md:pb-12"
           } px-4 py-6 sm:px-6`}
         >

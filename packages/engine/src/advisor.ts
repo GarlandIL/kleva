@@ -284,12 +284,18 @@ const MATHS_HEAVY_COURSE_IDS = new Set([
   "STATISTICS",
 ]);
 
+export type BudgetTierPreference = "any" | "federal_low" | "state_moderate" | "private";
+export type CalendarPriority = "any" | "steady";
+
 export function recommendPathsFromProfile(params: {
   careerAreas: readonly CareerAreaId[];
   strongSubjects: readonly SubjectCode[];
   olevelMathsOk: boolean;
   olevelEnglishOk?: boolean;
   preferredTier: InstitutionType | "Any";
+  budgetTier?: BudgetTierPreference;
+  calendarPriority?: CalendarPriority;
+  relocateOk?: boolean;
   stateOfOrigin?: NigerianState | null;
   courses: readonly CourseRequirement[];
   institutions: readonly Institution[];
@@ -299,6 +305,9 @@ export function recommendPathsFromProfile(params: {
     strongSubjects,
     olevelMathsOk,
     preferredTier,
+    budgetTier = "any",
+    calendarPriority = "any",
+    relocateOk = true,
     stateOfOrigin,
     courses,
     institutions,
@@ -308,9 +317,13 @@ export function recommendPathsFromProfile(params: {
     CAREER_AREAS.filter((c) => careerAreas.includes(c.id)).flatMap((c) => c.faculties),
   );
 
-  const scopedInstitutions = institutions.filter(
-    (inst) => preferredTier === "Any" || inst.type === preferredTier,
-  );
+  const scopedInstitutions = institutions.filter((inst) => {
+    if (preferredTier !== "Any" && inst.type !== preferredTier) return false;
+    if (budgetTier === "federal_low" && inst.type !== "Federal") return false;
+    if (budgetTier === "state_moderate" && inst.type === "Private") return false;
+    if (budgetTier === "private" && inst.type !== "Private") return false;
+    return true;
+  });
   const instPool = scopedInstitutions.length > 0 ? scopedInstitutions : institutions;
 
   const scored = courses
@@ -320,12 +333,20 @@ export function recommendPathsFromProfile(params: {
         .filter((inst) => inst.offers_course_ids.includes(course.id))
         .map((inst) => resolveInstitutionCourseRule(course, inst, stateOfOrigin))
         .sort((a, b) => {
-          const bonus = (r: ResolvedInstitutionRule) =>
-            r.quotaBracket === "catchment" || r.quotaBracket === "indigene"
-              ? -20
-              : r.quotaBracket === "elds"
-                ? -10
-                : 0;
+          const bonus = (r: ResolvedInstitutionRule) => {
+            let pts =
+              r.quotaBracket === "catchment" || r.quotaBracket === "indigene"
+                ? relocateOk
+                  ? -18
+                  : -35
+                : r.quotaBracket === "elds"
+                  ? -12
+                  : 0;
+            if (calendarPriority === "steady" && r.institution.calendar_stability === "high") {
+              pts -= 22;
+            }
+            return pts;
+          };
           return a.targetCutoff + bonus(a) - (b.targetCutoff + bonus(b));
         });
 
@@ -382,15 +403,23 @@ export function recommendPathsFromProfile(params: {
     const quotaHit = entry.offering.find(
       (r) => r.quotaBracket === "catchment" || r.quotaBracket === "elds" || r.quotaBracket === "indigene",
     );
+    const steadyHit = entry.offering.find(
+      (r) => r.institution.calendar_stability === "high",
+    );
     const matchedNames = entry.suggestedSubjects.filter((s) => s !== "ENG");
-    const quotaSuffix = quotaHit
-      ? ` Strong quota fit via ${quotaHit.institution.short_name} (${quotaHit.quotaLabel}).`
-      : "";
+    const highlights: string[] = [];
+    if (quotaHit) {
+      highlights.push(`Strong quota fit via ${quotaHit.institution.short_name} (${quotaHit.quotaLabel})`);
+    }
+    if (calendarPriority === "steady" && steadyHit) {
+      highlights.push(`${steadyHit.institution.short_name} keeps a steady academic calendar`);
+    }
+    const detailSuffix = highlights.length > 0 ? ` ${highlights.join("; ")}.` : "";
 
     const reason =
       entry.score > 0
-        ? `Matches your strengths with ${matchedNames.join(" + ")} and ${entry.offering.length} indexed universities.${quotaSuffix}`
-        : `Accessible pathway requiring ${matchedNames.join(" + ")} across ${entry.offering.length} universities.${quotaSuffix}`;
+        ? `Matches your strengths with ${matchedNames.join(" + ")} and ${entry.offering.length} indexed universities.${detailSuffix}`
+        : `Accessible pathway requiring ${matchedNames.join(" + ")} across ${entry.offering.length} universities.${detailSuffix}`;
 
     return {
       course: entry.course,
