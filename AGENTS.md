@@ -15,3 +15,7 @@ Every contributor and AI agent working in this repository must follow these stan
 - Zero shortcuts: keep TypeScript strict (`noUncheckedIndexedAccess`), validate external/content data with `@kleva/content-schema`, and keep `@kleva/engine` deterministic and unit-tested.
 - Before wrapping up any code change, run `pnpm.cmd build`, `pnpm.cmd typecheck`, `pnpm.cmd lint`, and `pnpm.cmd test` (or `pnpm` equivalents) and verify all pass.
 - Manage version control cleanly against `origin` (`https://github.com/GarlandIL/kleva.git`).
+
+## 4. Living Documentation
+- Keep the in-repo documentation under `docs/` (`docs/README.md` and `docs/01-*` through `docs/07-*`) and root `README.md` synchronized with the actual codebase.
+- Whenever you add or change routes, onboarding flows, schemas, interactive labs, adaptive engine formulas, content counts, or Supabase Edge Functions, update the corresponding `docs/` file in the same commit.
